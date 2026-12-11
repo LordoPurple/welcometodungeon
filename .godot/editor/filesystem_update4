@@ -1,8 +1,0 @@
-res://Scenes/StoreScenes/purchase_receipt.tscn
-res://Characters/Alric/AlricInfo.tres
-res://Characters/Beatrice/BeatriceInfo.tres
-res://Characters/Eikea/EikiaInfo.tres
-res://floor_tile_set.tres
-res://Scenes/StoreScenes/purchase_receipt.gd
-res://Scenes/StoreScenes/purchase_item_and_price.gd
-res://Scenes/StoreScenes/StoreFront.gd
