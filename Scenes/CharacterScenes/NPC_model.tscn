@@ -471,6 +471,7 @@ vframes = 3
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Eyes" unique_id=109790817]
 libraries/ = SubResource("AnimationLibrary_qv5rv")
+autoplay = &"default"
 
 [node name="Body" type="Sprite2D" parent="." unique_id=304932710]
 unique_name_in_owner = true

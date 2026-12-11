@@ -6,12 +6,16 @@
 script = ExtResource("1_a35id")
 using_states = PackedStringArray()
 cues = {
+"completepurchase": "25",
+"counteroffer": "18",
+"partialacceptance": "34",
 "player/accepthelp": "d1rh48gyghvo8@0",
 "player/back_to_NPC": "d1rh48gyghvo8@17",
 "player/generalaffirmative": "d1rh48gyghvo8@10",
 "player/refusehelp": "d1rh48gyghvo8@6",
+"refusal": "40",
 "start": "2",
-"sup": "18"
+"sup": "31"
 }
 character_names = PackedStringArray("Eikia")
 first_cue = "1"
@@ -143,17 +147,53 @@ lines = {
 &"type": "cue"
 },
 "18": {
-&"character": "Eikia",
 &"id": "18",
-&"next_id": "20",
-&"static_id": "",
-&"text": "Yo.",
-&"type": "dialogue"
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "game"
+}, {
+&"i": 7,
+&"type": "dot"
+}, {
+&"function": "await_player_input",
+&"i": 8,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 27,
+&"type": "variable",
+&"value": "true"
+}, {
+&"i": 31,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "19",
+&"type": "mutation"
 },
 "19": {
+&"character": "Eikia",
 &"id": "19",
-&"next_id": "20",
-&"type": ""
+&"next_id": "22",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "19",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "20",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "21",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "The Great Mycellium wants me to be more frugal. How about this, instead?",
+&"type": "dialogue"
 },
 "2": {
 &"id": "2",
@@ -184,14 +224,153 @@ lines = {
 &"type": "mutation"
 },
 "20": {
+&"character": "Eikia",
 &"id": "20",
+&"next_id": "22",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "19",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "20",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "21",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "I have a counteroffer.",
+&"type": "dialogue"
+},
+"21": {
+&"character": "Eikia",
+&"id": "21",
+&"next_id": "22",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "19",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "20",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "21",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "I need this money for my continued service to the Great Mycellium. Here is my counteroffer.",
+&"type": "dialogue"
+},
+"22": {
+&"id": "22",
 &"is_snippet": false,
 &"next_id": "end",
 &"next_id_after": "",
 &"type": "goto"
 },
-"21": {
-&"id": "21",
+"23": {
+&"id": "23",
+&"next_id": "24",
+&"type": ""
+},
+"24": {
+&"id": "24",
+&"next_id": "25",
+&"type": "cue"
+},
+"25": {
+&"character": "Eikia",
+&"id": "25",
+&"next_id": "28",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "25",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "26",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "27",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "Thanks. Good doing business.",
+&"type": "dialogue"
+},
+"26": {
+&"character": "Eikia",
+&"id": "26",
+&"next_id": "28",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "25",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "26",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "27",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "Cool. May the Great Mycellium watch over you.",
+&"type": "dialogue"
+},
+"27": {
+&"character": "Eikia",
+&"id": "27",
+&"next_id": "28",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "25",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "26",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "27",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "That works for me. Thanks.",
+&"type": "dialogue"
+},
+"28": {
+&"id": "28",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "game"
+}, {
+&"i": 7,
+&"type": "dot"
+}, {
+&"function": "NPC_leave",
+&"i": 8,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 18,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "29",
+&"type": "mutation"
+},
+"29": {
+&"id": "29",
 &"is_snippet": false,
 &"next_id": "end",
 &"next_id_after": "",
@@ -205,6 +384,110 @@ lines = {
 &"text": "I come on behalf of the great Mycellium.",
 &"type": "dialogue"
 },
+"30": {
+&"id": "30",
+&"next_id": "31",
+&"type": "cue"
+},
+"31": {
+&"character": "Eikia",
+&"id": "31",
+&"next_id": "32",
+&"static_id": "",
+&"text": "Yo. What's goin on?",
+&"type": "dialogue"
+},
+"32": {
+&"id": "32",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"33": {
+&"id": "33",
+&"next_id": "34",
+&"type": "cue"
+},
+"34": {
+&"id": "34",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "game"
+}, {
+&"i": 7,
+&"type": "dot"
+}, {
+&"function": "await_player_input",
+&"i": 8,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 27,
+&"type": "variable",
+&"value": "true"
+}, {
+&"i": 31,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "35",
+&"type": "mutation"
+},
+"35": {
+&"character": "Eikia",
+&"id": "35",
+&"next_id": "37",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "35",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "36",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "This will do me just fine.",
+&"type": "dialogue"
+},
+"36": {
+&"character": "Eikia",
+&"id": "36",
+&"next_id": "37",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "35",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "36",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "The Great Mycellium just needs me to have this. You can keep the other stuff.",
+&"type": "dialogue"
+},
+"37": {
+&"id": "37",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"38": {
+&"id": "38",
+&"next_id": "39",
+&"type": ""
+},
+"39": {
+&"id": "39",
+&"next_id": "40",
+&"type": "cue"
+},
 "4": {
 &"character": "Eikia",
 &"id": "4",
@@ -212,6 +495,28 @@ lines = {
 &"static_id": "",
 &"text": "I seek weapons and armor to kill bad guys.",
 &"type": "dialogue"
+},
+"40": {
+&"character": "Eikia",
+&"id": "40",
+&"next_id": "41",
+&"static_id": "",
+&"text": "No.",
+&"type": "dialogue"
+},
+"41": {
+&"id": "41",
+&"next_id": "42",
+&"static_id": "",
+&"text": "=>END",
+&"type": "dialogue"
+},
+"42": {
+&"id": "42",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
 },
 "5": {
 &"id": "5",

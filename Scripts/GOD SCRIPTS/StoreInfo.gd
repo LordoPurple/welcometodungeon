@@ -2,6 +2,9 @@ extends Node
 var store_floor_x : int 
 var store_floor_y : int 
 
+
+## ------------------------------ Item Storage
+var money_in_chest: Vector3i
 var itemInventory : Dictionary
 var frontofstore : Array[Item]
 var backofstore : Array[Item]
@@ -18,13 +21,11 @@ func _ready() -> void:
 	furnitureInventory["table"] = []
 	debug_add_item_available()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
+func add_money(money_added:Vector3i)->void:
+	money_in_chest += money_added
+##-- Room Setup --##
 func store_floor_size()->Vector2:
 	return Vector2(store_floor_x,store_floor_y)
-
 func save_floor_dimensions(floor_size:Vector2) -> void:
 	store_floor_x = floor_size.x
 	store_floor_y = floor_size.y

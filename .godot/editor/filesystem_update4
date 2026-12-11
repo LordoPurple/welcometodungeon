@@ -1,22 +1,8 @@
-res://Scenes/StoreScenes/stock_menu.tscn
+res://Scenes/StoreScenes/purchase_receipt.tscn
 res://Characters/Alric/AlricInfo.tres
 res://Characters/Beatrice/BeatriceInfo.tres
 res://Characters/Eikea/EikiaInfo.tres
 res://floor_tile_set.tres
-res://Scenes/StoreScenes/StoreFront.tscn
-res://Scenes/StoreScenes/purchase_receipt.tscn
-res://Scenes/StoreScenes/purchase_item_and_price.tscn
-res://Scenes/StoreScenes/purchase_item_and_price.gd
 res://Scenes/StoreScenes/purchase_receipt.gd
-res://Scripts/Resources/NPC.gd
-res://Scenes/CharacterScenes/NPC_model.tscn
-res://Scenes/StoreScenes/Explore.tscn
-res://Scripts/GOD SCRIPTS/StoreInfo.gd
-res://Scripts/Resources/Weapon.gd
-res://Items/Weapons/Longswords/longsword_iron.tres
-res://Items/Weapons/unarmed.tres
-res://Scripts/Resources/Armor.gd
-res://Items/Armor/Chest/Gambeson/gambeson.tres
+res://Scenes/StoreScenes/purchase_item_and_price.gd
 res://Scenes/StoreScenes/StoreFront.gd
-res://Scripts/GOD SCRIPTS/ItemRegistry.gd
-res://Items/item_node_2d.gd

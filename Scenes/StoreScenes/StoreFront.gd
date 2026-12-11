@@ -10,15 +10,23 @@ const SPOTFINDER = preload("uid://bp2yl5wed2yj7")
 @onready var NPC_queue : Array[NPC]
 @onready var current_queue_number : int = 0
 @onready var current_NPC : NPC
-@onready var willingness_to_buy : Dictionary[Item,float]
+
 @onready var dragging_item : bool = false
 @onready var drag_preview : Sprite2D
 @onready var allow_dropping : bool = false
 @onready var items_on_counter: Array[Item]
 @onready var purchase_receipt : PanelContainer = %PurchaseReceipt
+
+##Selling/Buying/Negotiating vars
+@onready var willingness_to_buy : Dictionary[Item,float]
+var accepted_items: Dictionary[Item, int] = {}
+var haggling_items: Dictionary[Item, int] = {}
+var refused_items: Array[Item] = []
+
 func _ready() -> void:
 	%StockMenuContainer.stock_dragging.connect(drag_item)
 	purchase_receipt.make_offer.connect(sales_attempt)
+	purchase_receipt.finalize_purchase.connect(finalize_purchase)
 	fill_NPC_queue()
 	store_room.floor_and_ceiling_size(StoreInfo.store_floor_size())
 	set_counter()
@@ -72,6 +80,8 @@ func drag_item(item:PanelContainer)->void:
 ## ------------ NPC CONTROLS
 func NPC_arrival()->void:
 	return
+func NPC_speak(dialogueChoice:String)->void:
+	DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,dialogueChoice,[{"bubble" = dialog_bubble}])
 func set_NPC(npc:NPC,shopperNO:int = 1)->void:
 	var npcname = npc.get_ID()
 	if shopperNO == 1:
@@ -79,9 +89,12 @@ func set_NPC(npc:NPC,shopperNO:int = 1)->void:
 	var tween : Tween = create_tween()
 	tween.tween_property(shopper_1, "modulate:a", 1.0,0.5)
 	char_dialog = npc.get_dialogue()
+	print("NPC: ", npc.get_ID())
+	print("Dialogue: ", char_dialog)
 	current_NPC = npc
 	#DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,"start",[{"bubble" = dialog_bubble}])
-	DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,"sup",[{"bubble" = dialog_bubble}])
+	NPC_speak("sup")
+	#DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,"sup",[{"bubble" = dialog_bubble}])
 func animate_NPC(bodypart:String,anim:String)->void:
 	shopper_1.body_anim(bodypart,anim)
 func talkinganimate(on:bool)->void:
@@ -124,79 +137,9 @@ func prefs(character:String, typeofpref:String, numberofprefs:int = 0, in_dialog
 		var randompick : int = randi_range(0,tagslooking.size()-1)
 		sentence += bbcodestart + tagslooking[randompick] + "[/color]"
 	return sentence
-
-##---- Sales Management
-func sales_attempt()->void:
-	var items_and_prices : Dictionary[Item, Vector3] = purchase_receipt.get_items_and_prices()
-	var remaining_money: int = ItemRegistry.convert_to_copper(current_NPC.get_money_held())
-	var items_by_need : Array[Dictionary] = []
-
-	for item in items_and_prices.keys():
-		var item_need : float
-
-		if item.get_item_type() == "armor":
-			item_need = current_NPC.get_needs()[str(item.slot_worn() + "_armor")]
-		else:
-			item_need = current_NPC.get_needs()[item.get_item_type()]
-
-		items_by_need.append({
-			"item": item,
-			"need": item_need
-		})
-
-	for item_index in range(items_by_need.size()):
-		for comparison_index in range(item_index + 1, items_by_need.size()):
-			if items_by_need[comparison_index]["need"] > items_by_need[item_index]["need"]:
-				var temp = items_by_need[item_index]
-				items_by_need[item_index] = items_by_need[comparison_index]
-				items_by_need[comparison_index] = temp
-
-	for entry in items_by_need:
-		var item: Item = entry["item"]
-		if not willingness_to_buy.has(item):
-			calculate_cost_willingness(item)
-
-		var asking_price: int = ItemRegistry.convert_to_copper(items_and_prices[item])
-		remaining_money -= evaluate_price(item, asking_price, remaining_money)
-func calculate_cost_willingness(item:Item):
-	var true_value: int = ItemRegistry.convert_to_copper(item.get_true_value())
-	var item_need: float
-	if item.get_item_type() == "armor":
-		item_need = current_NPC.get_needs()[str(item.slot_worn() + "_armor")]
-	else:
-		item_need = current_NPC.get_needs()[item.get_item_type()]
-	var random_willingness: float = randf_range(0.9, 1.0)
-
-	var personal_value: int = roundi(true_value * ((item_need + random_willingness) / 2.0))
-
-	willingness_to_buy[item] = personal_value
-	
-func evaluate_price(item: Item, asking_price: int, remaining_money:int) -> int:
-	var personal_value: float = willingness_to_buy[item]
-
-	var price_ratio: float = float(asking_price) / personal_value
-
-	print("Available money: ", remaining_money)
-	print("Personal value: ", personal_value)
-	print("Asking price: ", asking_price)
-	print("Price ratio: ", price_ratio)
-	if asking_price > remaining_money:
-		print("NPC will refuse this item (not enough money)")
-		return 0
-
-	if price_ratio > 1.2:
-		print("NPC will refuse this item")
-		return 0
-	elif price_ratio > 1.0:
-		print("NPC will haggle for this item")
-		return 0
-	else:
-		print("NPC will accept this item")
-		return asking_price
-	if asking_price > remaining_money:
-		#rturn 0 is haggling or refusing
-		return 0
-	return 0
+func NPC_leave()->void:
+	var tween : Tween = create_tween()
+	tween.tween_property(shopper_1, "modulate:a", 0.0,0.5)
 ## --------- Queue Manager
 func fill_NPC_queue()->void:
 	NPC_queue = ScheduleManager.player_shop_visitors()
@@ -218,7 +161,127 @@ func end_conversation()->void:
 	await tween.finished
 	await get_tree().create_timer(1).timeout
 	continue_queue()
+##---- Sales Management
+func sales_attempt()->void:
+	var items_and_prices : Dictionary[Item, Vector3] = purchase_receipt.get_items_and_prices()
+	var remaining_money: int = ItemRegistry.convert_to_copper(current_NPC.get_money_held())
+	var items_by_need : Array[Dictionary] = []
 
+	for item in items_and_prices.keys():
+		var item_need : float = get_item_need(item)
+
+		items_by_need.append({
+			"item": item,
+			"need": item_need
+		})
+
+	for item_index in range(items_by_need.size()):
+		for comparison_index in range(item_index + 1, items_by_need.size()):
+			if items_by_need[comparison_index]["need"] > items_by_need[item_index]["need"]:
+				var temp = items_by_need[item_index]
+				items_by_need[item_index] = items_by_need[comparison_index]
+				items_by_need[comparison_index] = temp
+
+	for entry in items_by_need:
+		var item: Item = entry["item"]
+		if not willingness_to_buy.has(item):
+			calculate_cost_willingness(item)
+
+		var asking_price: int = ItemRegistry.convert_to_copper(items_and_prices[item])
+		
+		var result: Dictionary = evaluate_price(item, asking_price, remaining_money)
+		match result["decision"]:
+			"accepted":
+				accepted_items[item] = result["price"]
+				remaining_money -= result["price"]
+
+			"haggling":
+				haggling_items[item] = result["price"]
+
+			"refused":
+				refused_items.append(item)
+	if haggling_items.size() > 0:
+		NPC_haggle()
+	elif accepted_items.size() > 0 and refused_items.size() > 0:
+		NPC_speak("partialacceptance")
+		NPC_haggle()
+	elif accepted_items.size() > 0:
+		finalize_purchase()
+	else:
+		NPC_speak("refusal")
+func calculate_cost_willingness(item:Item):
+	var true_value: int = ItemRegistry.convert_to_copper(item.get_true_value())
+	var NPC_wealth : float = float(ItemRegistry.convert_to_copper(current_NPC.get_money_held())) / true_value
+	var wealth_modifier : float = clampf(NPC_wealth / 5.0, 0.8, 1.2)
+	var item_need: float = get_item_need(item)
+
+	var random_willingness: float = randf_range(0.9, 1.0)
+
+	var personal_value : int = roundi(true_value * (1.0 + (item_need * 0.25)) * random_willingness * wealth_modifier)
+
+	willingness_to_buy[item] = personal_value
+func evaluate_price(item: Item, asking_price: int, remaining_money:int) -> Dictionary:
+	var personal_value: float = willingness_to_buy[item]
+	var item_need : float = get_item_need(item)
+	var price_ratio: float = float(asking_price) / personal_value
+
+	print("Available money: ", remaining_money)
+	print("Personal value: ", personal_value)
+	print("Asking price: ", asking_price)
+	print("Price ratio: ", price_ratio)
+	
+	if asking_price > remaining_money:
+		print("NPC will refuse this item (not enough money)")
+		var item_decision: Dictionary
+		item_decision["decision"] = "refused"
+		item_decision["price"] = 0
+		return item_decision
+	
+	#NPC refuses item at this price
+	if price_ratio > 1.3 and item_need <= 0.4:
+		print("NPC will refuse this item")
+		var item_decision: Dictionary
+		item_decision["decision"] = "refused"
+		item_decision["price"] = 0
+		return item_decision
+	#NPC will make counteroffer
+	elif price_ratio > 1.1:
+		print("NPC will haggle for this item")
+		var counter_offer: int = int(personal_value)
+		var item_decision: Dictionary
+		item_decision["decision"] = "haggling"
+		item_decision["price"] = counter_offer
+		#NPC_haggle()
+		return item_decision
+	else:
+		#NPC will accept tat this price
+		print("NPC will accept this item")
+		var item_decision: Dictionary
+		item_decision["decision"] = "accepted"
+		item_decision["price"] = asking_price
+		return item_decision
+func get_item_need(item: Item) -> float:
+	if item.get_item_type() == "armor":
+		return current_NPC.get_needs()[str(item.slot_worn() + "_armor")]
+	else:
+		return current_NPC.get_needs()[item.get_item_type()]
+func NPC_haggle()->void:
+	NPC_speak("counteroffer")
+	purchase_receipt.NPC_haggle(accepted_items,haggling_items,refused_items)
+func finalize_purchase()->void:
+	NPC_speak("completepurchase")
+	print(haggling_items)
+	print(haggling_items.keys())
+	for item in haggling_items.keys():
+		accepted_items[item] = haggling_items[item]
+	haggling_items.clear()
+	for item in accepted_items.keys():
+		for node in %CounterItemHolder.get_children():
+			if node.get_item() == item:
+				node.queue_free()
+	purchase_receipt.toss_receipt()
+	StoreInfo.add_money(purchase_receipt.get_total())
+	print("The store not has ", StoreInfo.money_in_chest.x, "g,", StoreInfo.money_in_chest.y, "s, ", StoreInfo.money_in_chest.z, "c")
 ##---------- Inputs
 func _input(event):
 	if event is InputEventMouseButton:

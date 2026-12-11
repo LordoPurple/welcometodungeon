@@ -20,7 +20,8 @@ func assign_item(item:Item)->void:
 	collider.shape = RectangleShape2D.new()
 	collider.shape.size = self.texture.get_size() - Vector2(10,10)
 
-
+func get_item()->Item:
+	return item_representing
 func _on_area_2d_mouse_entered() -> void:
 	mouse_inside = true
 	#print("mouse inside")

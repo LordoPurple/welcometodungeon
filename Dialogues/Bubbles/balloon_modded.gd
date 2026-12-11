@@ -199,6 +199,7 @@ func change_speaker(speaker:String)->void:
 ## Allow player to click screen without canvas blocking
 func await_player_input(on: bool) -> void:
 	keep_last_line = on
+	print("awaiting player input")
 
 #region Signals
 

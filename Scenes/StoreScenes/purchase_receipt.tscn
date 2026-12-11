@@ -5,9 +5,12 @@
 [ext_resource type="Script" uid="uid://b46ee8m621ooh" path="res://Scenes/StoreScenes/purchase_receipt.gd" id="2_21lon"]
 [ext_resource type="Texture2D" uid="uid://du05f7yl4xwfs" path="res://Art/Menus/purchase_receipt_submit.png" id="4_udf6p"]
 [ext_resource type="Texture2D" uid="uid://cx3ey81dfugd6" path="res://Art/Menus/purchase_receipt_submit_hovered.png" id="5_oosty"]
+[ext_resource type="Texture2D" uid="uid://b86cuq7yn1xhl" path="res://Art/Menus/purchase_receipt_close.png" id="6_2oe0k"]
+[ext_resource type="Texture2D" uid="uid://dnp81wlich3qg" path="res://Art/Menus/purchase_receipt_close_hovered.png" id="7_eoxor"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cfhek"]
 texture = ExtResource("1_h1pgr")
+region_rect = Rect2(0, 0, 239, 324)
 
 [node name="PurchaseReceipt" type="PanelContainer" unique_id=531972534]
 custom_maximum_size = Vector2(221.5, -1)
@@ -19,7 +22,7 @@ offset_left = 1.8799744
 offset_top = 2.0
 offset_right = 0.23999023
 offset_bottom = -3.0000305
-grow_horizontal = 0
+grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -69,25 +72,46 @@ size_flags_vertical = 3
 [node name="TotalMargin" type="MarginContainer" parent="ContentsMargin/AllContents" unique_id=133554462]
 layout_mode = 2
 
-[node name="TotalContainer" type="HBoxContainer" parent="ContentsMargin/AllContents/TotalMargin" unique_id=479266607]
+[node name="VBoxContainer" type="VBoxContainer" parent="ContentsMargin/AllContents/TotalMargin" unique_id=1401800516]
 layout_mode = 2
 
-[node name="Total" type="Label" parent="ContentsMargin/AllContents/TotalMargin/TotalContainer" unique_id=449857923]
+[node name="DCTracker" type="HBoxContainer" parent="ContentsMargin/AllContents/TotalMargin/VBoxContainer" unique_id=1857024821]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="DifficultyLabel" type="Label" parent="ContentsMargin/AllContents/TotalMargin/VBoxContainer/DCTracker" unique_id=851655780]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_5ckky")
+text = "Difficulty: "
+
+[node name="DC" type="Label" parent="ContentsMargin/AllContents/TotalMargin/VBoxContainer/DCTracker" unique_id=1074208068]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_5ckky")
+text = "10"
+
+[node name="TotalContainer" type="HBoxContainer" parent="ContentsMargin/AllContents/TotalMargin/VBoxContainer" unique_id=479266607]
+layout_mode = 2
+
+[node name="Total" type="Label" parent="ContentsMargin/AllContents/TotalMargin/VBoxContainer/TotalContainer" unique_id=449857923]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_5ckky")
 text = "Total"
 
-[node name="spacer" type="Control" parent="ContentsMargin/AllContents/TotalMargin/TotalContainer" unique_id=2047583946]
+[node name="spacer" type="Control" parent="ContentsMargin/AllContents/TotalMargin/VBoxContainer/TotalContainer" unique_id=2047583946]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="ContentsMargin/AllContents/TotalMargin/TotalContainer" unique_id=13769426]
+[node name="MarginContainer" type="MarginContainer" parent="ContentsMargin/AllContents/TotalMargin/VBoxContainer/TotalContainer" unique_id=13769426]
 layout_mode = 2
 theme_override_constants/margin_left = 44
 theme_override_constants/margin_right = 9
 
-[node name="FinalPrice" type="Label" parent="ContentsMargin/AllContents/TotalMargin/TotalContainer/MarginContainer" unique_id=421668352]
+[node name="FinalPrice" type="Label" parent="ContentsMargin/AllContents/TotalMargin/VBoxContainer/TotalContainer/MarginContainer" unique_id=421668352]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -99,11 +123,31 @@ position = Vector2(-22.96, 5.69)
 
 [node name="TextureButton" type="TextureButton" parent="Sprite2D" unique_id=2002958936]
 texture_filter = 1
-offset_left = 213.45998
-offset_top = 240.31
-offset_right = 244.45998
-offset_bottom = 265.31015
+anchors_preset = -1
+anchor_left = 213.46
+anchor_top = 240.31001
+anchor_right = 244.46
+anchor_bottom = 265.31
+offset_left = -3.0517578e-05
+offset_top = -1.5258789e-05
+offset_right = -3.0517578e-05
+offset_bottom = 0.00015258789
 texture_normal = ExtResource("4_udf6p")
 texture_hover = ExtResource("5_oosty")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1928728888]
+
+[node name="TextureButton" type="TextureButton" parent="Sprite2D2" unique_id=1070322305]
+texture_filter = 1
+anchors_preset = -1
+anchor_left = 190.25002
+anchor_right = 221.25002
+anchor_bottom = 21.000002
+offset_left = -1.5258789e-05
+offset_top = 1.0
+offset_right = -1.5258789e-05
+offset_bottom = 19.999998
+texture_normal = ExtResource("6_2oe0k")
+texture_hover = ExtResource("7_eoxor")
 
 [connection signal="pressed" from="Sprite2D/TextureButton" to="." method="_on_texture_button_pressed"]

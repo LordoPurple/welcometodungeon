@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://carhm2g2nwxxf" path="res://Characters/Beatrice/BeatriceBody/beatrice_regularshirt.png" id="1_2rb5j"]
 [ext_resource type="Script" uid="uid://cysqsj5xlbm1e" path="res://Scripts/Resources/Armor.gd" id="2_5tb8f"]
-[ext_resource type="Resource" uid="uid://cr85n7bywh7ku" path="res://Characters/Beatrice/BeatriceDialog.dialogue" id="2_ne2qb"]
 [ext_resource type="Resource" uid="uid://cpa3m3c7cw8ff" path="res://Items/Armor/naked.tres" id="3_ne2qb"]
 [ext_resource type="Resource" uid="uid://hdwdxvelq0rl" path="res://Items/Weapons/unarmed.tres" id="4_5tb8f"]
 [ext_resource type="Texture2D" uid="uid://8x4agrpwj5kl" path="res://Characters/Beatrice/BeatriceBody/beatrice_eyes.png" id="5_ne2qb"]
@@ -14,6 +13,9 @@
 [ext_resource type="Script" uid="uid://bnael3r43unfc" path="res://Characters/NPCSchedule.gd" id="10_sjx7t"]
 [ext_resource type="Texture2D" uid="uid://dwmjxrvwjp2eu" path="res://Characters/Beatrice/BeatriceBody/beatrice_legs.png" id="10_tm0r3"]
 [ext_resource type="Texture2D" uid="uid://dg4pa4qa82usw" path="res://Characters/Beatrice/BeatriceBody/beatrice_rightarm.png" id="11_e5c6t"]
+
+[sub_resource type="Resource" id="Resource_5tb8f"]
+metadata/__load_path__ = "res://Characters/Beatrice/BeatriceDialog.dialogue"
 
 [sub_resource type="Resource" id="Resource_gwtx1"]
 script = ExtResource("10_sjx7t")
@@ -47,7 +49,7 @@ stats = Dictionary[String, int]({
 equipped_weapon = ExtResource("4_5tb8f")
 equipped_offhand = ExtResource("4_5tb8f")
 scheduling = Array[ExtResource("10_sjx7t")]([SubResource("Resource_gwtx1")])
-dialog = ExtResource("2_ne2qb")
+dialog = SubResource("Resource_5tb8f")
 hat_resource = ExtResource("7_bxlrq")
 hat_position = Vector2(-9.166667, -58.333332)
 head_resource = ExtResource("8_qe7w5")

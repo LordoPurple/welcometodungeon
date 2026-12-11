@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b84pwla8wjtyu" path="res://Characters/Eikea/EikiaBody/ikea_body.png" id="1_d2gqa"]
 [ext_resource type="Script" uid="uid://cysqsj5xlbm1e" path="res://Scripts/Resources/Armor.gd" id="1_siuur"]
 [ext_resource type="Resource" uid="uid://cpa3m3c7cw8ff" path="res://Items/Armor/naked.tres" id="2_bc7si"]
-[ext_resource type="Resource" uid="uid://8ah42n4k6s13" path="res://Characters/Eikea/EikiaDialog.dialogue" id="2_xnipy"]
+[ext_resource type="Resource" uid="uid://8ah42n4k6s13" path="res://Characters/Eikea/EikiaDialog.dialogue" id="2_e4svf"]
 [ext_resource type="Resource" uid="uid://hdwdxvelq0rl" path="res://Items/Weapons/unarmed.tres" id="3_d2gqa"]
 [ext_resource type="Script" uid="uid://bnael3r43unfc" path="res://Characters/NPCSchedule.gd" id="3_waid7"]
 [ext_resource type="Script" uid="uid://dci0p6dpcb8ph" path="res://Scripts/Resources/NPC.gd" id="4_fm0eg"]
@@ -32,11 +32,11 @@ preferred_armor = Array[String](["heavy"])
 likes = Array[String](["green", "natural", "risque", "metal", "drug", "holy"])
 dislikes = Array[String](["black", "modern", "heretical"])
 needs = Dictionary[String, float]({
-"chest_armor": 0.9,
+"chest_armor": 1.0,
 "feet_armor": 1.0,
 "head_armor": 1.0,
 "legs_armor": 1.0,
-"weapon": 0.7
+"weapon": 0.0
 })
 stats = Dictionary[String, int]({
 "Damage": 0,
@@ -52,9 +52,9 @@ stats = Dictionary[String, int]({
 })
 equipped_weapon = ExtResource("3_d2gqa")
 equipped_offhand = ExtResource("3_d2gqa")
-money_on_hand = Vector3i(0, 4, 0)
+money_on_hand = Vector3i(0, 3, 0)
 scheduling = Array[ExtResource("3_waid7")]([SubResource("Resource_mtyq6")])
-dialog = ExtResource("2_xnipy")
+dialog = ExtResource("2_e4svf")
 head_resource = ExtResource("6_tsj77")
 head_position = Vector2(-4, -83.5)
 eyes_resource = ExtResource("4_xnipy")

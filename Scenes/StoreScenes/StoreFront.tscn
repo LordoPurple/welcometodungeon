@@ -98,6 +98,10 @@ texture_hover = ExtResource("8_5f51a")
 
 [node name="PurchaseReceipt" parent="CanvasLayer" unique_id=531972534 node_paths=PackedStringArray("Store") instance=ExtResource("10_hsu7a")]
 unique_name_in_owner = true
+anchor_left = 0.652
+anchor_right = 0.998
+offset_left = 0.7200012
+offset_right = 0.77996826
 grow_horizontal = 1
 grow_vertical = 1
 Store = NodePath("../..")

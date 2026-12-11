@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://c57l5mcp7avb3" path="res://Characters/Alric/AlricBody/alricbody_regularshirt.png" id="1_l8kd7"]
 [ext_resource type="Script" uid="uid://cysqsj5xlbm1e" path="res://Scripts/Resources/Armor.gd" id="2_gwtx1"]
-[ext_resource type="Resource" uid="uid://cibkcs42ni4rw" path="res://Characters/Alric/AlricDialog.dialogue" id="2_v35u5"]
 [ext_resource type="Resource" uid="uid://cpa3m3c7cw8ff" path="res://Items/Armor/naked.tres" id="3_v35u5"]
 [ext_resource type="Resource" uid="uid://hdwdxvelq0rl" path="res://Items/Weapons/unarmed.tres" id="4_gwtx1"]
 [ext_resource type="Texture2D" uid="uid://c78hmu6ajedcq" path="res://Characters/Alric/AlricBody/alric_eyes.png" id="5_v35u5"]
@@ -15,6 +14,9 @@
 [ext_resource type="Script" uid="uid://dci0p6dpcb8ph" path="res://Scripts/Resources/NPC.gd" id="10_l8kd7"]
 [ext_resource type="Texture2D" uid="uid://cudnjqvxsiubm" path="res://Characters/no_hat.png" id="10_p3x6f"]
 [ext_resource type="Script" uid="uid://bnael3r43unfc" path="res://Characters/NPCSchedule.gd" id="12_p3x6f"]
+
+[sub_resource type="Resource" id="Resource_v35u5"]
+metadata/__load_path__ = "res://Characters/Alric/AlricDialog.dialogue"
 
 [sub_resource type="Resource" id="Resource_qbdsp"]
 script = ExtResource("12_p3x6f")
@@ -48,7 +50,7 @@ stats = Dictionary[String, int]({
 })
 equipped_offhand = ExtResource("4_gwtx1")
 scheduling = Array[ExtResource("12_p3x6f")]([SubResource("Resource_qbdsp")])
-dialog = ExtResource("2_v35u5")
+dialog = SubResource("Resource_v35u5")
 hat_resource = ExtResource("6_p3x6f")
 hat_position = Vector2(-6, -91)
 head_resource = ExtResource("7_q2fqo")

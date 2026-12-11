@@ -15,7 +15,28 @@ $> charbody.expression("frown","sad_side","default","default")
 Eikia: We're all just little mushrooms, in the end.
 => END
 
-~ sup
-Eikia: Yo.
-
+~ counteroffer
+$> game.await_player_input(true)
+% Eikia: The Great Mycellium wants me to be more frugal. How about this, instead?
+% Eikia: I have a counteroffer.
+% Eikia: I need this money for my continued service to the Great Mycellium. Here is my counteroffer.
 => END
+
+~ completepurchase
+% Eikia: Thanks. Good doing business.
+% Eikia: Cool. May the Great Mycellium watch over you.
+% Eikia: That works for me. Thanks.
+$> game.NPC_leave()
+=> END
+~ sup
+Eikia: Yo. What's goin on?
+=> END
+~ partialacceptance
+$> game.await_player_input(true)
+% Eikia: This will do me just fine.
+% Eikia: The Great Mycellium just needs me to have this. You can keep the other stuff.
+=> END
+
+~ refusal
+Eikia: No.
+=>END
