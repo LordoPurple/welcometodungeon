@@ -89,9 +89,10 @@ func set_NPC(npc:NPC,shopperNO:int = 1)->void:
 	var tween : Tween = create_tween()
 	tween.tween_property(shopper_1, "modulate:a", 1.0,0.5)
 	char_dialog = npc.get_dialogue()
-	print("NPC: ", npc.get_ID())
-	print("Dialogue: ", char_dialog)
+	#print("NPC: ", npc.get_ID())
+	#print("Dialogue: ", char_dialog)
 	current_NPC = npc
+	purchase_receipt.set_NPC_budget(current_NPC.get_money_held())
 	#DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,"start",[{"bubble" = dialog_bubble}])
 	NPC_speak("sup")
 	#DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,"sup",[{"bubble" = dialog_bubble}])
@@ -166,7 +167,16 @@ func sales_attempt()->void:
 	var items_and_prices : Dictionary[Item, Vector3] = purchase_receipt.get_items_and_prices()
 	var remaining_money: int = ItemRegistry.convert_to_copper(current_NPC.get_money_held())
 	var items_by_need : Array[Dictionary] = []
-
+	
+	#Checks how much we're breaking NPCs budget
+	var total_asking_price: int = 0
+	for price in items_and_prices.values():
+		total_asking_price += ItemRegistry.convert_to_copper(price)
+	var budget_ratio: float = 0.0
+	if remaining_money > 0:
+		budget_ratio = float(total_asking_price) / remaining_money
+		
+		
 	for item in items_and_prices.keys():
 		var item_need : float = get_item_need(item)
 
@@ -174,7 +184,7 @@ func sales_attempt()->void:
 			"item": item,
 			"need": item_need
 		})
-
+	#organize by need
 	for item_index in range(items_by_need.size()):
 		for comparison_index in range(item_index + 1, items_by_need.size()):
 			if items_by_need[comparison_index]["need"] > items_by_need[item_index]["need"]:
@@ -189,7 +199,7 @@ func sales_attempt()->void:
 
 		var asking_price: int = ItemRegistry.convert_to_copper(items_and_prices[item])
 		
-		var result: Dictionary = evaluate_price(item, asking_price, remaining_money)
+		var result: Dictionary = evaluate_price(item, asking_price, remaining_money, budget_ratio)
 		match result["decision"]:
 			"accepted":
 				accepted_items[item] = result["price"]
@@ -197,6 +207,7 @@ func sales_attempt()->void:
 
 			"haggling":
 				haggling_items[item] = result["price"]
+				remaining_money -= result["price"]
 
 			"refused":
 				refused_items.append(item)
@@ -220,7 +231,7 @@ func calculate_cost_willingness(item:Item):
 	var personal_value : int = roundi(true_value * (1.0 + (item_need * 0.25)) * random_willingness * wealth_modifier)
 
 	willingness_to_buy[item] = personal_value
-func evaluate_price(item: Item, asking_price: int, remaining_money:int) -> Dictionary:
+func evaluate_price(item: Item, asking_price: int, remaining_money:int,budget_ratio:float) -> Dictionary:
 	var personal_value: float = willingness_to_buy[item]
 	var item_need : float = get_item_need(item)
 	var price_ratio: float = float(asking_price) / personal_value
@@ -245,9 +256,16 @@ func evaluate_price(item: Item, asking_price: int, remaining_money:int) -> Dicti
 		item_decision["price"] = 0
 		return item_decision
 	#NPC will make counteroffer
-	elif price_ratio > 1.1:
+	var haggle_threshold: float = 1.1
+
+	if budget_ratio >= 0.75:
+		haggle_threshold = .2
+	elif budget_ratio >= 0.5:
+		haggle_threshold = 1.05
+	if price_ratio > haggle_threshold:
 		print("NPC will haggle for this item")
-		var counter_offer: int = int(personal_value)
+		#make sure they can't counteroffer above my price, their personal value or their remaining money
+		var counter_offer: int = mini(mini(roundi(personal_value * 0.9), asking_price - 1), remaining_money)
 		var item_decision: Dictionary
 		item_decision["decision"] = "haggling"
 		item_decision["price"] = counter_offer

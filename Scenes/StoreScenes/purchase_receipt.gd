@@ -3,6 +3,8 @@ var items_for_sale : Array[Item]
 var item_tag_connections : Dictionary[Item,HBoxContainer]
 var NPC_offer : bool = false
 var rolling_for_haggle:bool = false
+var NPC_budget : Vector3i 
+var total_price:Vector3i
 @export var Store : Node3D
 signal make_offer
 signal finalize_purchase
@@ -24,9 +26,11 @@ func get_items_and_prices()->Dictionary[Item,Vector3]:
 func get_total()->Vector3i:
 	var total : Vector3i = Vector3i(0,0,0)
 	%FinalPrice.text = ""
+	
 	for child in %ItemsSelling.get_children():
 		total += child.get_price()
 		#print("FUll price is: ", total)
+	total = ItemRegistry.convert_to_gold(ItemRegistry.convert_to_copper(total))
 	if total.x > 0:
 		%FinalPrice.text += str(total.x) + "g"
 	if total.y > 0:
@@ -38,13 +42,28 @@ func get_total()->Vector3i:
 			%FinalPrice.text += ", "
 		%FinalPrice.text += str(total.z) + "c"
 	if using_NPC_haggle_price():
-		%DCTracker.hide()
+		#print("using NPC haggle price")
+		show_DC(false)
 		rolling_for_haggle = false
 	else:
-		%DCTracker.show()
+		#print("NOT using NPC haggle price")
+		show_DC(true)
 		rolling_for_haggle = true
 		%DC.text = str(calculate_haggle_DC())
+	total_price = total
+	
+	if !within_budget():
+		%BudgetLabel.show()
+	else:
+		%BudgetLabel.hide()
 	return total
+func show_DC(on:bool)->void:
+	if on:
+		%DifficultyLabel.show()
+		%DC.show()
+	else:
+		%DifficultyLabel.hide()
+		%DC.hide()
 func toss_receipt()->void:
 	items_for_sale.clear()
 	for listing in %ItemsSelling.get_children():
@@ -76,14 +95,23 @@ func calculate_haggle_DC() -> int:
 		return 5
 
 	var average_difference: float = total_difference / item_count
-	var DC: int = 5 + roundi(average_difference * 40)
+	var DC: int = 5 + maxi(0, roundi((average_difference - 0.1) * 30))
 
 	return maxi(1, DC)
+func set_NPC_budget(budget:Vector3i)->void:
+	NPC_budget = budget
+func within_budget()->bool:
+	var withinbudget : bool = true
+	if ItemRegistry.convert_to_copper(total_price) > ItemRegistry.convert_to_copper(NPC_budget):
+		withinbudget = false
+	return withinbudget
 func using_NPC_haggle_price()->bool:
 	var price_is_haggle_price: bool = true
 	for listing in %ItemsSelling.get_children():
-		if listing.get_price() != listing.get_haggle_price():
-			price_is_haggle_price = false
+		if listing.NPC_haggling:
+			if listing.get_price() > listing.get_haggle_price():
+				price_is_haggle_price = false
+
 	return price_is_haggle_price
 func haggle_roll()->void:
 	var roll : int = 3
@@ -104,11 +132,12 @@ func haggle_roll()->void:
 				listing.set_value(listing.haggle_price)
 		rolling_for_haggle = false
 func _on_texture_button_pressed() -> void:
-	if !NPC_offer:
-		make_offer.emit()
-		for listing in %ItemsSelling.get_children():
-			listing.set_original_asking_price()
-	elif rolling_for_haggle:
-		haggle_roll()
-	else:
-		finalize_purchase.emit()
+	if within_budget():
+		if !NPC_offer:
+			for listing in %ItemsSelling.get_children():
+				listing.set_original_asking_price()
+			make_offer.emit()
+		elif rolling_for_haggle:
+			haggle_roll()
+		else:
+			finalize_purchase.emit()

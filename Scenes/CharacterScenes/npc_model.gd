@@ -46,7 +46,7 @@ func expression(face:String,eyes_express:String = "default", leftarm_express:Str
 func set_NPC_to_model(charName:String)->void:
 	var char_resource:NPC
 	char_resource = NPCManager.get_NPC(charName)
-	print("sent_NPC_to_model getting ", char_resource)
+	#print("sent_NPC_to_model getting ", char_resource)
 	if char_resource.get_texture("hat"):
 		helm.texture = char_resource.get_texture("hat")
 	helm.position = char_resource.get_position("hat")

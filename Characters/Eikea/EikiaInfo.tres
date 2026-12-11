@@ -31,13 +31,6 @@ preferred_weapons = Array[String](["greataxe", "longsword"])
 preferred_armor = Array[String](["heavy"])
 likes = Array[String](["green", "natural", "risque", "metal", "drug", "holy"])
 dislikes = Array[String](["black", "modern", "heretical"])
-needs = Dictionary[String, float]({
-"chest_armor": 1.0,
-"feet_armor": 1.0,
-"head_armor": 1.0,
-"legs_armor": 1.0,
-"weapon": 0.0
-})
 stats = Dictionary[String, int]({
 "Damage": 0,
 "Defense": 0,
@@ -52,7 +45,7 @@ stats = Dictionary[String, int]({
 })
 equipped_weapon = ExtResource("3_d2gqa")
 equipped_offhand = ExtResource("3_d2gqa")
-money_on_hand = Vector3i(0, 3, 0)
+money_on_hand = Vector3i(0, 6, 0)
 scheduling = Array[ExtResource("3_waid7")]([SubResource("Resource_mtyq6")])
 dialog = ExtResource("2_e4svf")
 head_resource = ExtResource("6_tsj77")

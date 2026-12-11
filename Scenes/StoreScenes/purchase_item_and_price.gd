@@ -20,6 +20,7 @@ func set_value(value:Vector3i,is_haggle_value : bool = false)->void:
 	#print("Gold: ", value.x,"Silver: ", value.y,"Copper: ", value.z)
 	if is_haggle_value:
 		haggle_price = value
+		item_price = value
 		NPC_haggling = true
 	else:
 		item_price = value
@@ -69,6 +70,7 @@ func save_price_change() -> void:
 	price_changed.emit()
 func set_original_asking_price()->void:
 	original_asking_price = item_price
+	print("Original asking price: ", original_asking_price)
 
 func _on_gold_coins_text_submitted(new_text: String) -> void:
 	item_price.x = int(new_text)

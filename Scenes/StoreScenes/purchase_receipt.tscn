@@ -76,11 +76,11 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="DCTracker" type="HBoxContainer" parent="ContentsMargin/AllContents/TotalMargin/VBoxContainer" unique_id=1857024821]
-unique_name_in_owner = true
-visible = false
 layout_mode = 2
 
 [node name="DifficultyLabel" type="Label" parent="ContentsMargin/AllContents/TotalMargin/VBoxContainer/DCTracker" unique_id=851655780]
+unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_5ckky")
@@ -88,10 +88,28 @@ text = "Difficulty: "
 
 [node name="DC" type="Label" parent="ContentsMargin/AllContents/TotalMargin/VBoxContainer/DCTracker" unique_id=1074208068]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_5ckky")
-text = "10"
+text = "100"
+
+[node name="spacer" type="Control" parent="ContentsMargin/AllContents/TotalMargin/VBoxContainer/DCTracker" unique_id=786963944]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BudgetLabel" type="Label" parent="ContentsMargin/AllContents/TotalMargin/VBoxContainer/DCTracker" unique_id=1447780046]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.79607844, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("2_5ckky")
+theme_override_font_sizes/font_size = 13
+text = "Outside Budget"
+horizontal_alignment = 2
+vertical_alignment = 2
 
 [node name="TotalContainer" type="HBoxContainer" parent="ContentsMargin/AllContents/TotalMargin/VBoxContainer" unique_id=479266607]
 layout_mode = 2
