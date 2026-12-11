@@ -1,0 +1,38 @@
+import "res://Characters/_Player/PlayerDialog.dialogue" as player
+~ start
+if StateManager.check_flag("met_alric")
+	=> tutorial_met_alric
+???: Hi there! I noticed this shop opened up and had to check it out! 
+Beatrice: They call me Bold Beatrice, but you can just call me Beatrice! I've been dungeon-delving for a pretty long time
+Beatrice: and thought I would check out your town's dungeon!
+Beatrice: It's crazy to see an entire town built specifically around a dungeon!
+$> charbody.expression("frown","sarcastic_side") 
+Beatrice: Seems a little nerve-wracking to live next to.
+$> charbody.expression("smile","raised","raised","raised") 
+Beatrice: But hey, I don't live here! Anyway, I saw your shop and thought maybe I could buy a few things!
+$> charbody.expression("smile","default","raised") 
+Beatrice: Are you new to this? I'm pretty experienced, I could give you a rundown if you want!
+- Yes.
+	$> bubble.change_speaker("player")
+	=>< player/accepthelp
+	Beatrice: No problem! This is where a tutorial is gonna happen reeeaaal soon!
+- No.
+#	$> game.player_speak()
+	$> charbody.expression("frown","sad") 
+	$> bubble.change_speaker("player")
+	=>< player/refusehelp
+	Beatrice: Aite bet.
+	$> game.end_conversation()
+=> END
+
+~ tutorial_met_alric
+???: Oh hey! Did Alric just walk through here? I've been trying to catch up with him all day
+Beatrice: but he just never stops moving, that guy!
+Beatrice: Anyway, hey! I'm Bold Beatrice! Friends call me Beatrice. I'm with Alric, in case you can't tell
+Beatrice: from the alphabetical uniforms we've got. I think it's a cute gimmick.
+Beatrice: Anyway did he already give you the rundown?
+- Yeah.
+	$> bubble.change_speaker("player")
+	=>< player/generalaffirmative
+	Beatrice: Alright! This would probably be a second tutorial part or something, I don't know.
+	$> game.end_conversation()

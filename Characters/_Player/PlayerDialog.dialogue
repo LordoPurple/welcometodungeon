@@ -1,0 +1,20 @@
+~ accepthelp
+% Player: That'd be great.
+% Player: Yes, please.
+% Player: Sure.
+=> back_to_NPC
+
+~ refusehelp
+Player:  No, thanks.
+=> back_to_NPC
+
+~ generalaffirmative
+% Player: Yeah.
+% Player: Yep.
+% Player: Yes.
+=> back_to_NPC
+
+
+~ back_to_NPC
+$> bubble.change_speaker("NPC")
+=> END

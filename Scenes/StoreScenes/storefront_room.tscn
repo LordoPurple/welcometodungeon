@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cl002v44uxnqu"]
+
+[ext_resource type="Script" uid="uid://bqxv0gp3wcfyb" path="res://Scenes/StoreScenes/storefront_room.gd" id="1_6ai8v"]
+[ext_resource type="Texture2D" uid="uid://b2hei308mpeov" path="res://Art/Walls/3dtextures/floorDefault.png" id="2_fhjgr"]
+[ext_resource type="Material" uid="uid://bmlpfbmctqtxw" path="res://Art/MaterialSettings/wall.tres" id="3_jnkpc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_uamir"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5r86a"]
+albedo_texture = ExtResource("2_fhjgr")
+uv1_scale = Vector3(5.03, 5.03, 5.03)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_ypttd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xfv8g"]
+size = Vector3(0.001, 1, 1)
+
+[node name="Room" type="Node3D" unique_id=1097436272]
+script = ExtResource("1_6ai8v")
+
+[node name="floor" type="MeshInstance3D" parent="." unique_id=1727484985]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.03911537, 0, 0, 0, 1, 0.5, 0, 0.5)
+mesh = SubResource("BoxMesh_uamir")
+surface_material_override/0 = SubResource("StandardMaterial3D_5r86a")
+
+[node name="ceiling" type="MeshInstance3D" parent="." unique_id=1253307515]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.03911537, 0, 0, 0, 1, 0.5, 3.5, 0.5)
+mesh = SubResource("BoxMesh_ypttd")
+
+[node name="wallLeft" type="MeshInstance3D" parent="." unique_id=1429017554]
+unique_name_in_owner = true
+transform = Transform3D(0.083, 0, 0, 0, 3.5, -8.742278e-08, 0, 3.059797e-07, 1, -0.4995, 1.767144, 0)
+mesh = SubResource("BoxMesh_xfv8g")
+surface_material_override/0 = ExtResource("3_jnkpc")
+
+[node name="wallRight" type="MeshInstance3D" parent="." unique_id=446691647]
+unique_name_in_owner = true
+transform = Transform3D(-0.083, 0, 0, 0, -3.5, 8.742278e-08, 0, -3.059797e-07, -1, 0.5, 1.767, 0)
+mesh = SubResource("BoxMesh_xfv8g")
+surface_material_override/0 = ExtResource("3_jnkpc")
+
+[node name="wallBack" type="MeshInstance3D" parent="." unique_id=18868775]
+unique_name_in_owner = true
+transform = Transform3D(3.6280452e-09, 0, -1, 0, -3.5, 0, 0.083, 0, 4.371139e-08, 0, 1.75, 0.5)
+mesh = SubResource("BoxMesh_xfv8g")
+surface_material_override/0 = ExtResource("3_jnkpc")
+
+[node name="wallFront" type="MeshInstance3D" parent="." unique_id=361205688]
+unique_name_in_owner = true
+transform = Transform3D(-3.6280452e-09, 0, 1, 0, 3.5, 0, -0.083, 0, -4.371139e-08, 0, 1.75, -0.5)
+mesh = SubResource("BoxMesh_xfv8g")
+surface_material_override/0 = ExtResource("3_jnkpc")

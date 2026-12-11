@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://kbrs7go78wjn"]
+
+[ext_resource type="Script" uid="uid://cr35h5thv33gl" path="res://Scenes/Furniture/furniture_node.gd" id="1_k58si"]
+[ext_resource type="Texture2D" uid="uid://drg7eroel3rtd" path="res://Art/Indicators/standingicon.png" id="2_hdlfv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f3f6m"]
+size = Vector2(28, 29)
+
+[node name="Furniture" type="Node2D" unique_id=1898288096]
+script = ExtResource("1_k58si")
+
+[node name="FurnitureBody" type="Sprite2D" parent="." unique_id=1626551290]
+unique_name_in_owner = true
+
+[node name="Colliders" type="StaticBody2D" parent="." unique_id=958259769]
+unique_name_in_owner = true
+
+[node name="Collider" type="CollisionShape2D" parent="Colliders" unique_id=295600582]
+unique_name_in_owner = true
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_f3f6m")
+
+[node name="StandColliders" type="Area2D" parent="." unique_id=1169539951]
+unique_name_in_owner = true
+
+[node name="StandSpots" type="Node2D" parent="." unique_id=1149660776]
+unique_name_in_owner = true
+
+[node name="NodeRefs" type="Node2D" parent="." unique_id=1267942436]
+
+[node name="StandingIndicator" type="Sprite2D" parent="NodeRefs" unique_id=1570613775]
+unique_name_in_owner = true
+visible = false
+position = Vector2(-1, -33)
+texture = ExtResource("2_hdlfv")

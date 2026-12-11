@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bp2yl5wed2yj7"]
+
+[ext_resource type="Script" uid="uid://b2v21ppmwq3vf" path="res://furniture_3d_node.gd" id="1_cphtk"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ypttd"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ypttd"]
+
+[node name="Spotfinder" type="Node3D" unique_id=1431411074]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+script = ExtResource("1_cphtk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=904559022]
+mesh = SubResource("BoxMesh_ypttd")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1522865481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0170078, 0, 0)
+mesh = SubResource("BoxMesh_ypttd")
+
+[node name="CameraSet" type="MeshInstance3D" parent="." unique_id=194481419]
+unique_name_in_owner = true
+transform = Transform3D(-0.337, 4.1002455e-09, -2.7703031e-08, 0, 0.33372036, 0.044535387, 2.9461477e-08, 0.046901338, -0.31688574, 0.5, 1.215, -1.115)
+mesh = SubResource("SphereMesh_ypttd")

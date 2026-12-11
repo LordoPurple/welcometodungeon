@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c6gkrxoq1rnfl"]
+
+[ext_resource type="Texture2D" uid="uid://bpr7cs4f42mlp" path="res://Art/Walls/walls.png" id="1_ndvdd"]
+
+[node name="TextureRect" type="NinePatchRect" unique_id=873673850]
+offset_right = 64.0
+offset_bottom = 64.0
+texture = ExtResource("1_ndvdd")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 18
+patch_margin_top = 18
+patch_margin_right = 18
+patch_margin_bottom = 18

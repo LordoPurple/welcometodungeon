@@ -1,0 +1,236 @@
+extends Node3D
+@export var store_room : Node3D
+@export var dialog_bubble:CanvasLayer
+@export var player_dialogue_bubble:CanvasLayer
+var char_dialog:Resource
+const SPOTFINDER = preload("uid://bp2yl5wed2yj7")
+@onready var player_cam = %PlayerView
+@onready var shopper_1: Sprite2D = %Shopper1
+@onready var inventory_menu_open : bool = false
+@onready var NPC_queue : Array[NPC]
+@onready var current_queue_number : int = 0
+@onready var current_NPC : NPC
+@onready var willingness_to_buy : Dictionary[Item,float]
+@onready var dragging_item : bool = false
+@onready var drag_preview : Sprite2D
+@onready var allow_dropping : bool = false
+@onready var items_on_counter: Array[Item]
+@onready var purchase_receipt : PanelContainer = %PurchaseReceipt
+func _ready() -> void:
+	%StockMenuContainer.stock_dragging.connect(drag_item)
+	purchase_receipt.make_offer.connect(sales_attempt)
+	fill_NPC_queue()
+	store_room.floor_and_ceiling_size(StoreInfo.store_floor_size())
+	set_counter()
+	set_furniture()
+	%StockMenuContainer.closing_menu.connect(inventory_menu_is_open)
+	set_queue()
+	dialog_bubble.dialogue_label.started_typing.connect(talkinganimate.bind(true))
+	dialog_bubble.dialogue_label.finished_typing.connect(talkinganimate.bind(false))
+	dialog_bubble.dialogue_label.skipped_typing.connect(talkinganimate.bind(false))
+func _process(delta: float) -> void:
+	if dragging_item:
+		drag_preview.global_position = get_viewport().get_mouse_position()
+		if %CounterItemHolder.get_global_rect().has_point(get_viewport().get_mouse_position()):
+			allow_dropping = true
+		else:
+			allow_dropping = false
+func poop()->void:
+	print("POOPY")
+
+func set_counter()->void:
+	var spot_finder : Node3D = SPOTFINDER.instantiate()
+	var origin_tile : Vector2i = StoreInfo.main_counter.placement_tiles[0]
+	spot_finder.position = Vector3(origin_tile.x*.5,0.5,origin_tile.y*.5)
+	spot_finder.rotation_degrees.y = -StoreInfo.main_counter.rotation_degrees
+	#spot_finder.position = Vector3(0.5,0,0.5)
+	add_child(spot_finder)
+	player_cam.position = (spot_finder.get_camera_point().global_position)
+	player_cam.rotation = spot_finder.get_camera_point().global_rotation
+
+func set_furniture()->void:
+	print("Amount of furniture? ", StoreInfo.furniturePlaced.size())
+	for piece in StoreInfo.furniturePlaced:
+		if piece != StoreInfo.main_counter.get_furniture_resource():
+			var furniture_added : Node3D = piece.get_model_scene().instantiate()
+			var placement : Vector2i = piece.get_location()
+			var rotation_set : float = piece.get_rotation()
+			furniture_added.global_position = Vector3(placement.x*.5,0.25,placement.y*.5)
+			furniture_added.rotation_degrees.y = -rotation_set
+			%Furniture.add_child(furniture_added)
+
+func await_player_input(on:bool)->void:
+	dialog_bubble.await_player_input(on)
+func drag_item(item:PanelContainer)->void:
+	print("receiving signal")
+	drag_preview = ScenePaths.ITEM_DRAG_PREVIEW.instantiate()
+	%CounterItemHolder.add_child(drag_preview)
+	drag_preview.begin_dragging(item.item_reference())
+	dragging_item = true
+	inventory_menu_open = false
+	%StockMenuContainer.deactivate_menu()
+## ------------ NPC CONTROLS
+func NPC_arrival()->void:
+	return
+func set_NPC(npc:NPC,shopperNO:int = 1)->void:
+	var npcname = npc.get_ID()
+	if shopperNO == 1:
+		shopper_1.set_NPC_to_model(npcname)
+	var tween : Tween = create_tween()
+	tween.tween_property(shopper_1, "modulate:a", 1.0,0.5)
+	char_dialog = npc.get_dialogue()
+	current_NPC = npc
+	#DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,"start",[{"bubble" = dialog_bubble}])
+	DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,"sup",[{"bubble" = dialog_bubble}])
+func animate_NPC(bodypart:String,anim:String)->void:
+	shopper_1.body_anim(bodypart,anim)
+func talkinganimate(on:bool)->void:
+	if on:
+		animate_NPC("head","talking")
+	else:
+		animate_NPC("head","default")
+func _on_ledgerbutton_pressed() -> void:
+	if !inventory_menu_open:
+		inventory_menu_open = true
+		%StockMenuContainer.activate_menu()
+func inventory_menu_is_open()->void:
+	if inventory_menu_open:
+		inventory_menu_open = false
+	else:
+		inventory_menu_open = true
+func prefs(character:String, typeofpref:String, numberofprefs:int = 0, in_dialogue:bool = true)->String:
+	var sentence : String = ""
+	var tagslooking : Array = NPCManager.get_NPC(character).get_preference_tags(typeofpref)
+	var bbcodestart: String
+	if typeofpref == "weapon" or typeofpref == "likes":
+		bbcodestart = "[color=dark_green]"
+	elif typeofpref == "armor":
+		bbcodestart = "[color=blue]"
+	elif typeofpref == "dislikes":
+		bbcodestart = "[color=red]"
+	for tag in tagslooking:
+		print("Looking at tag: ",tag)
+	## numberofprefs = -1 will return a random tag
+	## numberofprefs = 0 will return all of them
+	if numberofprefs == 0:
+		for i in range(tagslooking.size()):
+			sentence += bbcodestart + tagslooking[i] + "[/color]"
+			if i < tagslooking.size() - 1:
+				if in_dialogue:
+					sentence += " or "
+				else:
+					sentence += " , "
+	if numberofprefs == -1:
+		var randompick : int = randi_range(0,tagslooking.size()-1)
+		sentence += bbcodestart + tagslooking[randompick] + "[/color]"
+	return sentence
+
+##---- Sales Management
+func sales_attempt()->void:
+	var items_and_prices : Dictionary[Item, Vector3] = purchase_receipt.get_items_and_prices()
+	var remaining_money: int = ItemRegistry.convert_to_copper(current_NPC.get_money_held())
+	var items_by_need : Array[Dictionary] = []
+
+	for item in items_and_prices.keys():
+		var item_need : float
+
+		if item.get_item_type() == "armor":
+			item_need = current_NPC.get_needs()[str(item.slot_worn() + "_armor")]
+		else:
+			item_need = current_NPC.get_needs()[item.get_item_type()]
+
+		items_by_need.append({
+			"item": item,
+			"need": item_need
+		})
+
+	for item_index in range(items_by_need.size()):
+		for comparison_index in range(item_index + 1, items_by_need.size()):
+			if items_by_need[comparison_index]["need"] > items_by_need[item_index]["need"]:
+				var temp = items_by_need[item_index]
+				items_by_need[item_index] = items_by_need[comparison_index]
+				items_by_need[comparison_index] = temp
+
+	for entry in items_by_need:
+		var item: Item = entry["item"]
+		if not willingness_to_buy.has(item):
+			calculate_cost_willingness(item)
+
+		var asking_price: int = ItemRegistry.convert_to_copper(items_and_prices[item])
+		remaining_money -= evaluate_price(item, asking_price, remaining_money)
+func calculate_cost_willingness(item:Item):
+	var true_value: int = ItemRegistry.convert_to_copper(item.get_true_value())
+	var item_need: float
+	if item.get_item_type() == "armor":
+		item_need = current_NPC.get_needs()[str(item.slot_worn() + "_armor")]
+	else:
+		item_need = current_NPC.get_needs()[item.get_item_type()]
+	var random_willingness: float = randf_range(0.9, 1.0)
+
+	var personal_value: int = roundi(true_value * ((item_need + random_willingness) / 2.0))
+
+	willingness_to_buy[item] = personal_value
+	
+func evaluate_price(item: Item, asking_price: int, remaining_money:int) -> int:
+	var personal_value: float = willingness_to_buy[item]
+
+	var price_ratio: float = float(asking_price) / personal_value
+
+	print("Available money: ", remaining_money)
+	print("Personal value: ", personal_value)
+	print("Asking price: ", asking_price)
+	print("Price ratio: ", price_ratio)
+	if asking_price > remaining_money:
+		print("NPC will refuse this item (not enough money)")
+		return 0
+
+	if price_ratio > 1.2:
+		print("NPC will refuse this item")
+		return 0
+	elif price_ratio > 1.0:
+		print("NPC will haggle for this item")
+		return 0
+	else:
+		print("NPC will accept this item")
+		return asking_price
+	if asking_price > remaining_money:
+		#rturn 0 is haggling or refusing
+		return 0
+	return 0
+## --------- Queue Manager
+func fill_NPC_queue()->void:
+	NPC_queue = ScheduleManager.player_shop_visitors()
+	#for visitor in NPC_queue:
+		#print("AITE LEGGO: ",visitor.get_ID())
+func set_queue()->void:
+	#set_NPC(NPC_queue[current_queue_number])
+	set_NPC(NPCManager.get_NPC("eikia"))
+	return
+func continue_queue()->void:
+	current_queue_number += 1
+	if current_queue_number < NPC_queue.size():
+		set_queue()
+	else:
+		print("ALL DONE HERE")
+func end_conversation()->void:
+	var tween : Tween = create_tween()
+	tween.tween_property(shopper_1, "modulate:a", 0.0,0.5)
+	await tween.finished
+	await get_tree().create_timer(1).timeout
+	continue_queue()
+
+##---------- Inputs
+func _input(event):
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and (event.pressed or event.is_released()):
+			if dragging_item and allow_dropping:
+				var new_node : Sprite2D = ScenePaths.ITEM_NODE_2D.instantiate()
+				var item_being_dragged : Item = drag_preview.get_dragged_item()
+				new_node.assign_item(item_being_dragged)
+				%CounterItemHolder.add_child(new_node)
+				new_node.global_position = %CounterItemHolder.get_global_mouse_position()
+				items_on_counter.append(item_being_dragged)
+				dragging_item = false
+				purchase_receipt.add_to_sale(item_being_dragged)
+				%StockMenuContainer.remove_item_from_menu(item_being_dragged)
+				drag_preview.queue_free()

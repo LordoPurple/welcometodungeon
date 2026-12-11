@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Armor" format=3 uid="uid://dsv1jwmovk282"]
+
+[ext_resource type="Texture2D" uid="uid://dnsujx5cj7mcy" path="res://Items/Armor/Chest/Gambeson/gambeson_2d.png" id="1_bqpe2"]
+[ext_resource type="Script" uid="uid://cysqsj5xlbm1e" path="res://Scripts/Resources/Armor.gd" id="2_2as51"]
+
+[resource]
+script = ExtResource("2_2as51")
+durability = 2
+max_durability = 2
+classes = Array[int]([2, 5, 1])
+resistances = Array[String](["piercing", "bludgeoning", "slashing"])
+move_freedom = 1
+body_location = 1
+color = "white"
+armor_body_size = 2
+item_name = "Gambeson"
+item_type = 2
+est_value = Vector3i(0, 2, 0)
+true_value = Vector3i(0, 2, 0)
+item_image = ExtResource("1_bqpe2")
+item_ID = "gambeson"
+metadata/_custom_type_script = "uid://cysqsj5xlbm1e"

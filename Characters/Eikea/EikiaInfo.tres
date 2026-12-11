@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="NPC" format=3 uid="uid://ctso53467ye4a"]
+
+[ext_resource type="Texture2D" uid="uid://b84pwla8wjtyu" path="res://Characters/Eikea/EikiaBody/ikea_body.png" id="1_d2gqa"]
+[ext_resource type="Script" uid="uid://cysqsj5xlbm1e" path="res://Scripts/Resources/Armor.gd" id="1_siuur"]
+[ext_resource type="Resource" uid="uid://cpa3m3c7cw8ff" path="res://Items/Armor/naked.tres" id="2_bc7si"]
+[ext_resource type="Resource" uid="uid://8ah42n4k6s13" path="res://Characters/Eikea/EikiaDialog.dialogue" id="2_xnipy"]
+[ext_resource type="Resource" uid="uid://hdwdxvelq0rl" path="res://Items/Weapons/unarmed.tres" id="3_d2gqa"]
+[ext_resource type="Script" uid="uid://bnael3r43unfc" path="res://Characters/NPCSchedule.gd" id="3_waid7"]
+[ext_resource type="Script" uid="uid://dci0p6dpcb8ph" path="res://Scripts/Resources/NPC.gd" id="4_fm0eg"]
+[ext_resource type="Texture2D" uid="uid://bebjxo3ahu33i" path="res://Characters/Eikea/EikiaBody/ikea_eyes.png" id="4_xnipy"]
+[ext_resource type="Texture2D" uid="uid://c1wqbf3xhn7rc" path="res://Characters/Eikea/EikiaBody/ikea_feet.png" id="5_e4svf"]
+[ext_resource type="Texture2D" uid="uid://c1jjlnonpx0e7" path="res://Characters/Eikea/EikiaBody/ikea_head.png" id="6_tsj77"]
+[ext_resource type="Texture2D" uid="uid://j78ig60lbmml" path="res://Items/Weapons/Longswords/longsword_iron_2D.png" id="7_87kyg"]
+[ext_resource type="Texture2D" uid="uid://cmmu5aw0sh5e4" path="res://Characters/Eikea/EikiaBody/ikea_leftarm.png" id="8_0k0vs"]
+[ext_resource type="Texture2D" uid="uid://b1knrp3gt8vb7" path="res://Characters/Eikea/EikiaBody/ikdea_legs.png" id="9_j5jsm"]
+[ext_resource type="Texture2D" uid="uid://d3wxq0opy3sxg" path="res://Characters/Eikea/EikiaBody/ikea_rightarm.png" id="10_cpy4i"]
+
+[sub_resource type="Resource" id="Resource_mtyq6"]
+script = ExtResource("3_waid7")
+activity = "playershop"
+metadata/_custom_type_script = "uid://bnael3r43unfc"
+
+[resource]
+script = ExtResource("4_fm0eg")
+character_name = "Eikia"
+character_ID = "eikia"
+body_type = 4
+character_class = "Paladin"
+species = "Faun"
+preferred_weapons = Array[String](["greataxe", "longsword"])
+preferred_armor = Array[String](["heavy"])
+likes = Array[String](["green", "natural", "risque", "metal", "drug", "holy"])
+dislikes = Array[String](["black", "modern", "heretical"])
+needs = Dictionary[String, float]({
+"chest_armor": 0.9,
+"feet_armor": 1.0,
+"head_armor": 1.0,
+"legs_armor": 1.0,
+"weapon": 0.7
+})
+stats = Dictionary[String, int]({
+"Damage": 0,
+"Defense": 0,
+"Dexterity": 2,
+"Evasion": 0,
+"HP": 5,
+"Intelligence": 0,
+"Patience": 0,
+"Relationship": 0,
+"Strength": 3,
+"Wisdom": 2
+})
+equipped_weapon = ExtResource("3_d2gqa")
+equipped_offhand = ExtResource("3_d2gqa")
+money_on_hand = Vector3i(0, 4, 0)
+scheduling = Array[ExtResource("3_waid7")]([SubResource("Resource_mtyq6")])
+dialog = ExtResource("2_xnipy")
+head_resource = ExtResource("6_tsj77")
+head_position = Vector2(-4, -83.5)
+eyes_resource = ExtResource("4_xnipy")
+eyes_position = Vector2(-8.333333, -80.83333)
+body_resource = ExtResource("1_d2gqa")
+left_arm_resource = ExtResource("8_0k0vs")
+left_arm_position = Vector2(-61, -38.5)
+right_arm_resource = ExtResource("10_cpy4i")
+right_arm_position = Vector2(56, 42.5)
+legs_resource = ExtResource("9_j5jsm")
+legs_position = Vector2(10, 147)
+feet_resource = ExtResource("5_e4svf")
+feet_position = Vector2(11, 283)
+held_resource = ExtResource("7_87kyg")
+held_position = Vector2(57.500008, -40)
+held_rotation = 0.18675023
+held_scale = Vector2(1.32, 1.32)
+metadata/_custom_type_script = "uid://dci0p6dpcb8ph"

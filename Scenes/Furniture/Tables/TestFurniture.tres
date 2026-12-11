@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Furniture" format=3 uid="uid://cgya5supd6kbo"]
+
+[ext_resource type="Texture2D" uid="uid://c7kcvi8iqkv3j" path="res://Working/ItemIcon_Placehold_MEDIUM.png" id="1_2omih"]
+[ext_resource type="Script" uid="uid://d3kfexc3yy8v5" path="res://Scripts/Resources/Furniture.gd" id="2_2omih"]
+
+[resource]
+script = ExtResource("2_2omih")
+furniture_type = 1
+standing_location_coords = Array[Vector2]([Vector2(0, -1)])
+item_name = "FakeShelf"
+item_image = ExtResource("1_2omih")
+item_ID = "placehold"
+metadata/_custom_type_script = "uid://d3kfexc3yy8v5"

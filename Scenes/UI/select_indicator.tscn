@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://qhclxcbi7135"]
+
+[ext_resource type="Texture2D" uid="uid://du0wkfrmyacnq" path="res://Art/Indicators/selector1x1.png" id="1_2pdbl"]
+[ext_resource type="Script" uid="uid://68c5oe0llkhw" path="res://Scenes/UI/select_indicator.gd" id="2_63g86"]
+
+[sub_resource type="Animation" id="Animation_qft57"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_lf0fg"]
+resource_name = "default"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2snu4"]
+_data = {
+&"RESET": SubResource("Animation_qft57"),
+&"default": SubResource("Animation_lf0fg")
+}
+
+[node name="SelectIndicator" type="Sprite2D" unique_id=2059965426]
+position = Vector2(16, 16)
+texture = ExtResource("1_2pdbl")
+hframes = 2
+script = ExtResource("2_63g86")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1030910254]
+libraries/ = SubResource("AnimationLibrary_2snu4")
+autoplay = &"default"

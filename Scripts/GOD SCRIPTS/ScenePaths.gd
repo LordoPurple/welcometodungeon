@@ -1,0 +1,27 @@
+extends Node
+
+const STOREFRONT = "uid://v316p22qiy3v"
+
+##UI
+const FURNITURE_DRAG_PREVIEW = "res://Scenes/furniture_drag_preview.tscn"
+const ITEM_DRAG_PREVIEW = preload("uid://cj5om1v7soff7")
+const ITEM_NODE_2D = preload("uid://cm1jtp2ywihqm")
+const PURCHASE_ITEM_AND_PRICE = preload("uid://dl7np4psbfvh5")
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+func Scene(path:String) -> String:
+	match path:
+		"STOREFRONT":
+			return STOREFRONT
+		"FURNITURE_DRAG_PREVIEW":
+			return FURNITURE_DRAG_PREVIEW
+	return "no path found"

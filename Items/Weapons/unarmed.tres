@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://hdwdxvelq0rl"]
+
+[ext_resource type="Script" uid="uid://cmgbw5e7f2cuf" path="res://Scripts/Resources/Weapon.gd" id="1_pt224"]
+
+[resource]
+script = ExtResource("1_pt224")
+classes = Array[int]([0, 1, 2, 3, 4, 5, 6, 7])
+weap_damage_type = Array[int]([2])
+style = Array[String](["practical"])
+item_name = "Unarmed"
+item_type = 1
+item_ID = "unarmed"

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cexsjn3w1xht3"]
+
+[ext_resource type="Texture2D" uid="uid://c7kcvi8iqkv3j" path="res://Working/ItemIcon_Placehold_MEDIUM.png" id="1_ccasn"]
+[ext_resource type="Script" uid="uid://b683epnbtow8k" path="res://Scenes/UI/InventoryICON.gd" id="1_jd2tp"]
+[ext_resource type="Texture2D" uid="uid://dsjo1kg680nq2" path="res://Working/emptybox.png" id="2_ec0f6"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_exb25"]
+texture = ExtResource("2_ec0f6")
+
+[sub_resource type="FontVariation" id="FontVariation_72kej"]
+
+[node name="Icon" type="PanelContainer" unique_id=1585941425]
+custom_maximum_size = Vector2(64, 64)
+anchors_preset = -1
+anchor_right = 0.05
+anchor_bottom = 0.089
+offset_bottom = -0.040000916
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_jd2tp")
+
+[node name="ItemImage" type="TextureRect" parent="." unique_id=1156007503]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("1_ccasn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountContainer" type="MarginContainer" parent="ItemImage" unique_id=2031849914]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -15.0
+offset_top = -9.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_right = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="CountContainerPanel" type="PanelContainer" parent="ItemImage/CountContainer" unique_id=1740063100]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxTexture_exb25")
+
+[node name="ItemCount" type="Label" parent="ItemImage/CountContainer/CountContainerPanel" unique_id=1830636642]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = SubResource("FontVariation_72kej")
+theme_override_font_sizes/font_size = 8
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

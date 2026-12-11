@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Furniture" format=3 uid="uid://csa7pjheyn6k"]
+
+[ext_resource type="PackedScene" uid="uid://f2xatubbqcnt" path="res://Scenes/Furniture/Shelves/ShelfDoubleLong/shelfLong_model.tscn" id="1_m8a4l"]
+[ext_resource type="Texture2D" uid="uid://bobyjis5xoka2" path="res://Art/FurnitureArt/ShelfLong.png" id="2_wjp4h"]
+[ext_resource type="Script" uid="uid://d3kfexc3yy8v5" path="res://Scripts/Resources/Furniture.gd" id="3_bm6gs"]
+
+[resource]
+script = ExtResource("3_bm6gs")
+furniture_type = 1
+standing_location_coords = Array[Vector2]([Vector2(0, -2), Vector2(2, -2), Vector2(-2, -2)])
+item_name = "Single Shelf (Long)"
+grid_size = Vector2i(3, 1)
+occupied_cells = Array[Vector2i]([Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0)])
+item_image = ExtResource("2_wjp4h")
+item_ID = "shelf_double_long"
+item_3D_model = ExtResource("1_m8a4l")
+metadata/_custom_type_script = "uid://d3kfexc3yy8v5"

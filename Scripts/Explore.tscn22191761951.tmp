@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://p0k43bacaw6f"]
+
+[ext_resource type="Script" uid="uid://ygpwdieg57nj" path="res://Scripts/StoreExplore.gd" id="1_7185d"]
+[ext_resource type="TileSet" uid="uid://dq082g0ro2cln" path="res://floor_tile_set.tres" id="2_4j1lh"]
+[ext_resource type="PackedScene" uid="uid://c6gkrxoq1rnfl" path="res://Walls.tscn" id="2_68y7w"]
+[ext_resource type="PackedScene" uid="uid://dk2h133ygdr5r" path="res://Scenes/UI/furniture_inventory.tscn" id="4_68y7w"]
+[ext_resource type="Texture2D" uid="uid://dsjo1kg680nq2" path="res://Working/emptybox.png" id="5_v1orj"]
+[ext_resource type="PackedScene" uid="uid://qhclxcbi7135" path="res://Scenes/UI/select_indicator.tscn" id="6_qft57"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7tt32"]
+
+[node name="Store" type="Node2D" unique_id=1329496175 node_paths=PackedStringArray("floor_tilemap", "furniture_inventory_menu", "select_indicator", "walls_layer")]
+script = ExtResource("1_7185d")
+floor_tilemap = NodePath("FloorLayer")
+furniture_inventory_menu = NodePath("CanvasLayer/PanelContainer/FurnitureInventory")
+select_indicator = NodePath("SelectIndicator")
+walls_layer = NodePath("TextureRect")
+floor_size = Vector2i(4, 5)
+counter_startpoint = Vector2i(1, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1579087677]
+position = Vector2(147, 105)
+
+[node name="TextureRect" parent="." unique_id=873673850 instance=ExtResource("2_68y7w")]
+
+[node name="FloorLayer" type="TileMapLayer" parent="." unique_id=171698960]
+texture_filter = 1
+tile_set = ExtResource("2_4j1lh")
+
+[node name="Furniture" type="Node2D" parent="." unique_id=780255610]
+unique_name_in_owner = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=665296828]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=578052128]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme_override_styles/panel = SubResource("StyleBoxEmpty_7tt32")
+
+[node name="FurnitureInventory" parent="CanvasLayer/PanelContainer" unique_id=853172002 instance=ExtResource("4_68y7w")]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="DragPreview" type="Sprite2D" parent="." unique_id=1734543017]
+unique_name_in_owner = true
+visible = false
+texture = ExtResource("5_v1orj")
+
+[node name="SelectIndicator" parent="." unique_id=2059965426 instance=ExtResource("6_qft57")]

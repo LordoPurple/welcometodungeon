@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://baiggbe6asmgu"]
+
+[ext_resource type="Texture2D" uid="uid://drg7eroel3rtd" path="res://Art/Indicators/standingicon.png" id="1_2q7g5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7tt32"]
+size = Vector2(30, 30)
+
+[node name="StandingIndicator1" type="Sprite2D" unique_id=2014528184]
+texture = ExtResource("1_2q7g5")
+
+[node name="StandDetector" type="Area2D" parent="." unique_id=347087287]
+unique_name_in_owner = true
+
+[node name="ColliderBase" type="CollisionShape2D" parent="StandDetector" unique_id=135403514]
+unique_name_in_owner = true
+shape = SubResource("RectangleShape2D_7tt32")

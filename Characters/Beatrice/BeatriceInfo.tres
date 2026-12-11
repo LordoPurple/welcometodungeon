@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="NPC" format=3 uid="uid://c5b2vjxj15ijl"]
+
+[ext_resource type="Texture2D" uid="uid://carhm2g2nwxxf" path="res://Characters/Beatrice/BeatriceBody/beatrice_regularshirt.png" id="1_2rb5j"]
+[ext_resource type="Script" uid="uid://cysqsj5xlbm1e" path="res://Scripts/Resources/Armor.gd" id="2_5tb8f"]
+[ext_resource type="Resource" uid="uid://cr85n7bywh7ku" path="res://Characters/Beatrice/BeatriceDialog.dialogue" id="2_ne2qb"]
+[ext_resource type="Resource" uid="uid://cpa3m3c7cw8ff" path="res://Items/Armor/naked.tres" id="3_ne2qb"]
+[ext_resource type="Resource" uid="uid://hdwdxvelq0rl" path="res://Items/Weapons/unarmed.tres" id="4_5tb8f"]
+[ext_resource type="Texture2D" uid="uid://8x4agrpwj5kl" path="res://Characters/Beatrice/BeatriceBody/beatrice_eyes.png" id="5_ne2qb"]
+[ext_resource type="Texture2D" uid="uid://gv1iwjx0pc5b" path="res://Characters/Beatrice/BeatriceBody/beatrice_feet.png" id="6_eoc08"]
+[ext_resource type="Texture2D" uid="uid://cudnjqvxsiubm" path="res://Characters/no_hat.png" id="7_bxlrq"]
+[ext_resource type="Texture2D" uid="uid://4astyf6i2g6p" path="res://Characters/Beatrice/BeatriceBody/beatrice_head.png" id="8_qe7w5"]
+[ext_resource type="Texture2D" uid="uid://bmy430nq8lt4h" path="res://Characters/Beatrice/BeatriceBody/beatrice_leftarm.png" id="9_w6lme"]
+[ext_resource type="Script" uid="uid://dci0p6dpcb8ph" path="res://Scripts/Resources/NPC.gd" id="10_cfjbl"]
+[ext_resource type="Script" uid="uid://bnael3r43unfc" path="res://Characters/NPCSchedule.gd" id="10_sjx7t"]
+[ext_resource type="Texture2D" uid="uid://dwmjxrvwjp2eu" path="res://Characters/Beatrice/BeatriceBody/beatrice_legs.png" id="10_tm0r3"]
+[ext_resource type="Texture2D" uid="uid://dg4pa4qa82usw" path="res://Characters/Beatrice/BeatriceBody/beatrice_rightarm.png" id="11_e5c6t"]
+
+[sub_resource type="Resource" id="Resource_gwtx1"]
+script = ExtResource("10_sjx7t")
+activity = "tutorial"
+location = "playershop"
+metadata/_custom_type_script = "uid://bnael3r43unfc"
+
+[resource]
+script = ExtResource("10_cfjbl")
+character_name = "Beatrice"
+character_ID = "beatrice"
+body_type = 3
+character_class = "Ranger"
+species = "Human"
+preferred_weapons = Array[String](["bow"])
+preferred_armor = Array[String](["light", "leather"])
+likes = Array[String](["pink", "black", "natural"])
+dislikes = Array[String](["modern", "metal", "blue"])
+stats = Dictionary[String, int]({
+"Damage": 0,
+"Defense": 0,
+"Dexterity": 4,
+"Evasion": 0,
+"HP": 5,
+"Intelligence": 1,
+"Patience": 0,
+"Relationship": 0,
+"Strength": 1,
+"Wisdom": 3
+})
+equipped_weapon = ExtResource("4_5tb8f")
+equipped_offhand = ExtResource("4_5tb8f")
+scheduling = Array[ExtResource("10_sjx7t")]([SubResource("Resource_gwtx1")])
+dialog = ExtResource("2_ne2qb")
+hat_resource = ExtResource("7_bxlrq")
+hat_position = Vector2(-9.166667, -58.333332)
+head_resource = ExtResource("8_qe7w5")
+head_position = Vector2(-9, -62)
+eyes_resource = ExtResource("5_ne2qb")
+eyes_position = Vector2(-13.5, -63)
+body_resource = ExtResource("1_2rb5j")
+body_position = Vector2(0, 42)
+left_arm_resource = ExtResource("9_w6lme")
+left_arm_position = Vector2(-62.5, 29.5)
+right_arm_resource = ExtResource("11_e5c6t")
+right_arm_position = Vector2(57.5, 8.5)
+legs_resource = ExtResource("10_tm0r3")
+legs_position = Vector2(-2, 149.5)
+feet_resource = ExtResource("6_eoc08")
+feet_position = Vector2(-11.5, 243)
+held_resource = ExtResource("7_bxlrq")
+metadata/_custom_type_script = "uid://dci0p6dpcb8ph"

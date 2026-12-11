@@ -1,0 +1,631 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3]
+
+[ext_resource type="Script" uid="uid://dbs4435dsf3ry" path="res://addons/dialogue_manager/dialogue_resource.gd" id="1_bud58"]
+
+[resource]
+script = ExtResource("1_bud58")
+using_states = PackedStringArray()
+cues = {
+"player/accepthelp": "d1rh48gyghvo8@0",
+"player/back_to_NPC": "d1rh48gyghvo8@17",
+"player/generalaffirmative": "d1rh48gyghvo8@10",
+"player/refusehelp": "d1rh48gyghvo8@6",
+"start": "2"
+}
+character_names = PackedStringArray("???", "Alric")
+first_cue = "1"
+lines = {
+"1": {
+&"id": "1",
+&"next_id": "2",
+&"type": "cue"
+},
+"10": {
+&"character": "Alric",
+&"id": "10",
+&"next_id": "11",
+&"static_id": "",
+&"text": "But hey, I'm in need of supplies and I do love supporting the locals when I come through a town!",
+&"type": "dialogue"
+},
+"11": {
+&"id": "11",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "smile"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 41,
+&"type": "string",
+&"value": "raised"
+}, {
+&"i": 49,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "12",
+&"type": "mutation"
+},
+"12": {
+&"character": "Alric",
+&"id": "12",
+&"next_id": "13",
+&"static_id": "",
+&"text": "Are you new to this? I'm pretty experienced, I could give you a rundown if you want!",
+&"type": "dialogue"
+},
+"13": {
+&"id": "13",
+&"next_id": "14",
+&"responses": PackedStringArray("13", "25"),
+&"static_id": "",
+&"text": "Accept",
+&"type": "response"
+},
+"14": {
+&"id": "14",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 33,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "15",
+&"type": "mutation"
+},
+"15": {
+&"id": "15",
+&"is_snippet": true,
+&"next_id": "d1rh48gyghvo8@0",
+&"next_id_after": "16",
+&"type": "goto"
+},
+"16": {
+&"character": "Alric",
+&"id": "16",
+&"next_id": "17",
+&"static_id": "",
+&"text": "No problem! I'll help you out with the basics.",
+&"type": "dialogue"
+},
+"17": {
+&"character": "Alric",
+&"id": "17",
+&"next_id": "18",
+&"static_id": "",
+&"text": "I see you've got a gambeson and longsword in stock! So normally I'd say something like",
+&"type": "dialogue"
+},
+"18": {
+&"character": "Alric",
+&"id": "18",
+&"next_id": "19",
+&"static_id": "",
+&"text": "\"I'm looking for a weapon! I prefer to use a {{game.prefs(\"alric\",\"weapon\",-1)}}!\"",
+&"text_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 55,
+&"type": "variable",
+&"value": "game"
+}, {
+&"i": 59,
+&"type": "dot"
+}, {
+&"function": "prefs",
+&"i": 60,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 66,
+&"type": "string",
+&"value": "alric"
+}]), Array[Dictionary]([{
+&"i": 74,
+&"type": "string",
+&"value": "weapon"
+}]), Array[Dictionary]([{
+&"i": 83,
+&"type": "number",
+&"value": -1
+}, {
+&"i": 85,
+&"type": "parens_close"
+}])])
+}]),
+&"value_in_text": "{{game.prefs(\"alric\",\"weapon\",-1)}}"
+}]),
+&"type": "dialogue"
+},
+"19": {
+&"character": "Alric",
+&"id": "19",
+&"next_id": "20",
+&"static_id": "",
+&"text": "\"But if you've got any armor, my preferred types are {{game.prefs(\"alric\",\"armor\")}}.\"",
+&"text_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 63,
+&"type": "variable",
+&"value": "game"
+}, {
+&"i": 67,
+&"type": "dot"
+}, {
+&"function": "prefs",
+&"i": 68,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 74,
+&"type": "string",
+&"value": "alric"
+}]), Array[Dictionary]([{
+&"i": 82,
+&"type": "string",
+&"value": "armor"
+}, {
+&"i": 89,
+&"type": "parens_close"
+}])])
+}]),
+&"value_in_text": "{{game.prefs(\"alric\",\"armor\")}}"
+}]),
+&"type": "dialogue"
+},
+"2": {
+&"id": "2",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "StateManager"
+}, {
+&"i": 15,
+&"type": "dot"
+}, {
+&"function": "set_flag",
+&"i": 16,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "met_alric"
+}]), Array[Dictionary]([{
+&"i": 37,
+&"type": "variable",
+&"value": "true"
+}, {
+&"i": 41,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "3",
+&"type": "mutation"
+},
+"20": {
+&"character": "Alric",
+&"id": "20",
+&"next_id": "21",
+&"static_id": "",
+&"text": "\"I like something that's {{game.prefs(\"alric\",\"likes\")}}.\"",
+&"text_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 35,
+&"type": "variable",
+&"value": "game"
+}, {
+&"i": 39,
+&"type": "dot"
+}, {
+&"function": "prefs",
+&"i": 40,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 46,
+&"type": "string",
+&"value": "alric"
+}]), Array[Dictionary]([{
+&"i": 54,
+&"type": "string",
+&"value": "likes"
+}, {
+&"i": 61,
+&"type": "parens_close"
+}])])
+}]),
+&"value_in_text": "{{game.prefs(\"alric\",\"likes\")}}"
+}]),
+&"type": "dialogue"
+},
+"21": {
+&"id": "21",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "frown"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "angry"
+}]), Array[Dictionary]([{
+&"i": 39,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 49,
+&"type": "string",
+&"value": "raised"
+}, {
+&"i": 57,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "22",
+&"type": "mutation"
+},
+"22": {
+&"character": "Alric",
+&"id": "22",
+&"next_id": "23",
+&"static_id": "",
+&"text": "\"But I DON'T like things that are {{game.prefs(\"alric\",\"dislikes\")}}.\"",
+&"text_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 44,
+&"type": "variable",
+&"value": "game"
+}, {
+&"i": 48,
+&"type": "dot"
+}, {
+&"function": "prefs",
+&"i": 49,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 55,
+&"type": "string",
+&"value": "alric"
+}]), Array[Dictionary]([{
+&"i": 63,
+&"type": "string",
+&"value": "dislikes"
+}, {
+&"i": 73,
+&"type": "parens_close"
+}])])
+}]),
+&"value_in_text": "{{game.prefs(\"alric\",\"dislikes\")}}"
+}]),
+&"type": "dialogue"
+},
+"23": {
+&"id": "23",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "smile"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "squint"
+}]), Array[Dictionary]([{
+&"i": 40,
+&"type": "string",
+&"value": "raised"
+}]), Array[Dictionary]([{
+&"i": 49,
+&"type": "string",
+&"value": "default"
+}, {
+&"i": 58,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "24",
+&"type": "mutation"
+},
+"24": {
+&"character": "Alric",
+&"id": "24",
+&"next_id": "31",
+&"static_id": "",
+&"text": "Not everyone will just tell you what they want like that, either. Sometimes they're way more specific, or way more vague.",
+&"type": "dialogue"
+},
+"25": {
+&"id": "25",
+&"next_id": "26",
+&"static_id": "",
+&"text": "No, I know what I'm doing.",
+&"type": "response"
+},
+"26": {
+&"id": "26",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 33,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "27",
+&"type": "mutation"
+},
+"27": {
+&"id": "27",
+&"is_snippet": true,
+&"next_id": "d1rh48gyghvo8@6",
+&"next_id_after": "28",
+&"type": "goto"
+},
+"28": {
+&"id": "28",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "frown"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "sad"
+}, {
+&"i": 36,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "29",
+&"type": "mutation"
+},
+"29": {
+&"character": "Alric",
+&"id": "29",
+&"next_id": "30",
+&"static_id": "",
+&"text": "Oh okay guess I'll just fuck myself then.",
+&"type": "dialogue"
+},
+"3": {
+&"character": "???",
+&"id": "3",
+&"next_id": "4",
+&"static_id": "",
+&"text": "Hi there! I noticed this shop opened up and had to check it out!",
+&"type": "dialogue"
+},
+"30": {
+&"id": "30",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "game"
+}, {
+&"i": 7,
+&"type": "dot"
+}, {
+&"function": "end_conversation",
+&"i": 8,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "31",
+&"type": "mutation"
+},
+"31": {
+&"id": "31",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"32": {
+&"id": "32",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"4": {
+&"character": "Alric",
+&"id": "4",
+&"next_id": "5",
+&"static_id": "",
+&"text": "They call me Adventure Alric, but you can just call me Alric! I've been dungeon-delving for a pretty long time",
+&"type": "dialogue"
+},
+"5": {
+&"character": "Alric",
+&"id": "5",
+&"next_id": "6",
+&"static_id": "",
+&"text": "and thought I would check out your town's dungeon!",
+&"type": "dialogue"
+},
+"6": {
+&"character": "Alric",
+&"id": "6",
+&"next_id": "7",
+&"static_id": "",
+&"text": "Towns usually capitalize on a nearby dungeon but it's kind of refreshing to see yours so upfront about it.",
+&"type": "dialogue"
+},
+"7": {
+&"id": "7",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "frown"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "sarcastic_side"
+}, {
+&"i": 47,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "8",
+&"type": "mutation"
+},
+"8": {
+&"character": "Alric",
+&"id": "8",
+&"next_id": "9",
+&"static_id": "",
+&"text": "Although disturbing emphasis on capitalize.",
+&"type": "dialogue"
+},
+"9": {
+&"id": "9",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "smile"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "raised"
+}]), Array[Dictionary]([{
+&"i": 40,
+&"type": "string",
+&"value": "raised"
+}]), Array[Dictionary]([{
+&"i": 49,
+&"type": "string",
+&"value": "raised"
+}, {
+&"i": 57,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "10",
+&"type": "mutation"
+}
+}
+metadata/dialogue_manager_version = "4.2.0"

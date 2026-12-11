@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Furniture" format=3 uid="uid://dqqxfw153qdpl"]
+
+[ext_resource type="PackedScene" uid="uid://bp2yl5wed2yj7" path="res://Scenes/Furniture/SPOTFINDER.tscn" id="1_ivok1"]
+[ext_resource type="Texture2D" uid="uid://0lctv55cdfs0" path="res://Art/FurnitureArt/CounterFurnitureDefault.png" id="1_xvwmo"]
+[ext_resource type="Script" uid="uid://d3kfexc3yy8v5" path="res://Scripts/Resources/Furniture.gd" id="2_xvwmo"]
+
+[resource]
+script = ExtResource("2_xvwmo")
+standing_location_coords = Array[Vector2]([Vector2(0, -2)])
+item_name = "Countertop"
+grid_size = Vector2i(2, 1)
+occupied_cells = Array[Vector2i]([Vector2i(0, 0), Vector2i(1, 0)])
+item_image = ExtResource("1_xvwmo")
+item_ID = "COUNTERTOP_DEFAULT"
+item_3D_model = ExtResource("1_ivok1")
+metadata/_custom_type_script = "uid://d3kfexc3yy8v5"

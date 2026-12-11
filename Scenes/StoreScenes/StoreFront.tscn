@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://v316p22qiy3v"]
+
+[ext_resource type="Script" uid="uid://e13bjttx6yev" path="res://Scenes/StoreScenes/StoreFront.gd" id="1_shqr8"]
+[ext_resource type="PackedScene" uid="uid://cj5om1v7soff7" path="res://Scenes/item_drag_preview.tscn" id="2_5f51a"]
+[ext_resource type="Texture2D" uid="uid://r18frenjp2b" path="res://Art/countertop.png" id="2_0713y"]
+[ext_resource type="PackedScene" uid="uid://cl002v44uxnqu" path="res://Scenes/StoreScenes/storefront_room.tscn" id="3_0713y"]
+[ext_resource type="PackedScene" uid="uid://cas1n4lnev1ff" path="res://Scenes/CharacterScenes/NPC_model.tscn" id="3_gnbsn"]
+[ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="4_m1lmt"]
+[ext_resource type="PackedScene" uid="uid://ikpbqew6x737" path="res://Dialogues/Bubbles/default_balloon.tscn" id="4_olyi8"]
+[ext_resource type="Texture2D" uid="uid://dse3wsuthi2r5" path="res://Art/catalog_book_default.png" id="7_07n8g"]
+[ext_resource type="Texture2D" uid="uid://dessbqkqats4d" path="res://Art/catalog_book_default_hovered.png" id="8_5f51a"]
+[ext_resource type="PackedScene" uid="uid://cuwnrbod4msxw" path="res://Scenes/StoreScenes/purchase_receipt.tscn" id="10_hsu7a"]
+[ext_resource type="PackedScene" uid="uid://csq1e3upasfvn" path="res://Scenes/StoreScenes/stock_menu.tscn" id="10_m1lmt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7tt32"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ypttd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xfv8g"]
+
+[node name="StoreFront" type="Node3D" unique_id=115642855 node_paths=PackedStringArray("store_room", "dialog_bubble")]
+script = ExtResource("1_shqr8")
+store_room = NodePath("Room")
+dialog_bubble = NodePath("CanvasLayer/PanelContainer/PanelContainer/DialogueBubble")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1677597032]
+
+[node name="Item_Preview" parent="CanvasLayer" unique_id=1191338457 instance=ExtResource("2_5f51a")]
+unique_name_in_owner = true
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1039717120]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_7tt32")
+
+[node name="PanelContainer" type="Control" parent="CanvasLayer/PanelContainer" unique_id=1356107098]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Shopper1" parent="CanvasLayer/PanelContainer/PanelContainer" unique_id=2046652990 instance=ExtResource("3_gnbsn")]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -9)
+
+[node name="DialogueBubble" parent="CanvasLayer/PanelContainer/PanelContainer" unique_id=38036521 instance=ExtResource("4_olyi8")]
+
+[node name="DialogueStateContext" type="Node" parent="CanvasLayer/PanelContainer/PanelContainer" unique_id=1614385314 node_paths=PackedStringArray("target")]
+script = ExtResource("4_m1lmt")
+alias = "game"
+target = NodePath("../../../..")
+metadata/_custom_type_script = "uid://cd3222nx3y3k5"
+
+[node name="Counter" type="PanelContainer" parent="CanvasLayer/PanelContainer" unique_id=1633973211]
+z_index = 1
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ypttd")
+
+[node name="Countertop" type="TextureRect" parent="CanvasLayer/PanelContainer/Counter" unique_id=1026931831]
+z_index = 5
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 2
+texture = ExtResource("2_0713y")
+
+[node name="CounterItemHolder" type="PanelContainer" parent="CanvasLayer/PanelContainer/Counter" unique_id=1488259833]
+unique_name_in_owner = true
+z_index = 10
+custom_minimum_size = Vector2(375, 45)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxEmpty_xfv8g")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer/Counter" unique_id=1986798598]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_right = 287
+theme_override_constants/margin_bottom = 11
+
+[node name="ledgerbutton" type="TextureButton" parent="CanvasLayer/PanelContainer/Counter/MarginContainer" unique_id=1657458185]
+unique_name_in_owner = true
+z_index = 5
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture_normal = ExtResource("7_07n8g")
+texture_hover = ExtResource("8_5f51a")
+
+[node name="PurchaseReceipt" parent="CanvasLayer" unique_id=531972534 node_paths=PackedStringArray("Store") instance=ExtResource("10_hsu7a")]
+unique_name_in_owner = true
+grow_horizontal = 1
+grow_vertical = 1
+Store = NodePath("../..")
+
+[node name="StockMenuContainer" parent="CanvasLayer" unique_id=745277337 instance=ExtResource("10_m1lmt")]
+unique_name_in_owner = true
+offset_top = 455.0
+offset_bottom = 249.0
+
+[node name="PlayerView" type="Camera3D" parent="." unique_id=1277284288]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.94608533, 0.32391742, 0, -0.32391742, 0.94608533, -0.25, 1.25, 1)
+fov = 70.0
+
+[node name="Room" parent="." unique_id=1097436272 instance=ExtResource("3_0713y")]
+
+[node name="Furniture" type="Node3D" parent="." unique_id=603251061]
+unique_name_in_owner = true
+
+[connection signal="pressed" from="CanvasLayer/PanelContainer/Counter/MarginContainer/ledgerbutton" to="." method="_on_ledgerbutton_pressed"]

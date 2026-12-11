@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://dl7np4psbfvh5"]
+
+[ext_resource type="Script" uid="uid://d228qjfrvkmup" path="res://Scenes/StoreScenes/purchase_item_and_price.gd" id="1_ref63"]
+[ext_resource type="FontFile" uid="uid://l6s5gcxt3q72" path="res://Fonts/alagard.ttf" id="1_xc3tt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cfhek"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cfhek"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7764706, 0.6862745, 0.44705883, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ref63"]
+content_margin_right = 10.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ckkxs"]
+
+[node name="ItemAndPrice" type="HBoxContainer" unique_id=2137272691 node_paths=PackedStringArray("gold_coins", "silver_coins", "copper_coins")]
+offset_right = 269.0
+offset_bottom = 15.0
+script = ExtResource("1_ref63")
+gold_coins = NodePath("MarginContainer/Coins/GoldContainer/GoldHBox/GoldCoins")
+silver_coins = NodePath("MarginContainer/Coins/SilverContainer/SilverHBox/SilverCoins")
+copper_coins = NodePath("MarginContainer/Coins/CopperContainer/CopperHBox/CopperCoins")
+
+[node name="ItemName" type="Label" parent="." unique_id=1619476957]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(98.5, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_xc3tt")
+theme_override_font_sizes/font_size = 13
+text = "Item Being Sold"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Control" type="Control" parent="." unique_id=1368679978]
+custom_minimum_size = Vector2(9.49, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=563605085]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/margin_left = 24
+
+[node name="Coins" type="HBoxContainer" parent="MarginContainer" unique_id=2110384679]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 0
+
+[node name="GoldContainer" type="PanelContainer" parent="MarginContainer/Coins" unique_id=844776872]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(37, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_cfhek")
+
+[node name="GoldHBox" type="HBoxContainer" parent="MarginContainer/Coins/GoldContainer" unique_id=2078171074]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 1
+
+[node name="GoldCoins" type="LineEdit" parent="MarginContainer/Coins/GoldContainer/GoldHBox" unique_id=708506430]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(40, -1)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/minimum_character_width = 2
+theme_override_fonts/font = ExtResource("1_xc3tt")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_cfhek")
+theme_override_styles/read_only = SubResource("StyleBoxFlat_ref63")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ckkxs")
+text = "100"
+alignment = 2
+
+[node name="g" type="Label" parent="MarginContainer/Coins/GoldContainer/GoldHBox" unique_id=498604576]
+custom_minimum_size = Vector2(7.455, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_xc3tt")
+theme_override_font_sizes/font_size = 13
+text = "g"
+
+[node name="SilverContainer" type="PanelContainer" parent="MarginContainer/Coins" unique_id=1438836754]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(37, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_cfhek")
+
+[node name="SilverHBox" type="HBoxContainer" parent="MarginContainer/Coins/SilverContainer" unique_id=1295789995]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(40, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="SilverCoins" type="LineEdit" parent="MarginContainer/Coins/SilverContainer/SilverHBox" unique_id=251695857]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(40, -1)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/minimum_character_width = 2
+theme_override_fonts/font = ExtResource("1_xc3tt")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_cfhek")
+theme_override_styles/read_only = SubResource("StyleBoxFlat_ref63")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ckkxs")
+text = "999"
+alignment = 2
+
+[node name="s" type="Label" parent="MarginContainer/Coins/SilverContainer/SilverHBox" unique_id=931430636]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_xc3tt")
+theme_override_font_sizes/font_size = 13
+text = "s"
+
+[node name="CopperContainer" type="PanelContainer" parent="MarginContainer/Coins" unique_id=517243455]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(37, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_cfhek")
+
+[node name="CopperHBox" type="HBoxContainer" parent="MarginContainer/Coins/CopperContainer" unique_id=1006558681]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="CopperCoins" type="LineEdit" parent="MarginContainer/Coins/CopperContainer/CopperHBox" unique_id=1118684649]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(40, -1)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/caret_width = 1
+theme_override_constants/minimum_character_width = 2
+theme_override_fonts/font = ExtResource("1_xc3tt")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_cfhek")
+theme_override_styles/read_only = SubResource("StyleBoxFlat_ref63")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ckkxs")
+text = "999"
+alignment = 2
+
+[node name="c" type="Label" parent="MarginContainer/Coins/CopperContainer/CopperHBox" unique_id=1283854236]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_xc3tt")
+theme_override_font_sizes/font_size = 13
+text = "c"
+
+[connection signal="editing_toggled" from="MarginContainer/Coins/GoldContainer/GoldHBox/GoldCoins" to="." method="_on_gold_coins_editing_toggled"]
+[connection signal="text_submitted" from="MarginContainer/Coins/GoldContainer/GoldHBox/GoldCoins" to="." method="_on_gold_coins_text_submitted"]
+[connection signal="editing_toggled" from="MarginContainer/Coins/SilverContainer/SilverHBox/SilverCoins" to="." method="_on_silver_coins_editing_toggled"]
+[connection signal="text_submitted" from="MarginContainer/Coins/SilverContainer/SilverHBox/SilverCoins" to="." method="_on_silver_coins_text_submitted"]
+[connection signal="editing_toggled" from="MarginContainer/Coins/CopperContainer/CopperHBox/CopperCoins" to="." method="_on_copper_coins_editing_toggled"]
+[connection signal="text_submitted" from="MarginContainer/Coins/CopperContainer/CopperHBox/CopperCoins" to="." method="_on_copper_coins_text_submitted"]

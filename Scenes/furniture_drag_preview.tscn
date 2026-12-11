@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cempsgkbfbwp5"]
+
+[ext_resource type="Texture2D" uid="uid://dsjo1kg680nq2" path="res://_Working/emptybox.png" id="1_psiit"]
+[ext_resource type="Script" uid="uid://dx45ltgojr87b" path="res://Scenes/furniture_drag_preview.gd" id="2_tru18"]
+[ext_resource type="Texture2D" uid="uid://drg7eroel3rtd" path="res://Art/Indicators/standingicon.png" id="3_yii0l"]
+
+[node name="FurnitureDragPreview" type="Sprite2D" unique_id=1557228409 node_paths=PackedStringArray("standing_indicator_ref")]
+texture = ExtResource("1_psiit")
+script = ExtResource("2_tru18")
+standing_indicator_ref = NodePath("RefNodes/StandingIndicator")
+
+[node name="PlaceDetector" type="Area2D" parent="." unique_id=787029701]
+unique_name_in_owner = true
+
+[node name="RefNodes" type="Node2D" parent="." unique_id=1757724817]
+
+[node name="StandingIndicator" type="Sprite2D" parent="RefNodes" unique_id=1776551598]
+unique_name_in_owner = true
+visible = false
+texture = ExtResource("3_yii0l")
+
+[node name="StandIndicators" type="Node2D" parent="." unique_id=767629949]
+unique_name_in_owner = true

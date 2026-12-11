@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Armor" format=3 uid="uid://cpa3m3c7cw8ff"]
+
+[ext_resource type="Script" uid="uid://cysqsj5xlbm1e" path="res://Scripts/Resources/Armor.gd" id="1_cleao"]
+
+[resource]
+script = ExtResource("1_cleao")
+classes = Array[int]([0, 1, 2, 3, 4, 5, 6, 7])
+body_location = 5
+color = "NA"
+item_name = "Naked"
+item_type = 2
+item_ID = "naked"
+metadata/_custom_type_script = "uid://cysqsj5xlbm1e"

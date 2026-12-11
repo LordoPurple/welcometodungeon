@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cibkcs42ni4rw"
+path="res://.godot/imported/AlricDialog.dialogue-4631acab3912c57d798e5ff5910cf480.tres"
+
+[deps]
+
+source_file="res://Characters/Alric/AlricDialog.dialogue"
+dest_files=["res://.godot/imported/AlricDialog.dialogue-4631acab3912c57d798e5ff5910cf480.tres"]
+
+[params]
+
+defaults=true

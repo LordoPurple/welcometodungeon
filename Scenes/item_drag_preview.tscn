@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cj5om1v7soff7"]
+
+[ext_resource type="Script" uid="uid://d0os4805plemu" path="res://Scenes/item_drag_preview.gd" id="1_le30n"]
+
+[node name="Item_Preview" type="Sprite2D" unique_id=1191338457]
+z_index = 20
+z_as_relative = false
+script = ExtResource("1_le30n")

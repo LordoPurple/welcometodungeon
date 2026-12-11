@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://p0k43bacaw6f"]
+
+[ext_resource type="Script" uid="uid://ygpwdieg57nj" path="res://Scenes/StoreScenes/StoreExplore.gd" id="1_k2rkg"]
+[ext_resource type="PackedScene" uid="uid://c6gkrxoq1rnfl" path="res://Scenes/Walls.tscn" id="2_6skgb"]
+[ext_resource type="Script" uid="uid://dshqr4vicq7i8" path="res://Scenes/StoreScenes/camera_2d.gd" id="2_28q53"]
+[ext_resource type="TileSet" uid="uid://dq082g0ro2cln" path="res://floor_tile_set.tres" id="3_28q53"]
+[ext_resource type="Texture2D" uid="uid://b0rkmx5nk3qi6" path="res://Art/Tiles/woodtile.png" id="4_28q53"]
+[ext_resource type="PackedScene" uid="uid://dk2h133ygdr5r" path="res://Scenes/UI/furniture_inventory.tscn" id="4_b34jx"]
+[ext_resource type="PackedScene" uid="uid://qhclxcbi7135" path="res://Scenes/UI/select_indicator.tscn" id="5_2ahsn"]
+[ext_resource type="Texture2D" uid="uid://drg7eroel3rtd" path="res://Art/Indicators/standingicon.png" id="6_71acx"]
+[ext_resource type="PackedScene" uid="uid://cm1jtp2ywihqm" path="res://Items/item_node_2d.tscn" id="9_b34jx"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b34jx"]
+texture = ExtResource("4_28q53")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_2ahsn"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_b34jx")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7tt32"]
+
+[node name="Store" type="Node2D" unique_id=1329496175 node_paths=PackedStringArray("floor_tilemap", "wall_tilemap", "furniture_inventory_menu", "select_indicator", "stand_indicator", "walls_layer")]
+script = ExtResource("1_k2rkg")
+floor_tilemap = NodePath("FloorLayer")
+wall_tilemap = NodePath("WallLayer")
+furniture_inventory_menu = NodePath("CanvasLayer/PanelContainer/FurnitureInventory")
+select_indicator = NodePath("SelectIndicator")
+stand_indicator = NodePath("RefNodes/StandingIndicator")
+walls_layer = NodePath("TextureRect")
+floor_size = Vector2i(5, 5)
+counter_startpoint = Vector2i(1, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1579087677]
+position = Vector2(147, 105)
+zoom = Vector2(0.82, 0.82)
+script = ExtResource("2_28q53")
+
+[node name="TextureRect" parent="." unique_id=873673850 instance=ExtResource("2_6skgb")]
+
+[node name="FloorLayer" type="TileMapLayer" parent="." unique_id=171698960]
+texture_filter = 1
+tile_set = SubResource("TileSet_2ahsn")
+
+[node name="WallLayer" type="TileMapLayer" parent="." unique_id=1918026696]
+texture_filter = 1
+tile_set = ExtResource("3_28q53")
+
+[node name="FurnitureSet" type="Node2D" parent="." unique_id=780255610]
+unique_name_in_owner = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=665296828]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=578052128]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxEmpty_7tt32")
+
+[node name="FurnitureInventory" parent="CanvasLayer/PanelContainer" unique_id=853172002 instance=ExtResource("4_b34jx")]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="SelectIndicator" parent="." unique_id=2059965426 instance=ExtResource("5_2ahsn")]
+visible = false
+
+[node name="RefNodes" type="Node2D" parent="." unique_id=2142391470]
+
+[node name="StandingIndicator" type="Sprite2D" parent="RefNodes" unique_id=841751533]
+unique_name_in_owner = true
+visible = false
+texture = ExtResource("6_71acx")
+
+[node name="ItemNode_2D" parent="." unique_id=1324443715 instance=ExtResource("9_b34jx")]

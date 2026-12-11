@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://8ah42n4k6s13"
+path="res://.godot/imported/EikiaDialog.dialogue-cdafd1bce072c55e1f476247f3ad11d8.tres"
+
+[deps]
+
+source_file="res://Characters/Eikea/EikiaDialog.dialogue"
+dest_files=["res://.godot/imported/EikiaDialog.dialogue-cdafd1bce072c55e1f476247f3ad11d8.tres"]
+
+[params]
+
+defaults=true

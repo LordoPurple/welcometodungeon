@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://srhv7hhirlh"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_hfflq"]
+size = Vector3(2.0249023, 1, 2.0076904)
+
+[sub_resource type="BoxMesh" id="BoxMesh_okl1j"]
+
+[node name="staging" type="Node3D" unique_id=552235905]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=101663444]
+transform = Transform3D(0.45588785, 0, 0, 0, 0.036824524, 0, 0, 0, 0.44935307, 0.2562256, 0.44924927, 0.2519226)
+mesh = SubResource("BoxMesh_hfflq")
+
+[node name="leg1" type="MeshInstance3D" parent="." unique_id=1807933744]
+transform = Transform3D(0.04364369, 0, 0, 0, 0.43349698, 0, 0, 0, 0.054824263, 0, 0.23154831, 0)
+mesh = SubResource("BoxMesh_okl1j")
+
+[node name="leg2" type="MeshInstance3D" parent="." unique_id=1827448278]
+transform = Transform3D(0.04364369, 0, 0, 0, 0.43349698, 0, 0, 0, 0.054824263, 0.5068207, 0.23154831, 0)
+mesh = SubResource("BoxMesh_okl1j")
+
+[node name="leg3" type="MeshInstance3D" parent="." unique_id=773075160]
+transform = Transform3D(0.04364369, 0, 0, 0, 0.43349698, 0, 0, 0, 0.054824263, 0, 0.23154831, 0.51919556)
+mesh = SubResource("BoxMesh_okl1j")
+
+[node name="leg4" type="MeshInstance3D" parent="." unique_id=785052042]
+transform = Transform3D(0.04364369, 0, 0, 0, 0.43349698, 0, 0, 0, 0.054824263, 0.48876953, 0.23154831, 0.5258789)
+mesh = SubResource("BoxMesh_okl1j")

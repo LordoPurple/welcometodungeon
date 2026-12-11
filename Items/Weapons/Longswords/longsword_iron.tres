@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://c1ww60hewwhuw"]
+
+[ext_resource type="Texture2D" uid="uid://j78ig60lbmml" path="res://Items/Weapons/Longswords/longsword_iron_2D.png" id="1_844ja"]
+[ext_resource type="Script" uid="uid://cmgbw5e7f2cuf" path="res://Scripts/Resources/Weapon.gd" id="1_idbf5"]
+
+[resource]
+script = ExtResource("1_idbf5")
+durability = 2
+max_durability = 2
+classes = Array[int]([2, 5, 0])
+handedness = 1
+damage = 2
+weap_damage_type = Array[int]([0, 1])
+style = Array[String](["practical"])
+item_name = "Iron Long Sword"
+item_type = 1
+est_value = Vector3i(0, 2, 0)
+true_value = Vector3i(0, 2, 0)
+item_image = ExtResource("1_844ja")
+item_ID = "longsword_iron"

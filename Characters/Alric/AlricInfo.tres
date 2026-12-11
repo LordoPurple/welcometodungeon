@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="NPC" format=3 uid="uid://pm6xwvm0vuog"]
+
+[ext_resource type="Texture2D" uid="uid://c57l5mcp7avb3" path="res://Characters/Alric/AlricBody/alricbody_regularshirt.png" id="1_l8kd7"]
+[ext_resource type="Script" uid="uid://cysqsj5xlbm1e" path="res://Scripts/Resources/Armor.gd" id="2_gwtx1"]
+[ext_resource type="Resource" uid="uid://cibkcs42ni4rw" path="res://Characters/Alric/AlricDialog.dialogue" id="2_v35u5"]
+[ext_resource type="Resource" uid="uid://cpa3m3c7cw8ff" path="res://Items/Armor/naked.tres" id="3_v35u5"]
+[ext_resource type="Resource" uid="uid://hdwdxvelq0rl" path="res://Items/Weapons/unarmed.tres" id="4_gwtx1"]
+[ext_resource type="Texture2D" uid="uid://c78hmu6ajedcq" path="res://Characters/Alric/AlricBody/alric_eyes.png" id="5_v35u5"]
+[ext_resource type="Texture2D" uid="uid://ckvfncxtvyjp4" path="res://Characters/Alric/AlricBody/alric_feet.png" id="6_inlkq"]
+[ext_resource type="Texture2D" uid="uid://o06x5e68yawe" path="res://Characters/Alric/AlricBody/alric_helm.png" id="6_p3x6f"]
+[ext_resource type="Texture2D" uid="uid://dhjranacbj5h" path="res://Characters/Alric/AlricBody/alric_head.png" id="7_q2fqo"]
+[ext_resource type="Texture2D" uid="uid://b5l1a6vhbf0ak" path="res://Characters/Alric/AlricBody/alric_leftarm_regularshirt.png" id="8_qevqb"]
+[ext_resource type="Texture2D" uid="uid://diwekihrmnkic" path="res://Characters/Alric/AlricBody/alric_rightarm_regularshirt.png" id="9_4vw55"]
+[ext_resource type="Texture2D" uid="uid://bnrb4ubgl808c" path="res://Characters/Alric/AlricBody/alric_legs.png" id="10_gwtx1"]
+[ext_resource type="Script" uid="uid://dci0p6dpcb8ph" path="res://Scripts/Resources/NPC.gd" id="10_l8kd7"]
+[ext_resource type="Texture2D" uid="uid://cudnjqvxsiubm" path="res://Characters/no_hat.png" id="10_p3x6f"]
+[ext_resource type="Script" uid="uid://bnael3r43unfc" path="res://Characters/NPCSchedule.gd" id="12_p3x6f"]
+
+[sub_resource type="Resource" id="Resource_qbdsp"]
+script = ExtResource("12_p3x6f")
+activity = "tutorial"
+location = "playershop"
+metadata/_custom_type_script = "uid://bnael3r43unfc"
+
+[resource]
+script = ExtResource("10_l8kd7")
+character_name = "Adventure Alric"
+character_ID = "alric"
+body_type = 3
+character_class = "Warrior"
+species = "Human"
+preferred_weapons = Array[String](["sword", "axe"])
+preferred_armor = Array[String](["medium", "shield"])
+abilities = Array[String](["leadership"])
+likes = Array[String](["green", "yellow", "heroic", "practical"])
+dislikes = Array[String](["risque", "natural", "dainty", "modern"])
+stats = Dictionary[String, int]({
+"Damage": 0,
+"Defense": 0,
+"Dexterity": 2,
+"Evasion": 0,
+"HP": 5,
+"Intelligence": 2,
+"Patience": 10,
+"Relationship": 1,
+"Strength": 2,
+"Wisdom": 2
+})
+equipped_offhand = ExtResource("4_gwtx1")
+scheduling = Array[ExtResource("12_p3x6f")]([SubResource("Resource_qbdsp")])
+dialog = ExtResource("2_v35u5")
+hat_resource = ExtResource("6_p3x6f")
+hat_position = Vector2(-6, -91)
+head_resource = ExtResource("7_q2fqo")
+head_position = Vector2(-6, -89)
+eyes_resource = ExtResource("5_v35u5")
+eyes_position = Vector2(-9, -89)
+body_resource = ExtResource("1_l8kd7")
+body_position = Vector2(-0.167, 42.5)
+left_arm_resource = ExtResource("8_qevqb")
+left_arm_position = Vector2(-72, 42.5)
+right_arm_resource = ExtResource("9_4vw55")
+right_arm_position = Vector2(75.666664, 31.666666)
+legs_resource = ExtResource("10_gwtx1")
+legs_position = Vector2(1.6666666, 146.66666)
+feet_resource = ExtResource("6_inlkq")
+feet_position = Vector2(-9.999999, 228.33331)
+held_resource = ExtResource("10_p3x6f")
+metadata/_custom_type_script = "uid://dci0p6dpcb8ph"

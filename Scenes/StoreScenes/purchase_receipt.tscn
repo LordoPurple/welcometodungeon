@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://cuwnrbod4msxw"]
+
+[ext_resource type="Texture2D" uid="uid://cofn5fxr4t1dq" path="res://Art/Menus/purchase_receipt.png" id="1_h1pgr"]
+[ext_resource type="FontFile" uid="uid://l6s5gcxt3q72" path="res://Fonts/alagard.ttf" id="2_5ckky"]
+[ext_resource type="Script" uid="uid://b46ee8m621ooh" path="res://Scenes/StoreScenes/purchase_receipt.gd" id="2_21lon"]
+[ext_resource type="Texture2D" uid="uid://du05f7yl4xwfs" path="res://Art/Menus/purchase_receipt_submit.png" id="4_udf6p"]
+[ext_resource type="Texture2D" uid="uid://cx3ey81dfugd6" path="res://Art/Menus/purchase_receipt_submit_hovered.png" id="5_oosty"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cfhek"]
+texture = ExtResource("1_h1pgr")
+
+[node name="PurchaseReceipt" type="PanelContainer" unique_id=531972534]
+custom_maximum_size = Vector2(221.5, -1)
+anchors_preset = -1
+anchor_left = 0.60800004
+anchor_right = 0.95900005
+anchor_bottom = 0.69000006
+offset_left = 1.8799744
+offset_top = 2.0
+offset_right = 0.23999023
+offset_bottom = -3.0000305
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_cfhek")
+script = ExtResource("2_21lon")
+
+[node name="ContentsMargin" type="MarginContainer" parent="." unique_id=996934045]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 15
+
+[node name="AllContents" type="VBoxContainer" parent="ContentsMargin" unique_id=1884077755]
+layout_mode = 2
+
+[node name="logo" type="PanelContainer" parent="ContentsMargin/AllContents" unique_id=365466818]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ContentsMargin/AllContents/logo" unique_id=1799822934]
+custom_minimum_size = Vector2(100, 50)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.7764706, 0.6862745, 0.44705883, 1)
+text = "PLAYER
+SHOP"
+horizontal_alignment = 1
+
+[node name="AllItemsMargin" type="MarginContainer" parent="ContentsMargin/AllContents" unique_id=320581001]
+layout_mode = 2
+theme_override_constants/margin_right = 107
+
+[node name="ItemsSelling" type="VBoxContainer" parent="ContentsMargin/AllContents/AllItemsMargin" unique_id=1913684492]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(100, -1)
+layout_mode = 2
+
+[node name="spacer" type="Control" parent="ContentsMargin/AllContents" unique_id=1522469177]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TotalMargin" type="MarginContainer" parent="ContentsMargin/AllContents" unique_id=133554462]
+layout_mode = 2
+
+[node name="TotalContainer" type="HBoxContainer" parent="ContentsMargin/AllContents/TotalMargin" unique_id=479266607]
+layout_mode = 2
+
+[node name="Total" type="Label" parent="ContentsMargin/AllContents/TotalMargin/TotalContainer" unique_id=449857923]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_5ckky")
+text = "Total"
+
+[node name="spacer" type="Control" parent="ContentsMargin/AllContents/TotalMargin/TotalContainer" unique_id=2047583946]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="ContentsMargin/AllContents/TotalMargin/TotalContainer" unique_id=13769426]
+layout_mode = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_right = 9
+
+[node name="FinalPrice" type="Label" parent="ContentsMargin/AllContents/TotalMargin/TotalContainer/MarginContainer" unique_id=421668352]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_5ckky")
+text = "100g, 99s, 99c"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1372677653]
+position = Vector2(-22.96, 5.69)
+
+[node name="TextureButton" type="TextureButton" parent="Sprite2D" unique_id=2002958936]
+texture_filter = 1
+offset_left = 213.45998
+offset_top = 240.31
+offset_right = 244.45998
+offset_bottom = 265.31015
+texture_normal = ExtResource("4_udf6p")
+texture_hover = ExtResource("5_oosty")
+
+[connection signal="pressed" from="Sprite2D/TextureButton" to="." method="_on_texture_button_pressed"]

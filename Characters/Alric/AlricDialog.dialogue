@@ -1,0 +1,32 @@
+import "res://Characters/_Player/PlayerDialog.dialogue" as player
+~ start
+$> StateManager.set_flag("met_alric",true)
+???: Hi there! I noticed this shop opened up and had to check it out!
+Alric: They call me Adventure Alric, but you can just call me Alric! I've been dungeon-delving for a pretty long time
+Alric: and thought I would check out your town's dungeon!
+Alric: Towns usually capitalize on a nearby dungeon but it's kind of refreshing to see yours so upfront about it.
+$> charbody.expression("frown","sarcastic_side") 
+Alric: Although disturbing emphasis on capitalize.
+$> charbody.expression("smile","raised","raised","raised") 
+Alric: But hey, I'm in need of supplies and I do love supporting the locals when I come through a town!
+$> charbody.expression("smile","default","raised") 
+Alric: Are you new to this? I'm pretty experienced, I could give you a rundown if you want!
+- Accept
+	$> bubble.change_speaker("player")
+	=>< player/accepthelp
+	Alric: No problem! I'll help you out with the basics.
+	Alric: I see you've got a gambeson and longsword in stock! So normally I'd say something like
+	Alric: "I'm looking for a weapon! I prefer to use a {{game.prefs("alric","weapon",-1)}}!"
+	Alric: "But if you've got any armor, my preferred types are {{game.prefs("alric","armor")}}."
+	Alric: "I like something that's {{game.prefs("alric","likes")}}."
+	$> charbody.expression("frown","angry","default","raised") 
+	Alric: "But I DON'T like things that are {{game.prefs("alric","dislikes")}}."
+	$> charbody.expression("smile","squint","raised","default") 
+	Alric: Not everyone will just tell you what they want like that, either. Sometimes they're way more specific, or way more vague.
+- No, I know what I'm doing.
+	$> bubble.change_speaker("player")
+	=>< player/refusehelp
+	$> charbody.expression("frown","sad") 
+	Alric: Oh okay guess I'll just fuck myself then.
+	$> game.end_conversation()
+=> END
