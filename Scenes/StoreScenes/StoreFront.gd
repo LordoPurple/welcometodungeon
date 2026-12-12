@@ -1,4 +1,6 @@
 extends Node3D
+@export var testnode1: DialogueResource
+@export var testnode2: DialogueResource
 @export var store_room : Node3D
 @export var dialog_bubble:CanvasLayer
 @export var player_dialogue_bubble:CanvasLayer
@@ -33,7 +35,7 @@ func _ready() -> void:
 	set_counter()
 	set_furniture()
 	%StockMenuContainer.closing_menu.connect(inventory_menu_is_open)
-	set_queue()
+	
 	dialog_bubble.dialogue_label.started_typing.connect(talkinganimate.bind(true))
 	dialog_bubble.dialogue_label.finished_typing.connect(talkinganimate.bind(false))
 	dialog_bubble.dialogue_label.skipped_typing.connect(talkinganimate.bind(false))
@@ -87,6 +89,7 @@ func NPC_arrival()->void:
 	return
 func NPC_speak(dialogueChoice:String)->void:
 	DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,dialogueChoice,[{"bubble" = dialog_bubble}])
+	#DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,"test",[{"bubble" = dialog_bubble}])
 
 func animate_NPC(bodypart:String,anim:String)->void:
 	shopper_1.body_anim(bodypart,anim)
@@ -134,11 +137,14 @@ func NPC_leave()->void:
 ## --------- Queue Manager
 func fill_NPC_queue()->void:
 	NPC_queue = ScheduleManager.player_shop_visitors()
+	if NPC_queue.size() > 0:
+		set_queue()
+	print("No visitors!")
 	#for visitor in NPC_queue:
 		#print("AITE LEGGO: ",visitor.get_ID())
 func set_queue()->void:
-	#set_NPC(NPC_queue[current_queue_number])
-	set_NPC(NPCManager.get_NPC("eikia"))
+	set_NPC(NPC_queue[current_queue_number])
+	#set_NPC(NPCManager.get_NPC("eikia"))
 	return
 func continue_queue()->void:
 	current_queue_number += 1
@@ -158,8 +164,11 @@ func set_NPC(npc:NPC,shopperNO:int = 1)->void:
 	current_NPC = npc
 	remaining_patience = current_NPC.get_stat("Patience")
 	purchase_receipt.set_NPC_budget(current_NPC.get_money_held())
-	#DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,"start",[{"bubble" = dialog_bubble}])
-	NPC_speak("sup")
+	if StateManager.has_met(current_NPC.get_ID()):
+		NPC_speak("sup")
+	else:
+		
+		NPC_speak("firstmeeting")
 	#DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,"sup",[{"bubble" = dialog_bubble}])
 func end_conversation()->void:
 	var tween : Tween = create_tween()
@@ -400,9 +409,18 @@ func finalize_purchase()->void:
 			if node.get_item() == item:
 				node.queue_free()
 	shopper_1.set_NPC_to_model(current_NPC.get_ID())
-	purchase_receipt.toss_receipt()
 	StoreInfo.add_money(purchase_receipt.get_total())
 	print("The store not has ", StoreInfo.money_in_chest.x, "g,", StoreInfo.money_in_chest.y, "s, ", StoreInfo.money_in_chest.z, "c")
+	
+	clean_up_purchase()
+	
+	
+func clean_up_purchase()->void:
+	purchase_receipt.toss_receipt()
+	accepted_items.clear()
+	haggling_items.clear()
+	refused_items.clear()
+	willingness_to_buy.clear()
 ##---------- Inputs
 func _input(event):
 	if event is InputEventMouseButton:

@@ -1,0 +1,97 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3]
+
+[ext_resource type="Script" uid="uid://dbs4435dsf3ry" path="res://addons/dialogue_manager/dialogue_resource.gd" id="1_xqs4p"]
+
+[resource]
+script = ExtResource("1_xqs4p")
+using_states = PackedStringArray()
+cues = {
+"eikiafirstmeeeting1": "2"
+}
+character_names = PackedStringArray("{{player_name}}")
+first_cue = "1"
+lines = {
+"0": {
+&"id": "0",
+&"next_id": "1",
+&"type": ""
+},
+"1": {
+&"id": "1",
+&"next_id": "2",
+&"type": "cue"
+},
+"2": {
+&"cases": Array[Dictionary]([{
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "string",
+&"value": "boisterous"
+}])
+},
+&"next_id": "4"
+}, {
+&"is_else": true,
+&"next_id": "6"
+}]),
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "personality"
+}])
+},
+&"id": "2",
+&"next_id": "3",
+&"next_id_after": "7",
+&"type": "match"
+},
+"4": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 4,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "4",
+&"next_id": "7",
+&"static_id": "",
+&"text": "Oh yeah.",
+&"type": "dialogue"
+},
+"6": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 4,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "6",
+&"next_id": "7",
+&"static_id": "",
+&"text": "Yep.",
+&"type": "dialogue"
+},
+"7": {
+&"id": "7",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"8": {
+&"id": "8",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+}
+}
+metadata/dialogue_manager_version = "4.2.0"

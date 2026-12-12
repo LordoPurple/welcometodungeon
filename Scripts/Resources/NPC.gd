@@ -128,8 +128,6 @@ func get_dialogue()->DialogueResource:
 	return dialog
 func add_to_inventory(item:Item)->void:
 	inventory.append(item)
-func get_schedule()->NPCSchedule:
-	return scheduling[ScheduleManager.get_current_date() - 1]
 func get_position(bodypart:String)->Vector2:
 	match bodypart:
 		"hat":
@@ -221,3 +219,8 @@ func change_relationship(amount:int)->void:
 	stats["Relationship"] += amount
 func char_class()->String:
 	return character_class
+	
+	
+## ------------ Scheduling
+func get_schedule()->NPCSchedule:
+	return scheduling[ScheduleManager.get_current_date() - 1]

@@ -6,10 +6,11 @@
 script = ExtResource("1_bud58")
 using_states = PackedStringArray()
 cues = {
-"player/accepthelp": "d1rh48gyghvo8@0",
-"player/back_to_NPC": "d1rh48gyghvo8@17",
-"player/generalaffirmative": "d1rh48gyghvo8@10",
-"player/refusehelp": "d1rh48gyghvo8@6",
+"player/accepthelp": "d1rh48gyghvo8@9",
+"player/back_to_NPC": "d1rh48gyghvo8@31",
+"player/generalaffirmative": "d1rh48gyghvo8@24",
+"player/refusehelp": "d1rh48gyghvo8@18",
+"player/test": "d1rh48gyghvo8@15",
 "start": "2"
 }
 character_names = PackedStringArray("???", "Alric")
@@ -111,7 +112,7 @@ lines = {
 "15": {
 &"id": "15",
 &"is_snippet": true,
-&"next_id": "d1rh48gyghvo8@0",
+&"next_id": "d1rh48gyghvo8@9",
 &"next_id_after": "16",
 &"type": "goto"
 },
@@ -433,7 +434,7 @@ lines = {
 "27": {
 &"id": "27",
 &"is_snippet": true,
-&"next_id": "d1rh48gyghvo8@6",
+&"next_id": "d1rh48gyghvo8@18",
 &"next_id_after": "28",
 &"type": "goto"
 },

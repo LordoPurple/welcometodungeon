@@ -1,17 +1,30 @@
+#  Personality types:
+#	Boisterous (Like a friendly innkeep)
+#	Gruff (Direct and forward and blunt)
+#	Bubbly (girly, flamboyant)
+#	Shy (Nervous, few words)
+#	Smarmy (Smartass)
+#	Formal (Polite, calm like a butler)
+#	Mordenr (Normal, unflowery dialogue)
 ~ accepthelp
-% Player: That'd be great.
-% Player: Yes, please.
-% Player: Sure.
+% {{player_name}}: That'd be great.
+% {{player_name}}: Yes, please.
+% {{player_name}}: Sure.
 => back_to_NPC
 
+~ test
+{{player_name}}: Test line
+=> END
 ~ refusehelp
-Player:  No, thanks.
+{{player_name}}:  No, thanks.
 => back_to_NPC
+
+
 
 ~ generalaffirmative
-% Player: Yeah.
-% Player: Yep.
-% Player: Yes.
+% {{player_name}}: Yeah.
+% {{player_name}}: Yep.
+% {{player_name}}: Yes.
 => back_to_NPC
 
 

@@ -1,0 +1,8 @@
+
+~ eikiafirstmeeeting1
+match personality:
+	when "boisterous":
+		{{player_name}}: Oh yeah.
+	else:
+		{{player_name}}: Yep.
+=> END

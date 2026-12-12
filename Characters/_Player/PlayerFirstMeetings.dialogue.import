@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://65nwfy6ok1e1"
+path="res://.godot/imported/PlayerFirstMeetings.dialogue-b8e87346bf456e8dc12760fef734cbff.tres"
+
+[deps]
+
+source_file="res://Characters/_Player/PlayerFirstMeetings.dialogue"
+dest_files=["res://.godot/imported/PlayerFirstMeetings.dialogue-b8e87346bf456e8dc12760fef734cbff.tres"]
+
+[params]
+
+defaults=true

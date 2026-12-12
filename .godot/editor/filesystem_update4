@@ -11,3 +11,12 @@ res://Scripts/Resources/Weapon.gd
 res://Scenes/Walls.tscn
 res://Scenes/StoreScenes/StoreFront.gd
 res://Scripts/Resources/Armor.gd
+res://Characters/NPCSchedule.gd
+res://Scripts/GOD SCRIPTS/Schedule_Manager.gd
+res://Scenes/StoreScenes/purchase_receipt.tscn
+res://Scenes/StoreScenes/StoreFront.tscn
+res://Scenes/StoreScenes/purchase_receipt.gd
+res://Scripts/GOD SCRIPTS/PlayerManager.gd
+res://Scenes/StoreScenes/Explore.tscn
+res://Scripts/GOD SCRIPTS/GameManager.gd
+res://Scripts/GOD SCRIPTS/StateManager.gd

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="NPC" format=3 uid="uid://ctso53467ye4a"]
 
 [ext_resource type="Texture2D" uid="uid://b84pwla8wjtyu" path="res://Characters/eikia/clothing/chest/BaseBody/ikea_body.png" id="1_trm6l"]
-[ext_resource type="Resource" uid="uid://8ah42n4k6s13" path="res://Characters/eikia/EikiaDialog.dialogue" id="2_auhqm"]
+[ext_resource type="Resource" uid="uid://8ah42n4k6s13" path="res://Characters/eikia/dialogues/EikiaDialog.dialogue" id="2_auhqm"]
 [ext_resource type="Script" uid="uid://cysqsj5xlbm1e" path="res://Scripts/Resources/Armor.gd" id="3_cjetg"]
 [ext_resource type="Resource" uid="uid://cpa3m3c7cw8ff" path="res://Items/Armor/naked.tres" id="4_ry44q"]
 [ext_resource type="Resource" uid="uid://hdwdxvelq0rl" path="res://Items/Weapons/unarmed.tres" id="5_1sjoa"]
@@ -18,7 +18,8 @@
 
 [sub_resource type="Resource" id="Resource_mtyq6"]
 script = ExtResource("14_3sjhr")
-activity = "playershop"
+visitingplayershop = true
+weekday = 1
 metadata/_custom_type_script = "uid://bnael3r43unfc"
 
 [resource]

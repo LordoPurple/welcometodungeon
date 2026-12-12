@@ -68,9 +68,16 @@ func show_DC(on:bool)->void:
 		%DC.hide()
 func toss_receipt()->void:
 	items_for_sale.clear()
+	item_tag_connections.clear()
+	NPC_offer = false
+	rolling_for_haggle = false
+	final_offer = false
+	NPC_budget = Vector3(0,0,0)
+	total_price = Vector3(0,0,0)
 	for listing in %ItemsSelling.get_children():
 		listing.queue_free()
 		NPC_offer = false
+	
 	hide()
 func adjust_values(item_and_values:Dictionary,npc_haggling:bool = false)->void:
 	for item in item_and_values.keys():

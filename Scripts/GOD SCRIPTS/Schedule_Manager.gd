@@ -24,6 +24,6 @@ func advance_weekday()->void:
 func player_shop_visitors()->Array[NPC]:
 	var visiting_NPCs: Array[NPC]
 	for NPC in NPCManager.all_NPCs().values():
-		if NPC.get_schedule().planned_weekday() == current_day:
+		if NPC.get_schedule().visiting_player():
 			visiting_NPCs.append(NPC)
 	return visiting_NPCs

@@ -7,6 +7,7 @@ var current_scene: Node
 var current_scene_path: String = ""
 
 func _ready() -> void:
+	PlayerManager.assign_player_name("Edwin")
 	current_scene = get_tree().current_scene
 
 	if current_scene:

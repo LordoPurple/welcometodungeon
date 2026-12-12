@@ -134,7 +134,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_5ckky")
-text = "100g, 99s, 99c"
+text = "0g, 0s, 0c"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1372677653]
 position = Vector2(-22.96, 5.69)
