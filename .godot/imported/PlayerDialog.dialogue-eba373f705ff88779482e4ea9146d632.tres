@@ -103,7 +103,15 @@ lines = {
 &"id": "15",
 &"next_id": "16",
 &"static_id": "",
-&"text": "Test line",
+&"text": "{{player_dialogue_path}}",
+&"text_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 19,
+&"type": "variable",
+&"value": "player_dialogue_path"
+}]),
+&"value_in_text": "{{player_dialogue_path}}"
+}]),
 &"type": "dialogue"
 },
 "16": {

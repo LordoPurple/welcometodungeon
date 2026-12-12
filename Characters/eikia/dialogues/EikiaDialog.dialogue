@@ -1,21 +1,5 @@
-import "res://Characters/_Player/PlayerDialog.dialogue" as player
-~ firstmeeting
-$> charbody.expression("frown")
-???: Hello.
-???: I come on behalf of the Great Mycellium.
-???: I heard tell of a shopkeeper that may have items to aid in our battles ahead.
-$> charbody.expression("smile","squint_side","default","raised")
-???: Your shop is small.
-$> charbody.expression("smile","default","raised","default")
-???: Hopefully my patronage will benefit us both. Do you have any weapons for a paladin of the Great Mycellium?
--Yes
+import "res://Characters/_Player/dialogues/PlayerDialog.dialogue" as player
 
-=> END
-
-
-~ test
-=>< player/test
-=> END
 ~ counteroffer
 $> game.await_player_input(true)
 % Eikia: I must be more frugal. How about this, instead?

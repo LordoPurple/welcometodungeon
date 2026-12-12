@@ -1,0 +1,323 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3]
+
+[ext_resource type="Script" uid="uid://dbs4435dsf3ry" path="res://addons/dialogue_manager/dialogue_resource.gd" id="1_r5kty"]
+
+[resource]
+script = ExtResource("1_r5kty")
+using_states = PackedStringArray()
+cues = {
+"_0": "3",
+"player/back_to_NPC": "65nwfy6ok1e1@16",
+"player/eikiafirstmeeeting1": "65nwfy6ok1e1@2",
+"player/eikiafirstmeeeting2": "65nwfy6ok1e1@21"
+}
+character_names = PackedStringArray("???", "Eikia")
+first_cue = "2"
+lines = {
+"1": {
+&"id": "1",
+&"next_id": "2",
+&"type": ""
+},
+"10": {
+&"character": "Eikia",
+&"id": "10",
+&"next_id": "11",
+&"static_id": "",
+&"text": "Hopefully my patronage will benefit us both. Do you have any weapons for a paladin of the Great Mycellium?",
+&"type": "dialogue"
+},
+"11": {
+&"id": "11",
+&"next_id": "12",
+&"responses": PackedStringArray("11", "15"),
+&"static_id": "",
+&"text": "Yes",
+&"type": "response"
+},
+"12": {
+&"id": "12",
+&"is_snippet": true,
+&"next_id": "65nwfy6ok1e1@2",
+&"next_id_after": "13",
+&"type": "goto"
+},
+"13": {
+&"id": "13",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "smile"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 41,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 51,
+&"type": "string",
+&"value": "raised"
+}, {
+&"i": 59,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "14",
+&"type": "mutation"
+},
+"14": {
+&"character": "Eikia",
+&"id": "14",
+&"next_id": "20",
+&"static_id": "",
+&"text": "Excellent. Then I would like to buy a new weapon from you. Mine is tarnished.",
+&"type": "dialogue"
+},
+"15": {
+&"id": "15",
+&"next_id": "16",
+&"static_id": "",
+&"text": "No",
+&"type": "response"
+},
+"16": {
+&"id": "16",
+&"is_snippet": true,
+&"next_id": "65nwfy6ok1e1@21",
+&"next_id_after": "17",
+&"type": "goto"
+},
+"17": {
+&"id": "17",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "frown"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 41,
+&"type": "string",
+&"value": "raised"
+}]), Array[Dictionary]([{
+&"i": 50,
+&"type": "string",
+&"value": "default"
+}, {
+&"i": 59,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "18",
+&"type": "mutation"
+},
+"18": {
+&"character": "Eikia",
+&"id": "18",
+&"next_id": "19",
+&"static_id": "",
+&"text": "That is unfortunate. I will have to peruse elsewhere.",
+&"type": "dialogue"
+},
+"19": {
+&"character": "Eikia",
+&"id": "19",
+&"next_id": "20",
+&"static_id": "",
+&"text": "I wish you a safe evening. May the Great Mycellium watch over us.",
+&"type": "dialogue"
+},
+"2": {
+&"id": "2",
+&"next_id": "3",
+&"type": "cue"
+},
+"20": {
+&"id": "20",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"21": {
+&"id": "21",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"3": {
+&"id": "3",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "frown"
+}, {
+&"i": 30,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "4",
+&"type": "mutation"
+},
+"4": {
+&"character": "???",
+&"id": "4",
+&"next_id": "5",
+&"static_id": "",
+&"text": "Hello.",
+&"type": "dialogue"
+},
+"5": {
+&"character": "???",
+&"id": "5",
+&"next_id": "6",
+&"static_id": "",
+&"text": "I am called Eikia. I come on behalf of the Great Mycellium.",
+&"type": "dialogue"
+},
+"6": {
+&"character": "Eikia",
+&"id": "6",
+&"next_id": "7",
+&"static_id": "",
+&"text": "I heard tell of a shopkeeper that may have items to aid in our battles ahead.",
+&"type": "dialogue"
+},
+"7": {
+&"id": "7",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "smile"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "squint_side"
+}]), Array[Dictionary]([{
+&"i": 45,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 55,
+&"type": "string",
+&"value": "raised"
+}, {
+&"i": 63,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "8",
+&"type": "mutation"
+},
+"8": {
+&"character": "Eikia",
+&"id": "8",
+&"next_id": "9",
+&"static_id": "",
+&"text": "Your shop is small.",
+&"type": "dialogue"
+},
+"9": {
+&"id": "9",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "smile"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 41,
+&"type": "string",
+&"value": "raised"
+}]), Array[Dictionary]([{
+&"i": 50,
+&"type": "string",
+&"value": "default"
+}, {
+&"i": 59,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "10",
+&"type": "mutation"
+}
+}
+metadata/dialogue_manager_version = "4.2.0"

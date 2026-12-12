@@ -88,7 +88,8 @@ func drag_item(item:PanelContainer)->void:
 func NPC_arrival()->void:
 	return
 func NPC_speak(dialogueChoice:String)->void:
-	DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,dialogueChoice,[{"bubble" = dialog_bubble}])
+	var dialog : Dictionary = DialogueChooser.get_dialogue(current_NPC.get_ID(),dialogueChoice)
+	DialogueManager.show_dialogue_balloon_scene(dialog_bubble,dialog["resource"],dialog["cue"],[{"bubble" = dialog_bubble}])
 	#DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,"test",[{"bubble" = dialog_bubble}])
 
 func animate_NPC(bodypart:String,anim:String)->void:

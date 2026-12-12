@@ -1,0 +1,348 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3]
+
+[ext_resource type="Script" uid="uid://dbs4435dsf3ry" path="res://addons/dialogue_manager/dialogue_resource.gd" id="1_4xaov"]
+
+[resource]
+script = ExtResource("1_4xaov")
+using_states = PackedStringArray()
+cues = {
+"accepthelp": "9",
+"back_to_NPC": "31",
+"generalaffirmative": "24",
+"refusehelp": "18",
+"test": "15"
+}
+character_names = PackedStringArray("{{player_name}}")
+first_cue = "8"
+lines = {
+"10": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 2,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "10",
+&"next_id": "12",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "9",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "10",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "11",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "Yes, please.",
+&"type": "dialogue"
+},
+"11": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 2,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "11",
+&"next_id": "12",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "9",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "10",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "11",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "Sure.",
+&"type": "dialogue"
+},
+"12": {
+&"id": "12",
+&"is_snippet": false,
+&"next_id": "31",
+&"next_id_after": "",
+&"type": "goto"
+},
+"13": {
+&"id": "13",
+&"next_id": "14",
+&"type": ""
+},
+"14": {
+&"id": "14",
+&"next_id": "15",
+&"type": "cue"
+},
+"15": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 2,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "15",
+&"next_id": "16",
+&"static_id": "",
+&"text": "{{player_dialogue_path}}",
+&"text_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 19,
+&"type": "variable",
+&"value": "player_dialogue_path"
+}]),
+&"value_in_text": "{{player_dialogue_path}}"
+}]),
+&"type": "dialogue"
+},
+"16": {
+&"id": "16",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"17": {
+&"id": "17",
+&"next_id": "18",
+&"type": "cue"
+},
+"18": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 2,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "18",
+&"next_id": "19",
+&"static_id": "",
+&"text": "No, thanks.",
+&"type": "dialogue"
+},
+"19": {
+&"id": "19",
+&"is_snippet": false,
+&"next_id": "31",
+&"next_id_after": "",
+&"type": "goto"
+},
+"22": {
+&"id": "22",
+&"next_id": "23",
+&"type": ""
+},
+"23": {
+&"id": "23",
+&"next_id": "24",
+&"type": "cue"
+},
+"24": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 2,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "24",
+&"next_id": "27",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "24",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "25",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "26",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "Yeah.",
+&"type": "dialogue"
+},
+"25": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 2,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "25",
+&"next_id": "27",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "24",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "25",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "26",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "Yep.",
+&"type": "dialogue"
+},
+"26": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 2,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "26",
+&"next_id": "27",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "24",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "25",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "26",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "Yes.",
+&"type": "dialogue"
+},
+"27": {
+&"id": "27",
+&"is_snippet": false,
+&"next_id": "31",
+&"next_id_after": "",
+&"type": "goto"
+},
+"29": {
+&"id": "29",
+&"next_id": "30",
+&"type": ""
+},
+"30": {
+&"id": "30",
+&"next_id": "31",
+&"type": "cue"
+},
+"31": {
+&"id": "31",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "NPC"
+}, {
+&"i": 30,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "32",
+&"type": "mutation"
+},
+"32": {
+&"id": "32",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"33": {
+&"id": "33",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"7": {
+&"id": "7",
+&"next_id": "8",
+&"type": ""
+},
+"8": {
+&"id": "8",
+&"next_id": "9",
+&"type": "cue"
+},
+"9": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 2,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "9",
+&"next_id": "12",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "9",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "10",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "11",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "That'd be great.",
+&"type": "dialogue"
+}
+}
+metadata/dialogue_manager_version = "4.2.0"

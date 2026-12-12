@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://e13bjttx6yev" path="res://Scenes/StoreScenes/StoreFront.gd" id="1_shqr8"]
 [ext_resource type="PackedScene" uid="uid://cj5om1v7soff7" path="res://Scenes/item_drag_preview.tscn" id="2_5f51a"]
 [ext_resource type="Texture2D" uid="uid://r18frenjp2b" path="res://Art/countertop.png" id="2_0713y"]
-[ext_resource type="Resource" uid="uid://d1rh48gyghvo8" path="res://Characters/_Player/PlayerDialog.dialogue" id="2_ub35g"]
+[ext_resource type="Resource" uid="uid://d1rh48gyghvo8" path="res://Characters/_Player/dialogues/PlayerDialog.dialogue" id="2_ub35g"]
 [ext_resource type="PackedScene" uid="uid://cl002v44uxnqu" path="res://Scenes/StoreScenes/storefront_room.tscn" id="3_0713y"]
 [ext_resource type="PackedScene" uid="uid://cas1n4lnev1ff" path="res://Scenes/CharacterScenes/NPC_model.tscn" id="3_gnbsn"]
 [ext_resource type="Resource" uid="uid://21wd4oddjgoo" path="res://Characters/_Player/TESTDIALOG.dialogue" id="3_i5dpp"]

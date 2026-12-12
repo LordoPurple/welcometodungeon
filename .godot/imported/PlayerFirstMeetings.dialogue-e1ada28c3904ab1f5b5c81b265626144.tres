@@ -1,0 +1,396 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3]
+
+[ext_resource type="Script" uid="uid://dbs4435dsf3ry" path="res://addons/dialogue_manager/dialogue_resource.gd" id="1_ncy6x"]
+
+[resource]
+script = ExtResource("1_ncy6x")
+using_states = PackedStringArray()
+cues = {
+"back_to_NPC": "16",
+"eikiafirstmeeeting1": "2",
+"eikiafirstmeeeting2": "21"
+}
+character_names = PackedStringArray("{{player_name}}")
+first_cue = "1"
+lines = {
+"0": {
+&"id": "0",
+&"next_id": "1",
+&"type": ""
+},
+"1": {
+&"id": "1",
+&"next_id": "2",
+&"type": "cue"
+},
+"10": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 4,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "10",
+&"next_id": "13",
+&"static_id": "",
+&"text": "I sure do!",
+&"type": "dialogue"
+},
+"12": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 4,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "12",
+&"next_id": "13",
+&"static_id": "",
+&"text": "Yeah.",
+&"type": "dialogue"
+},
+"13": {
+&"id": "13",
+&"is_snippet": false,
+&"next_id": "16",
+&"next_id_after": "",
+&"type": "goto"
+},
+"14": {
+&"id": "14",
+&"next_id": "15",
+&"type": ""
+},
+"15": {
+&"id": "15",
+&"next_id": "16",
+&"type": "cue"
+},
+"16": {
+&"id": "16",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "NPC"
+}, {
+&"i": 30,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "17",
+&"type": "mutation"
+},
+"17": {
+&"id": "17",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"19": {
+&"id": "19",
+&"next_id": "20",
+&"type": ""
+},
+"2": {
+&"id": "2",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 33,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "3",
+&"type": "mutation"
+},
+"20": {
+&"id": "20",
+&"next_id": "21",
+&"type": "cue"
+},
+"21": {
+&"id": "21",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 33,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "22",
+&"type": "mutation"
+},
+"22": {
+&"cases": Array[Dictionary]([{
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "string",
+&"value": "boisterous"
+}])
+},
+&"next_id": "24"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "string",
+&"value": "shy"
+}])
+},
+&"next_id": "26"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "string",
+&"value": "bubbly"
+}])
+},
+&"next_id": "28"
+}, {
+&"is_else": true,
+&"next_id": "30"
+}]),
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "personality"
+}])
+},
+&"id": "22",
+&"next_id": "23",
+&"next_id_after": "31",
+&"type": "match"
+},
+"24": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 4,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "24",
+&"next_id": "31",
+&"static_id": "",
+&"text": "I'm afraid not, friend. You'll have to try back later!",
+&"type": "dialogue"
+},
+"26": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 4,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "26",
+&"next_id": "31",
+&"static_id": "",
+&"text": "No... Sorry.",
+&"type": "dialogue"
+},
+"28": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 4,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "28",
+&"next_id": "31",
+&"static_id": "",
+&"text": "Oh, no I don't think I do. I'm so sorry!",
+&"type": "dialogue"
+},
+"3": {
+&"cases": Array[Dictionary]([{
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "string",
+&"value": "boisterous"
+}])
+},
+&"next_id": "5"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "string",
+&"value": "shy"
+}])
+},
+&"next_id": "8"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "string",
+&"value": "bubbly"
+}])
+},
+&"next_id": "10"
+}, {
+&"is_else": true,
+&"next_id": "12"
+}]),
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "personality"
+}])
+},
+&"id": "3",
+&"next_id": "4",
+&"next_id_after": "13",
+&"type": "match"
+},
+"30": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 4,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "30",
+&"next_id": "31",
+&"static_id": "",
+&"text": "No.",
+&"type": "dialogue"
+},
+"31": {
+&"id": "31",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"32": {
+&"id": "32",
+&"next_id": "33",
+&"type": ""
+},
+"33": {
+&"id": "33",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"5": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 4,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "5",
+&"next_id": "6",
+&"static_id": "",
+&"text": "You bet we do! Whatever you need, we've got.",
+&"type": "dialogue"
+},
+"6": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 4,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "6",
+&"next_id": "13",
+&"static_id": "",
+&"text": "Probably!",
+&"type": "dialogue"
+},
+"8": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 4,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "8",
+&"next_id": "13",
+&"static_id": "",
+&"text": "I think so.",
+&"type": "dialogue"
+}
+}
+metadata/dialogue_manager_version = "4.2.0"

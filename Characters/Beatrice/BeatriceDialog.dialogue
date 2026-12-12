@@ -1,4 +1,4 @@
-import "res://Characters/_Player/PlayerDialog.dialogue" as player
+import "res://Characters/_Player/dialogues/PlayerDialog.dialogue" as player
 ~ start
 if StateManager.check_flag("met_alric")
 	=> tutorial_met_alric

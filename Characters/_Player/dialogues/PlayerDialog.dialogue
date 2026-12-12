@@ -13,7 +13,7 @@
 => back_to_NPC
 
 ~ test
-{{player_name}}: Test line
+{{player_name}}: {{player_dialogue_path}}
 => END
 ~ refusehelp
 {{player_name}}:  No, thanks.

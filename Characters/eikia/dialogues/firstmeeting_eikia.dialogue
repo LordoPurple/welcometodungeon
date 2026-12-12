@@ -1,0 +1,21 @@
+import "res://Characters/_Player/dialogues/PlayerFirstMeetings.dialogue" as player
+
+~ _0
+$> charbody.expression("frown")
+???: Hello.
+???: I am called Eikia. I come on behalf of the Great Mycellium.
+Eikia: I heard tell of a shopkeeper that may have items to aid in our battles ahead.
+$> charbody.expression("smile","squint_side","default","raised")
+Eikia: Your shop is small.
+$> charbody.expression("smile","default","raised","default")
+Eikia: Hopefully my patronage will benefit us both. Do you have any weapons for a paladin of the Great Mycellium?
+- Yes
+	=>< player/eikiafirstmeeeting1
+	$> charbody.expression("smile","default","default","raised")
+	Eikia: Excellent. Then I would like to buy a new weapon from you. Mine is tarnished.
+- No
+	=>< player/eikiafirstmeeeting2
+	$> charbody.expression("frown","default","raised","default")
+	Eikia: That is unfortunate. I will have to peruse elsewhere.
+	Eikia: I wish you a safe evening. May the Great Mycellium watch over us.
+=> END

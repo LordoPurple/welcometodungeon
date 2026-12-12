@@ -58,7 +58,7 @@ enum bodyType {all,tiny,small,medium,large}
 @export_group("Roleplay")
 @export var scheduling : Array[NPCSchedule]
 @export var dialog : DialogueResource
-
+@export var dialogue_progression: Dictionary[String, int] = {}
 #region Body Assignments
 @export_group("Hat")
 @export var hat_resource:Texture2D
@@ -219,8 +219,13 @@ func change_relationship(amount:int)->void:
 	stats["Relationship"] += amount
 func char_class()->String:
 	return character_class
-	
-	
+
+func dialogue_progress(dialog:String)->int:
+	if dialogue_progression.keys().has(dialog):
+		return dialogue_progression[dialog]
+	else:
+		dialogue_progression[dialog] = 0
+		return 0
 ## ------------ Scheduling
 func get_schedule()->NPCSchedule:
 	return scheduling[ScheduleManager.get_current_date() - 1]

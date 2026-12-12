@@ -20,8 +20,6 @@ metadata/__load_path__ = "res://Characters/Beatrice/BeatriceDialog.dialogue"
 
 [sub_resource type="Resource" id="Resource_gwtx1"]
 script = ExtResource("10_sjx7t")
-activity = "tutorial"
-location = "playershop"
 metadata/_custom_type_script = "uid://bnael3r43unfc"
 
 [resource]

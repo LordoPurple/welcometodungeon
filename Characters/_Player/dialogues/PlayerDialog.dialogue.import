@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://d1rh48gyghvo8"
+path="res://.godot/imported/PlayerDialog.dialogue-69231e25465c5db78eb705e244daaded.tres"
+
+[deps]
+
+source_file="res://Characters/_Player/dialogues/PlayerDialog.dialogue"
+dest_files=["res://.godot/imported/PlayerDialog.dialogue-69231e25465c5db78eb705e244daaded.tres"]
+
+[params]
+
+defaults=true

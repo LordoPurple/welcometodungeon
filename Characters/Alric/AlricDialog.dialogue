@@ -1,4 +1,4 @@
-import "res://Characters/_Player/PlayerDialog.dialogue" as player
+import "res://Characters/_Player/dialogues/PlayerDialog.dialogue" as player
 ~ start
 $> StateManager.set_flag("met_alric",true)
 ???: Hi there! I noticed this shop opened up and had to check it out!
