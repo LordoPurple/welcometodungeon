@@ -7,3 +7,9 @@ res://Scenes/StoreScenes/purchase_item_and_price.gd
 res://Scenes/StoreScenes/purchase_receipt.gd
 res://Scenes/CharacterScenes/npc_model.gd
 res://Scenes/StoreScenes/StoreFront.gd
+res://Scripts/Resources/NPC.gd
+res://Scenes/CharacterScenes/NPC_model.tscn
+res://Scripts/Resources/Armor.gd
+res://Scenes/StoreScenes/StoreFront.tscn
+res://Characters/Eikia/EikiaInfo.tres
+res://Characters/eikia/EikiaInfo.tres

@@ -29,6 +29,7 @@ enum bodyType {all,tiny,small,medium,large}
 	"legs_armor" : 1,
 	"feet_armor" : 1
 }
+@export var frugality : int #100 mega stingy, 0 will accept most offers
 @export_group("Stats")
 @export var stats : Dictionary[String,int] = {
 	"HP" : 5,
@@ -46,13 +47,15 @@ enum bodyType {all,tiny,small,medium,large}
 @export var equipped_weapon : Weapon
 @export var equipped_offhand : Item
 @export var equipped_armor : Dictionary[String,Armor] = {
-	"Head" : UNEQUIPPED,
-	"Chest" : UNEQUIPPED,
-	"Arms" : UNEQUIPPED,
-	"Legs" : UNEQUIPPED,
-	"Feet" : UNEQUIPPED,
+	"head" : UNEQUIPPED,
+	"chest" : UNEQUIPPED,
+	"arms" : UNEQUIPPED,
+	"legs" : UNEQUIPPED,
+	"feet" : UNEQUIPPED,
 }
+@export var inventory : Array[Item]
 @export var money_on_hand : Vector3i
+@export_group("Roleplay")
 @export var scheduling : Array[NPCSchedule]
 @export var dialog : DialogueResource
 
@@ -106,6 +109,8 @@ func check_needs()->void:
 		needs["feet_armor"] = 1 - equipped_armor["Feet"].get_durability()/ equipped_armor["Feet"].get_max_durability()
 func get_money_held()->Vector3i:
 	return money_on_hand
+func get_stat(stat_name: String) -> int:
+	return stats.get(stat_name, 0)
 func get_needs()->Dictionary:
 	return needs
 func get_preference_tags(type:String)->Array:
@@ -121,6 +126,8 @@ func get_preference_tags(type:String)->Array:
 	return preferred_things
 func get_dialogue()->DialogueResource:
 	return dialog
+func add_to_inventory(item:Item)->void:
+	inventory.append(item)
 func get_schedule()->NPCSchedule:
 	return scheduling[ScheduleManager.get_current_date() - 1]
 func get_position(bodypart:String)->Vector2:
@@ -171,3 +178,38 @@ func get_texture(bodypart:String)->Texture2D:
 		"held":
 			return held_resource
 	return
+func equip_item(item:Item)->void:
+	if item.get_item_type() == "armor":
+		var texture_path : String = "res://Characters/" + character_ID + "/clothing/" + item.slot_worn() + "/" + item.get_item_ID() + "/" + item.get_color() + "/"
+		print(texture_path)
+		print(DirAccess.dir_exists_absolute(texture_path))
+		var directory: DirAccess = DirAccess.open(texture_path)
+		if directory == null:
+			return
+
+		directory.list_dir_begin()
+		var file_name: String = directory.get_next()
+		while file_name != "":
+			print("Found file: ", file_name)
+			if file_name.ends_with(".png"):
+				var texture: Texture2D = load(texture_path + file_name)
+				var body_part: String = file_name.get_slice("_", 0)
+				match body_part:
+					"chest":
+						body_resource = texture
+					"rightarm":
+						right_arm_resource = texture
+					"leftarm":
+						left_arm_resource = texture
+					"head":
+						head_resource = texture
+					"legs":
+						legs_resource = texture
+					"feet":
+						feet_resource = texture
+
+			file_name = directory.get_next()
+
+		directory.list_dir_end()
+func get_equipped_armor(body_slot:String)->Armor:
+	return equipped_armor.get(body_slot, null)

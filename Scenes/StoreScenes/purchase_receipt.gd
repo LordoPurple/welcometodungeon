@@ -3,10 +3,12 @@ var items_for_sale : Array[Item]
 var item_tag_connections : Dictionary[Item,HBoxContainer]
 var NPC_offer : bool = false
 var rolling_for_haggle:bool = false
+var final_offer : bool = false
 var NPC_budget : Vector3i 
 var total_price:Vector3i
 @export var Store : Node3D
 signal make_offer
+signal counteroffer
 signal finalize_purchase
 func add_to_sale(item:Item)->void:
 	items_for_sale.append(item)
@@ -114,22 +116,32 @@ func using_NPC_haggle_price()->bool:
 
 	return price_is_haggle_price
 func haggle_roll()->void:
-	var roll : int = 3
+	var roll = 2
+	#var roll : int = randi_range(1,20)
 	print("Haggle roll: ", roll)
 	if roll >= int(%DC.text):
 		print("Success roll, wow!")
 		finalize_purchase.emit()
 	else:
+		Store.calculate_patience_loss()
 		print("FAILURE YOU FAILED")
+		final_offer = true
 		for listing in %ItemsSelling.get_children():
 			if listing.NPC_haggling:
-				var npc_offer : int = ItemRegistry.convert_to_copper(listing.haggle_price)
+				var npc_counteroffer : int = ItemRegistry.convert_to_copper(listing.haggle_price)
 				var player_offer : int = ItemRegistry.convert_to_copper(listing.item_price)
 
-				var new_counteroffer : int = roundi((npc_offer + player_offer) / 2.0)
-
+				var concession_rate: float = lerpf(0.5, 0.1, float(Store.current_NPC.frugality) / 100.0)
+				var new_counteroffer: int = npc_counteroffer
+				if player_offer > npc_counteroffer:
+					new_counteroffer += maxi(1, roundi((player_offer - npc_counteroffer) * concession_rate))
+					if new_counteroffer >= player_offer:
+						new_counteroffer = npc_counteroffer
+					if new_counteroffer > npc_counteroffer:
+						final_offer = false
 				listing.haggle_price = ItemRegistry.convert_to_gold(new_counteroffer)
 				listing.set_value(listing.haggle_price)
+		counteroffer.emit(final_offer)
 		rolling_for_haggle = false
 func _on_texture_button_pressed() -> void:
 	if within_budget():

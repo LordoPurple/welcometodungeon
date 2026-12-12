@@ -42,3 +42,5 @@ func movement_freedom()->String:
 	return movementFreedom.keys()[move_freedom]
 func get_durability()->int:
 	return durability
+func get_color()-> String:
+	return color
