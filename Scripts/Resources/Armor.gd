@@ -44,3 +44,8 @@ func get_durability()->int:
 	return durability
 func get_color()-> String:
 	return color
+func classes_that_use() -> Array[String]:
+	var usable_classes_list: Array[String] = []
+	for usable_class in classes:
+		usable_classes_list.append(usable_classes.keys()[usable_class])
+	return usable_classes_list

@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://gv1iwjx0pc5b" path="res://Characters/Beatrice/clothing/chest/BaseBody/beatrice_feet.png" id="6_eoc08"]
 [ext_resource type="Texture2D" uid="uid://cudnjqvxsiubm" path="res://Characters/no_hat.png" id="7_bxlrq"]
 [ext_resource type="Texture2D" uid="uid://4astyf6i2g6p" path="res://Characters/Beatrice/clothing/chest/BaseBody/beatrice_head.png" id="8_qe7w5"]
+[ext_resource type="Script" uid="uid://6w5u44oj8f5p" path="res://Scripts/Resources/Item.gd" id="9_ne2qb"]
 [ext_resource type="Texture2D" uid="uid://bmy430nq8lt4h" path="res://Characters/Beatrice/clothing/chest/BaseBody/beatrice_leftarm.png" id="9_w6lme"]
 [ext_resource type="Script" uid="uid://dci0p6dpcb8ph" path="res://Scripts/Resources/NPC.gd" id="10_cfjbl"]
 [ext_resource type="Script" uid="uid://bnael3r43unfc" path="res://Characters/NPCSchedule.gd" id="10_sjx7t"]
@@ -28,8 +29,8 @@ script = ExtResource("10_cfjbl")
 character_name = "Beatrice"
 character_ID = "beatrice"
 body_type = 3
-character_class = "Ranger"
-species = "Human"
+character_class = "ranger"
+species = "human"
 preferred_weapons = Array[String](["bow"])
 preferred_armor = Array[String](["light", "leather"])
 likes = Array[String](["pink", "black", "natural"])

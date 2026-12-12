@@ -15,13 +15,15 @@ var furniture : String = "furniture"
 var weapon : String = "weapon"
 var armor : String = "armor"
 enum itemType {furniture, weapon, armor}
-
+@export var tags : Array[String]
 @export var grid_size : Vector2i = Vector2i(1,1)
 @export var occupied_cells: Array[Vector2i] = [Vector2i(0, 0)]
 @export var item_image : Texture2D
 @export var item_ID : String
 @export var item_3D_model : PackedScene
 ## Return values
+func get_item_tags()->Array[String]:
+	return tags
 func get_item_type()->String:
 	return itemType.keys()[item_type]
 func get_item_name()->String:

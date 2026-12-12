@@ -25,10 +25,14 @@ var piercing : String = "fitting"
 var blunt : String = "comfortable"
 @export var magic : Array[String]
 @export var rarity : float
-@export var style : Array[String]
 
-func weapon_style()->Array[String]:
-	return style
+
+func classes_that_use() -> Array[String]:
+	var usable_classes_list: Array[String] = []
+	for usable_class in classes:
+		usable_classes_list.append(usable_classes.keys()[usable_class])
+	return usable_classes_list
+
 func damage_types()->Array[String]:
 	var damage_types : Array[String]
 	for type in weap_damage_type:

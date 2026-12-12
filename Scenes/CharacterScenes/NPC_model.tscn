@@ -494,7 +494,7 @@ libraries/ = SubResource("AnimationLibrary_84jeh")
 [node name="RightArm" type="Sprite2D" parent="." unique_id=101290674]
 unique_name_in_owner = true
 z_index = 6
-position = Vector2(33, 42)
+position = Vector2(30.833332, 39.166664)
 texture = ExtResource("7_8d8iv")
 hframes = 2
 

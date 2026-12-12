@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://bnrb4ubgl808c" path="res://Characters/Alric/clothing/chest/alric_legs.png" id="10_gwtx1"]
 [ext_resource type="Script" uid="uid://dci0p6dpcb8ph" path="res://Scripts/Resources/NPC.gd" id="10_l8kd7"]
 [ext_resource type="Texture2D" uid="uid://cudnjqvxsiubm" path="res://Characters/no_hat.png" id="10_p3x6f"]
+[ext_resource type="Script" uid="uid://6w5u44oj8f5p" path="res://Scripts/Resources/Item.gd" id="10_q2fqo"]
 [ext_resource type="Script" uid="uid://bnael3r43unfc" path="res://Characters/NPCSchedule.gd" id="12_p3x6f"]
 
 [sub_resource type="Resource" id="Resource_v35u5"]
@@ -29,8 +30,8 @@ script = ExtResource("10_l8kd7")
 character_name = "Adventure Alric"
 character_ID = "alric"
 body_type = 3
-character_class = "Warrior"
-species = "Human"
+character_class = "warrior"
+species = "human"
 preferred_weapons = Array[String](["sword", "axe"])
 preferred_armor = Array[String](["medium", "shield"])
 abilities = Array[String](["leadership"])

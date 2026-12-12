@@ -213,3 +213,11 @@ func equip_item(item:Item)->void:
 		directory.list_dir_end()
 func get_equipped_armor(body_slot:String)->Armor:
 	return equipped_armor.get(body_slot, null)
+func get_likes()->Array[String]:
+	return likes
+func get_dislikes()->Array[String]:
+	return dislikes
+func change_relationship(amount:int)->void:
+	stats["Relationship"] += amount
+func char_class()->String:
+	return character_class

@@ -199,6 +199,11 @@ func sales_attempt()->void:
 
 	for entry in items_by_need:
 		var item: Item = entry["item"]
+		var preference_result: String = check_item_preferences(item)
+
+		if preference_result == "refused":
+			refused_items.append(item)
+			continue
 		if not willingness_to_buy.has(item):
 			calculate_cost_willingness(item)
 
@@ -341,7 +346,32 @@ func NPC_haggle(final_offer:bool = false)->void:
 		NPC_speak("counteroffer")
 	if !purchase_receipt.NPC_offer:
 		purchase_receipt.NPC_haggle(accepted_items,haggling_items,refused_items)
-	
+func check_item_preferences(item: Item) -> String:
+	#Refuse if it's meant for a class besides theirs
+	if item.get_item_type() == "armor" or item.get_item_type() == "weapon":
+		if not item.classes_that_use().has(current_NPC.char_class()):
+			return "refused"
+			
+	#Check number of like and dislikes tags that match
+	var matching_dislikes: int = 0
+	var matching_likes: int = 0
+	for tag in item.get_item_tags():
+		if current_NPC.get_dislikes().has(tag):
+			matching_dislikes += 1
+		if current_NPC.get_likes().has(tag):
+			matching_likes += 1
+
+	if matching_dislikes >= 2:
+		return "refused"
+
+	if matching_dislikes == 1:
+		willingness_to_buy[item] = roundi(willingness_to_buy[item] * 0.8)
+		NPC_speak("dislike")
+
+	if matching_likes > 0:
+		willingness_to_buy[item] = roundi(willingness_to_buy[item] * 1.1)
+
+	return "accepted"
 func finalize_purchase()->void:
 	NPC_speak("completepurchase")
 	for item in haggling_items.keys():
@@ -350,9 +380,18 @@ func finalize_purchase()->void:
 	for item in accepted_items.keys():
 		current_NPC.add_to_inventory(item)
 		
+		#Add to relationship with player if items have "Likes" tag matches
+		var has_like: bool = false
+		for tag in item.get_item_tags():
+			if current_NPC.get_likes().has(tag):
+				has_like = true
+				break
+		if has_like:
+			current_NPC.change_relationship(1)
+			
+		#Equip the item if it's better than what they're wearing
 		if item.get_item_type() == "armor":
 			var equipped_item: Item = current_NPC.get_equipped_armor(item.slot_worn())
-
 			if equipped_item == null or item.get_durability() > equipped_item.get_durability():
 				current_NPC.equip_item(item)
 		
