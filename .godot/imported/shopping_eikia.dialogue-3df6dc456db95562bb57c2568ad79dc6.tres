@@ -1,0 +1,427 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3]
+
+[ext_resource type="Script" uid="uid://dbs4435dsf3ry" path="res://addons/dialogue_manager/dialogue_resource.gd" id="1_ksmji"]
+
+[resource]
+script = ExtResource("1_ksmji")
+using_states = PackedStringArray()
+cues = {
+"completepurchase": "10",
+"counteroffer": "3",
+"finaloffer": "27",
+"incompletepurchase": "15",
+"partialacceptance": "22",
+"player/accepthelp": "d1rh48gyghvo8@9",
+"player/back_to_NPC": "d1rh48gyghvo8@31",
+"player/generalaffirmative": "d1rh48gyghvo8@24",
+"player/refusehelp": "d1rh48gyghvo8@18",
+"player/test": "d1rh48gyghvo8@15",
+"refusal": "31",
+"sup": "19"
+}
+character_names = PackedStringArray("Eikia", "%% Eikia")
+first_cue = "2"
+lines = {
+"1": {
+&"id": "1",
+&"next_id": "2",
+&"type": ""
+},
+"10": {
+&"character": "Eikia",
+&"id": "10",
+&"next_id": "13",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "10",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "11",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "12",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "Thanks. Good doing business.",
+&"type": "dialogue"
+},
+"11": {
+&"character": "Eikia",
+&"id": "11",
+&"next_id": "13",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "10",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "11",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "12",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "Cool. May the Great Mycellium watch over you.",
+&"type": "dialogue"
+},
+"12": {
+&"character": "Eikia",
+&"id": "12",
+&"next_id": "13",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "10",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "11",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "12",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "That works for me. Thanks.",
+&"type": "dialogue"
+},
+"13": {
+&"id": "13",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"14": {
+&"id": "14",
+&"next_id": "15",
+&"type": "cue"
+},
+"15": {
+&"character": "Eikia",
+&"id": "15",
+&"next_id": "17",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "15",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "16",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "It is unfortunate we could not find an agreement. Goodbye.",
+&"type": "dialogue"
+},
+"16": {
+&"character": "%% Eikia",
+&"id": "16",
+&"next_id": "17",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "15",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "16",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "Since we cannot agree, I will leave. May the Great Mycellium watch over us.",
+&"type": "dialogue"
+},
+"17": {
+&"id": "17",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"18": {
+&"id": "18",
+&"next_id": "19",
+&"type": "cue"
+},
+"19": {
+&"character": "Eikia",
+&"id": "19",
+&"next_id": "20",
+&"static_id": "",
+&"text": "Yo. What's goin on?",
+&"type": "dialogue"
+},
+"2": {
+&"id": "2",
+&"next_id": "3",
+&"type": "cue"
+},
+"20": {
+&"id": "20",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"21": {
+&"id": "21",
+&"next_id": "22",
+&"type": "cue"
+},
+"22": {
+&"id": "22",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "game"
+}, {
+&"i": 7,
+&"type": "dot"
+}, {
+&"function": "await_player_input",
+&"i": 8,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 27,
+&"type": "variable",
+&"value": "true"
+}, {
+&"i": 31,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "23",
+&"type": "mutation"
+},
+"23": {
+&"character": "Eikia",
+&"id": "23",
+&"next_id": "25",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "23",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "24",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "I just need this, really.",
+&"type": "dialogue"
+},
+"24": {
+&"character": "Eikia",
+&"id": "24",
+&"next_id": "25",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "23",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "24",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "The Great Mycellium just needs me to have this. You can keep the other stuff.",
+&"type": "dialogue"
+},
+"25": {
+&"id": "25",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"26": {
+&"id": "26",
+&"next_id": "27",
+&"type": "cue"
+},
+"27": {
+&"character": "Eikia",
+&"id": "27",
+&"next_id": "29",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "27",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "28",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "I tire of this. This is my final offer.",
+&"type": "dialogue"
+},
+"28": {
+&"character": "Eikia",
+&"id": "28",
+&"next_id": "29",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "27",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "28",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "I'm being more than generous. This is my final offer.",
+&"type": "dialogue"
+},
+"29": {
+&"id": "29",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"3": {
+&"id": "3",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "game"
+}, {
+&"i": 7,
+&"type": "dot"
+}, {
+&"function": "await_player_input",
+&"i": 8,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 27,
+&"type": "variable",
+&"value": "true"
+}, {
+&"i": 31,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "4",
+&"type": "mutation"
+},
+"30": {
+&"id": "30",
+&"next_id": "31",
+&"type": "cue"
+},
+"31": {
+&"character": "Eikia",
+&"id": "31",
+&"next_id": "32",
+&"static_id": "",
+&"text": "No.",
+&"type": "dialogue"
+},
+"32": {
+&"id": "32",
+&"next_id": "33",
+&"static_id": "",
+&"text": "=>END",
+&"type": "dialogue"
+},
+"33": {
+&"id": "33",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"4": {
+&"character": "Eikia",
+&"id": "4",
+&"next_id": "7",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "4",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "5",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "6",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "I must be more frugal. How about this, instead?",
+&"type": "dialogue"
+},
+"5": {
+&"character": "Eikia",
+&"id": "5",
+&"next_id": "7",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "4",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "5",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "6",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "I have a counteroffer.",
+&"type": "dialogue"
+},
+"6": {
+&"character": "Eikia",
+&"id": "6",
+&"next_id": "7",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "4",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "5",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "6",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "I need this money for my continued service to the Great Mycellium. Here is my counteroffer.",
+&"type": "dialogue"
+},
+"7": {
+&"id": "7",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"8": {
+&"id": "8",
+&"next_id": "9",
+&"type": ""
+},
+"9": {
+&"id": "9",
+&"next_id": "10",
+&"type": "cue"
+}
+}
+metadata/dialogue_manager_version = "4.2.0"

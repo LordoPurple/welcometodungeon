@@ -87,9 +87,14 @@ func drag_item(item:PanelContainer)->void:
 ## ------------ NPC CONTROLS
 func NPC_arrival()->void:
 	return
-func NPC_speak(dialogueChoice:String)->void:
+func NPC_speak(dialogueChoice:String,cueSelect:String = "NA")->void:
 	var dialog : Dictionary = DialogueChooser.get_dialogue(current_NPC.get_ID(),dialogueChoice)
-	DialogueManager.show_dialogue_balloon_scene(dialog_bubble,dialog["resource"],dialog["cue"],[{"bubble" = dialog_bubble}])
+	var cue : String
+	if cueSelect == "NA":
+		cue = dialog["cue"]
+	else:
+		cue = cueSelect
+	DialogueManager.show_dialogue_balloon_scene(dialog_bubble,dialog["resource"],cue,[{"bubble" = dialog_bubble}])
 	#DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,"test",[{"bubble" = dialog_bubble}])
 
 func animate_NPC(bodypart:String,anim:String)->void:
@@ -168,7 +173,6 @@ func set_NPC(npc:NPC,shopperNO:int = 1)->void:
 	if StateManager.has_met(current_NPC.get_ID()):
 		NPC_speak("sup")
 	else:
-		
 		NPC_speak("firstmeeting")
 	#DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,"sup",[{"bubble" = dialog_bubble}])
 func end_conversation()->void:
@@ -178,6 +182,8 @@ func end_conversation()->void:
 	await get_tree().create_timer(1).timeout
 	continue_queue()
 ##---- Sales Management
+func start_sale()->void:
+	purchase_receipt.show()
 func sales_attempt()->void:
 	var items_and_prices : Dictionary[Item, Vector3] = purchase_receipt.get_items_and_prices()
 	var remaining_money: int = ItemRegistry.convert_to_copper(current_NPC.get_money_held())
@@ -234,12 +240,12 @@ func sales_attempt()->void:
 	if haggling_items.size() > 0:
 		NPC_haggle()
 	elif accepted_items.size() > 0 and refused_items.size() > 0:
-		NPC_speak("partialacceptance")
+		NPC_speak("shopping","partialacceptance")
 		NPC_haggle()
 	elif accepted_items.size() > 0:
 		finalize_purchase()
 	else:
-		NPC_speak("refusal")
+		NPC_speak("shopping","refusal")
 func calculate_cost_willingness(item:Item):
 	var true_value: int = ItemRegistry.convert_to_copper(item.get_true_value())
 	var NPC_wealth : float = float(ItemRegistry.convert_to_copper(current_NPC.get_money_held())) / true_value
@@ -350,10 +356,10 @@ func get_item_need(item: Item) -> float:
 func NPC_haggle(final_offer:bool = false)->void:
 	print("CALLED HAGGLE NPC")
 	if remaining_patience <= 0 or final_offer:
-		NPC_speak("finaloffer")
+		NPC_speak("shopping","finaloffer")
 		print("FINAL OFFER!")
 	else:
-		NPC_speak("counteroffer")
+		NPC_speak("shopping","counteroffer")
 	if !purchase_receipt.NPC_offer:
 		purchase_receipt.NPC_haggle(accepted_items,haggling_items,refused_items)
 func check_item_preferences(item: Item) -> String:
@@ -376,14 +382,14 @@ func check_item_preferences(item: Item) -> String:
 
 	if matching_dislikes == 1:
 		willingness_to_buy[item] = roundi(willingness_to_buy[item] * 0.8)
-		NPC_speak("dislike")
+		NPC_speak("shopping","dislike")
 
 	if matching_likes > 0:
 		willingness_to_buy[item] = roundi(willingness_to_buy[item] * 1.1)
 
 	return "accepted"
 func finalize_purchase()->void:
-	NPC_speak("completepurchase")
+	NPC_speak("shopping","completepurchase")
 	for item in haggling_items.keys():
 		accepted_items[item] = haggling_items[item]
 	haggling_items.clear()

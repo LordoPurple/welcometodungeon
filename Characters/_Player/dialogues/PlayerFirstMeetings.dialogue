@@ -1,14 +1,16 @@
 
-~ eikiafirstmeeeting1
+~ eikiafirstmeeting1
 $> bubble.change_speaker("player")
 match personality:
 	when "boisterous":
-		{{player_name}}: You bet we do! Whatever you need, we've got.
+		{{player_name}}: You bet I do! Whatever you need, we've got.
 		{{player_name}}: Probably!
 	when "shy":
 		{{player_name}}: I think so.
 	when "bubbly":
 		{{player_name}}: I sure do!
+	when "formal":
+		{{player_name}}: Indeed I do. I hope you will find that they are in excellent condition, as well.
 	else:
 		{{player_name}}: Yeah.
 => back_to_NPC
@@ -17,8 +19,7 @@ match personality:
 $> bubble.change_speaker("NPC")
 => END
 
-
-~ eikiafirstmeeeting2
+~ eikiafirstmeeting2
 $> bubble.change_speaker("player")
 match personality:
 	when "boisterous":
@@ -27,6 +28,65 @@ match personality:
 		{{player_name}}: No... Sorry.
 	when "bubbly":
 		{{player_name}}: Oh, no I don't think I do. I'm so sorry!
+	when "formal":
+		{{player_name}}: I am afraid we do not. But I do hope you'll return in the future in case that changes.
+		{{player_name}}: But I do hope you'll return in the future in case that changes.
 	else:
 		{{player_name}}: No.
 => END
+
+~ eikiafirstmeeting3
+match personality:
+	when "boisterous":
+		{{player_name}}: Hey, hope I'm not being rude, but have you got mushrooms growing on you?
+	when "shy":
+		{{player_name}}: Are those... mushrooms on your horns?
+	when "bubbly":
+		{{player_name}}: Oh wow! You've got so many pretty mushrooms!
+		{{player_name}}: How'd they get there?
+	when "formal":
+		{{player_name}}: I beg your forgiveness, but I could not help but notice that you seem to have fungi growing on your skin.
+		{{player_name}}: And horns.
+	else:
+		{{player_name}}: Why have you got mushrooms growing on you?
+		
+~ eikiafirstmeeting4
+match personality:
+	when "boisterous":
+		{{player_name}}: Disturbing? There's mushrooms growing out of your skin!
+	when "shy":
+		{{player_name}}: Kind of, yes.
+		{{player_name}}: Sorry.
+	when "bubbly":
+		{{player_name}}: Oh yes! I think it's icky.
+	when "formal":
+		{{player_name}}: I must say I do find them a bit... disquieting to look at.
+	else:
+		{{player_name}}: Yes.
+		
+~ eikiafirstmeeting5
+match personality:
+	when "boisterous":
+		{{player_name}}: Nah, doesn't bother me in the least. I've seen stranger!
+		{{player_name}}: I just thought they were interesting.
+	when "shy":
+		{{player_name}}: No, they don't bother me. I was just curious.
+	when "bubbly":
+		{{player_name}}: No, not at all! I just thought they were neat!
+	when "formal":
+		{{player_name}}: Not in the least. I only found it a remarkable physical trait. I meant no offense.
+	else:
+		{{player_name}}: No. Just noticed them.
+		
+~ eikiafirstmeeting6
+match personality:
+	when "boisterous":
+		{{player_name}}: Nah, I think they add character! You're an interesting person.
+	when "shy":
+		{{player_name}}: No. I think they're cool.
+	when "bubbly":
+		{{player_name}}: What?! No! I think they're [i]beautiful![/i]
+	when "formal":
+		{{player_name}}: Not in the least. I find them both lovely and fascinating.
+	else:
+		{{player_name}}: No. They're nice.

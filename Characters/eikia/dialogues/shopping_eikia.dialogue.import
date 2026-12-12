@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://8ah42n4k6s13"
+path="res://.godot/imported/shopping_eikia.dialogue-3df6dc456db95562bb57c2568ad79dc6.tres"
+
+[deps]
+
+source_file="res://Characters/eikia/dialogues/shopping_eikia.dialogue"
+dest_files=["res://.godot/imported/shopping_eikia.dialogue-3df6dc456db95562bb57c2568ad79dc6.tres"]
+
+[params]
+
+defaults=true
