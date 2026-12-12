@@ -40,7 +40,7 @@ var will_hide_balloon: bool = false
 var locals: Dictionary = {}
 
 var _locale: String = TranslationServer.get_locale()
-
+var active_NPC_speaking : bool = true
 ## The current line
 var dialogue_line: DialogueLine:
 	set(value):
@@ -186,11 +186,13 @@ func change_speaker(speaker:String)->void:
 	var speech_bubble : Texture2D
 	match speaker:
 		"player":
+			active_NPC_speaking = false
 			speech_bubble = preload("uid://dtnx4xmu6nqga")
 			%SpeechBubble.get_theme_stylebox("panel").texture = speech_bubble
 			%BubbleContainer.add_theme_constant_override("margin_left", 200)
 			%BubbleContainer.add_theme_constant_override("margin_top", 150)
 		"NPC":
+			active_NPC_speaking = true
 			speech_bubble = preload("uid://dmlyg6aibxxjp")
 			%SpeechBubble.get_theme_stylebox("panel").texture = speech_bubble
 			%BubbleContainer.add_theme_constant_override("margin_left", 10)

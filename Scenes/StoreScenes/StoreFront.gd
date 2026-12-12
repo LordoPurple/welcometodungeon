@@ -95,7 +95,7 @@ func NPC_speak(dialogueChoice:String)->void:
 func animate_NPC(bodypart:String,anim:String)->void:
 	shopper_1.body_anim(bodypart,anim)
 func talkinganimate(on:bool)->void:
-	if on:
+	if on and dialog_bubble.active_NPC_speaking:
 		animate_NPC("head","talking")
 	else:
 		animate_NPC("head","default")
