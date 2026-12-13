@@ -2,8 +2,9 @@ extends Resource
 class_name NPC
 const UNEQUIPPED = preload("uid://cpa3m3c7cw8ff")
 
-##--------------------------##
+
 @export var NPC_Active : bool
+#region Narrative Info
 @export_group("Narrative Info")
 @export var character_name:String
 @export var character_ID:String
@@ -16,6 +17,8 @@ var large : String = "large"
 enum bodyType {all,tiny,small,medium,large}
 @export var character_class : String
 @export var species : String
+#endregion
+#region Preferences
 @export_group("Preferences")
 @export var preferred_weapons: Array[String]
 @export var preferred_armor:Array[String]
@@ -30,6 +33,8 @@ enum bodyType {all,tiny,small,medium,large}
 	"feet_armor" : 1
 }
 @export var frugality : int #100 mega stingy, 0 will accept most offers
+#endregion
+
 @export_group("Stats")
 @export var stats : Dictionary[String,int] = {
 	"HP" : 5,
@@ -43,6 +48,7 @@ enum bodyType {all,tiny,small,medium,large}
 	"Wisdom" : 0,
 	"Intelligence" : 0
 }
+#region Equipment
 @export_group("Equipment")
 @export var equipped_weapon : Weapon
 @export var equipped_offhand : Item
@@ -55,10 +61,13 @@ enum bodyType {all,tiny,small,medium,large}
 }
 @export var inventory : Array[Item]
 @export var money_on_hand : Vector3i
+#endregion
+#region Roleplay
 @export_group("Roleplay")
 @export var scheduling : Array[NPCSchedule]
 @export var dialog : DialogueResource
 @export var dialogue_progression: Dictionary[String, int] = {}
+#endregion
 #region Body Assignments
 @export_group("Hat")
 @export var hat_resource:Texture2D
@@ -90,23 +99,11 @@ enum bodyType {all,tiny,small,medium,large}
 @export var held_rotation : float
 @export var held_scale : Vector2
 #endregion
-
+#region Getters
+func char_class()->String:
+	return character_class
 func char_name()->String:
 	return character_name
-func check_needs()->void:
-	#Item need = percentage they need it (scale of 0 to 1)
-	if equipped_weapon.get_item_ID() != "unarmed":
-		needs["weapon"] = 1 - equipped_weapon.get_durability()/equipped_weapon.get_max_durability()
-	if equipped_armor["Head"].get_item_ID() != "naked":
-		needs["head_armor"] = 1 - equipped_armor["Head"].get_durability()/ equipped_armor["Head"].get_max_durability()
-	if equipped_armor["Chest"].get_item_ID() != "naked":	
-		needs["chest_armor"] = 1 - equipped_armor["Chest"].get_durability()/ equipped_armor["Chest"].get_max_durability()
-	if equipped_armor["Arms"].get_item_ID() != "naked":	
-		needs["arms_armor"] = 1 - equipped_armor["Arms"].get_durability()/ equipped_armor["Arms"].get_max_durability()
-	if equipped_armor["Legs"].get_item_ID() != "naked":	
-		needs["legs_armor"] = 1 - equipped_armor["Legs"].get_durability()/ equipped_armor["Legs"].get_max_durability()
-	if equipped_armor["Feet"].get_item_ID() != "naked":
-		needs["feet_armor"] = 1 - equipped_armor["Feet"].get_durability()/ equipped_armor["Feet"].get_max_durability()
 func get_money_held()->Vector3i:
 	return money_on_hand
 func get_stat(stat_name: String) -> int:
@@ -126,8 +123,7 @@ func get_preference_tags(type:String)->Array:
 	return preferred_things
 func get_dialogue()->DialogueResource:
 	return dialog
-func add_to_inventory(item:Item)->void:
-	inventory.append(item)
+
 func get_position(bodypart:String)->Vector2:
 	match bodypart:
 		"hat":
@@ -176,6 +172,42 @@ func get_texture(bodypart:String)->Texture2D:
 		"held":
 			return held_resource
 	return
+
+func get_equipped_armor(body_slot:String)->Armor:
+	return equipped_armor.get(body_slot, null)
+func get_likes()->Array[String]:
+	return likes
+func get_dislikes()->Array[String]:
+	return dislikes
+#endregion
+func check_needs()->void:
+	#Item need = percentage they need it (scale of 0 to 1)
+	if equipped_weapon.get_item_ID() != "unarmed":
+		needs["weapon"] = 1 - equipped_weapon.get_durability()/equipped_weapon.get_max_durability()
+	if equipped_armor["Head"].get_item_ID() != "naked":
+		needs["head_armor"] = 1 - equipped_armor["Head"].get_durability()/ equipped_armor["Head"].get_max_durability()
+	if equipped_armor["Chest"].get_item_ID() != "naked":	
+		needs["chest_armor"] = 1 - equipped_armor["Chest"].get_durability()/ equipped_armor["Chest"].get_max_durability()
+	if equipped_armor["Arms"].get_item_ID() != "naked":	
+		needs["arms_armor"] = 1 - equipped_armor["Arms"].get_durability()/ equipped_armor["Arms"].get_max_durability()
+	if equipped_armor["Legs"].get_item_ID() != "naked":	
+		needs["legs_armor"] = 1 - equipped_armor["Legs"].get_durability()/ equipped_armor["Legs"].get_max_durability()
+	if equipped_armor["Feet"].get_item_ID() != "naked":
+		needs["feet_armor"] = 1 - equipped_armor["Feet"].get_durability()/ equipped_armor["Feet"].get_max_durability()
+func change_relationship(amount:int)->void:
+	stats["Relationship"] += amount
+func add_to_inventory(item:Item)->void:
+	inventory.append(item)
+
+
+func dialogue_progress(dialog:String)->int:
+	if dialogue_progression.keys().has(dialog):
+		return dialogue_progression[dialog]
+	else:
+		dialogue_progression[dialog] = 0
+		return 0
+func progress_dialogue_chain(chainName:String)->void:
+	dialogue_progression[chainName] += 1
 func equip_item(item:Item)->void:
 	if item.get_item_type() == "armor":
 		var texture_path : String = "res://Characters/" + character_ID + "/clothing/" + item.slot_worn() + "/" + item.get_item_ID() + "/" + item.get_color() + "/"
@@ -208,24 +240,7 @@ func equip_item(item:Item)->void:
 
 			file_name = directory.get_next()
 
-		directory.list_dir_end()
-func get_equipped_armor(body_slot:String)->Armor:
-	return equipped_armor.get(body_slot, null)
-func get_likes()->Array[String]:
-	return likes
-func get_dislikes()->Array[String]:
-	return dislikes
-func change_relationship(amount:int)->void:
-	stats["Relationship"] += amount
-func char_class()->String:
-	return character_class
-
-func dialogue_progress(dialog:String)->int:
-	if dialogue_progression.keys().has(dialog):
-		return dialogue_progression[dialog]
-	else:
-		dialogue_progression[dialog] = 0
-		return 0
+		directory.list_dir_end()	
 ## ------------ Scheduling
 func get_schedule()->NPCSchedule:
 	return scheduling[ScheduleManager.get_current_date() - 1]

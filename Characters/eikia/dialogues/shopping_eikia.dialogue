@@ -16,9 +16,7 @@ $> game.await_player_input(true)
 % Eikia: It is unfortunate we could not find an agreement. Goodbye.
 %% Eikia: Since we cannot agree, I will leave. May the Great Mycellium watch over us.
 => END
-~ sup
-Eikia: Yo. What's goin on?
-=> END
+
 ~ partialacceptance
 $> game.await_player_input(true)
 % Eikia: I just need this, really.

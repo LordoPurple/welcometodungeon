@@ -18,7 +18,7 @@ var remaining_patience: int = 10
 @onready var allow_dropping : bool = false
 @onready var items_on_counter: Array[Item]
 @onready var purchase_receipt : PanelContainer = %PurchaseReceipt
-
+@onready var queued_dialogue : String = ""
 ##Selling/Buying/Negotiating vars
 @onready var willingness_to_buy : Dictionary[Item,float]
 var accepted_items: Dictionary[Item, int] = {}
@@ -138,7 +138,9 @@ func prefs(character:String, typeofpref:String, numberofprefs:int = 0, in_dialog
 func NPC_leave()->void:
 	var tween : Tween = create_tween()
 	tween.tween_property(shopper_1, "modulate:a", 0.0,0.5)
-
+func queue_dialogue(dialog:String)->void:
+	queued_dialogue = dialog
+	print("Queued dialogue: ", dialog)
 	
 ## --------- Queue Manager
 func fill_NPC_queue()->void:
@@ -164,6 +166,7 @@ func set_NPC(npc:NPC,shopperNO:int = 1)->void:
 		shopper_1.set_NPC_to_model(npcname)
 	var tween : Tween = create_tween()
 	tween.tween_property(shopper_1, "modulate:a", 1.0,0.5)
+	await tween.finished
 	char_dialog = npc.get_dialogue()
 	#print("NPC: ", npc.get_ID())
 	#print("Dialogue: ", char_dialog)
@@ -389,7 +392,13 @@ func check_item_preferences(item: Item) -> String:
 
 	return "accepted"
 func finalize_purchase()->void:
-	NPC_speak("shopping","completepurchase")
+	await_player_input(false)
+	purchase_receipt.hide()
+	if queued_dialogue == "":
+		NPC_speak("shopping","completepurchase")
+	else:
+		print("SHOULD be doing the ELSE")
+		NPC_speak(queued_dialogue)
 	for item in haggling_items.keys():
 		accepted_items[item] = haggling_items[item]
 	haggling_items.clear()
@@ -418,7 +427,8 @@ func finalize_purchase()->void:
 	shopper_1.set_NPC_to_model(current_NPC.get_ID())
 	StoreInfo.add_money(purchase_receipt.get_total())
 	print("The store not has ", StoreInfo.money_in_chest.x, "g,", StoreInfo.money_in_chest.y, "s, ", StoreInfo.money_in_chest.z, "c")
-	
+	await DialogueManager.dialogue_ended
+	NPC_leave()
 	clean_up_purchase()
 	
 	

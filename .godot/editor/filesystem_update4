@@ -1,14 +1,11 @@
-res://Scenes/StoreScenes/StoreFront.tscn
+res://Scenes/StoreScenes/purchase_receipt.tscn
 res://Characters/Alric/AlricInfo.tres
 res://Characters/Beatrice/BeatriceInfo.tres
 res://Characters/eikia/EikiaInfo.tres
 res://floor_tile_set.tres
-res://Scripts/GOD SCRIPTS/PlayerManager.gd
-res://Scenes/CharacterScenes/NPC_model.tscn
-res://Scripts/GOD SCRIPTS/DialogueState.gd
-res://Scripts/Resources/DialogueChooser.gd
-res://Scripts/Resources/NPC.gd
-res://Scenes/StoreScenes/StoreFront.gd
-res://Scripts/GOD SCRIPTS/DialogueChooser.gd
 res://Dialogues/Bubbles/balloon_modded.gd
-res://Scenes/StoreScenes/purchase_receipt.tscn
+res://Scenes/CharacterScenes/NPC_model.tscn
+res://Scripts/GOD SCRIPTS/PlayerManager.gd
+res://Scripts/Resources/NPC.gd
+res://Scenes/CharacterScenes/npc_model.gd
+res://Scenes/StoreScenes/StoreFront.gd

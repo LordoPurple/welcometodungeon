@@ -1,6 +1,6 @@
 extends Node
 var player_name:String
-var personality:String = "boisterous"
+var personality:String = "bubbly"
 var stats : Dictionary[String,int] = {
 	"strength" : 1,
 	"dexterity" : 1,

@@ -1,7 +1,10 @@
 import "res://Characters/_Player/dialogues/PlayerFirstMeetings.dialogue" as player
 
 ~ _0
+$> charbody.char_resource.progress_dialogue_chain("firstmeeting")
+$> queue_dialogue("firstmeeting")
 $> locals.asked_about_mushrooms = false
+$> locals.insulted_mushrooms = false
 $> charbody.expression("frown")
 ???: Hello.
 ???: I am called Eikia. I come on behalf of the Great Mycellium.
@@ -10,6 +13,7 @@ $> charbody.expression("smile","squint_side","default","raised")
 Eikia: Your shop is small.
 $> charbody.expression("smile","default","raised","default")
 Eikia: Hopefully my patronage will benefit us both. 
+~ _01
 Eikia: Do you have any weapons for a paladin of the Great Mycellium?
 - Yes
 	=>< player/eikiafirstmeeting1
@@ -17,26 +21,39 @@ Eikia: Do you have any weapons for a paladin of the Great Mycellium?
 	Eikia: Excellent. Then I would like to buy a new weapon from you. Mine is tarnished.
 	$> charbody.expression("smile","default","default","default")
 	$> game.start_sale()
+	=> END
 - No
 	=>< player/eikiafirstmeeting2
-	$> charbody.expression("frown","default","raised","default")
+	$> charbody.expression("frown","default","default","default")
 	Eikia: That is unfortunate. I will have to peruse elsewhere.
+	$> charbody.expression("frown","default","default","raised")
 	Eikia: I wish you a safe evening. May the Great Mycellium watch over us.
-- Address the Mushrooms [if not asked_about_mushrooms /]
+- Address the Mushrooms [if not locals.asked_about_mushrooms /]
 	$> locals.asked_about_mushrooms = true
 	=>< player/eikiafirstmeeting3
+	$> charbody.expression("frown","default_side","default","default")
 	Eikia: Oh, yes. I don't even notice them most days, to be honest.
+	$> charbody.expression("frown","closed","default","default")
 	Eikia: They are my holy signet; each spore, shroom and mold is a kiss from my god.
+	$> charbody.expression("smile","closed_sad","default","raised")
 	Eikia: A reminder that he is around me and within me always. 
+	$> charbody.expression("frown","sarcastic","default","raised")
 	Eikia: Do they disturb you?
 	- Yes
+		$> locals.insulted_mushrooms = true
+		$> charbody.expression("frown","sarcastic","default","default")
 		=>< player/eikiafirstmeeting4
+		$> charbody.expression("frown","sad","default","default")
 		Eikia: Oh. Well, nothing I can do about that. It's a part of me.
+		$> charbody.expression("frown","default","default","default")
 		Eikia: Nonetheless...
 	- No
 		=>< player/eikiafirstmeeting5
+		$> charbody.expression("smile","raised","default","default")
 		Eikia: That's good to hear! They're part of me and a symbol of my devotion, so they stay!
+		$> charbody.expression("smile","sad","default","raised")
 		Eikia: But I am glad you will not be uncomfortable during our proceedings.
+		$> charbody.expression("smile","default","default","default")
 		Eikia: Speaking of which.
 	- Compliment them
 		=>< player/eikiafirstmeeting6
@@ -44,11 +61,15 @@ Eikia: Do you have any weapons for a paladin of the Great Mycellium?
 		Eikia: The works of the Great Mycellium are beautiful, and at times, awe-inspiring.
 		Eikia: I'm proud to bear his mark. I appreciate your respect for it.
 		Eikia: But now, back to our business!
-=> END
+=> _01
 
 ~ _1
 Eikia: I thank you for your assistance.
 Eikia: My god bade me explore your city's dungeon, so I shall be doing so when I am through here.
-Eikia: Your company has been pleasant and your services helpful! I shall return should I need more from you.
+if not locals.insulted_mushrooms 
+	Eikia: Your company has been pleasant and your services helpful! 
+else
+	Eikia: Though you insulted me a bit, I still appreciate your straightforward manner.
+Eikia: I shall return should I need more from you.
 Eikia: Until then, goodbye, and may the Great Mycellium watch over us.
 => END

@@ -15,9 +15,7 @@ match personality:
 		{{player_name}}: Yeah.
 => back_to_NPC
 
-~ back_to_NPC
-$> bubble.change_speaker("NPC")
-=> END
+
 
 ~ eikiafirstmeeting2
 $> bubble.change_speaker("player")
@@ -33,12 +31,13 @@ match personality:
 		{{player_name}}: But I do hope you'll return in the future in case that changes.
 	else:
 		{{player_name}}: No.
-=> END
+=> back_to_NPC
 
 ~ eikiafirstmeeting3
+$> bubble.change_speaker("player")
 match personality:
 	when "boisterous":
-		{{player_name}}: Hey, hope I'm not being rude, but have you got mushrooms growing on you?
+		{{player_name}}: By gods, you've got mushrooms growing on you!
 	when "shy":
 		{{player_name}}: Are those... mushrooms on your horns?
 	when "bubbly":
@@ -49,8 +48,9 @@ match personality:
 		{{player_name}}: And horns.
 	else:
 		{{player_name}}: Why have you got mushrooms growing on you?
-		
+=> back_to_NPC
 ~ eikiafirstmeeting4
+$> bubble.change_speaker("player")
 match personality:
 	when "boisterous":
 		{{player_name}}: Disturbing? There's mushrooms growing out of your skin!
@@ -63,8 +63,9 @@ match personality:
 		{{player_name}}: I must say I do find them a bit... disquieting to look at.
 	else:
 		{{player_name}}: Yes.
-		
+=> back_to_NPC
 ~ eikiafirstmeeting5
+$> bubble.change_speaker("player")
 match personality:
 	when "boisterous":
 		{{player_name}}: Nah, doesn't bother me in the least. I've seen stranger!
@@ -77,8 +78,9 @@ match personality:
 		{{player_name}}: Not in the least. I only found it a remarkable physical trait. I meant no offense.
 	else:
 		{{player_name}}: No. Just noticed them.
-		
+=> back_to_NPC
 ~ eikiafirstmeeting6
+$> bubble.change_speaker("player")
 match personality:
 	when "boisterous":
 		{{player_name}}: Nah, I think they add character! You're an interesting person.
@@ -90,3 +92,9 @@ match personality:
 		{{player_name}}: Not in the least. I find them both lovely and fascinating.
 	else:
 		{{player_name}}: No. They're nice.
+=> back_to_NPC
+
+
+~ back_to_NPC
+$> bubble.change_speaker("NPC")
+=> END

@@ -8,16 +8,15 @@ using_states = PackedStringArray()
 cues = {
 "completepurchase": "10",
 "counteroffer": "3",
-"finaloffer": "27",
+"finaloffer": "25",
 "incompletepurchase": "15",
-"partialacceptance": "22",
-"player/accepthelp": "d1rh48gyghvo8@9",
-"player/back_to_NPC": "d1rh48gyghvo8@31",
-"player/generalaffirmative": "d1rh48gyghvo8@24",
-"player/refusehelp": "d1rh48gyghvo8@18",
-"player/test": "d1rh48gyghvo8@15",
-"refusal": "31",
-"sup": "19"
+"partialacceptance": "20",
+"player/accepthelp": "d1rh48gyghvo8@8",
+"player/back_to_NPC": "d1rh48gyghvo8@30",
+"player/generalaffirmative": "d1rh48gyghvo8@23",
+"player/refusehelp": "d1rh48gyghvo8@17",
+"player/test": "d1rh48gyghvo8@14",
+"refusal": "29"
 }
 character_names = PackedStringArray("Eikia", "%% Eikia")
 first_cue = "2"
@@ -146,15 +145,12 @@ lines = {
 "18": {
 &"id": "18",
 &"next_id": "19",
-&"type": "cue"
+&"type": ""
 },
 "19": {
-&"character": "Eikia",
 &"id": "19",
 &"next_id": "20",
-&"static_id": "",
-&"text": "Yo. What's goin on?",
-&"type": "dialogue"
+&"type": "cue"
 },
 "2": {
 &"id": "2",
@@ -163,18 +159,6 @@ lines = {
 },
 "20": {
 &"id": "20",
-&"is_snippet": false,
-&"next_id": "end",
-&"next_id_after": "",
-&"type": "goto"
-},
-"21": {
-&"id": "21",
-&"next_id": "22",
-&"type": "cue"
-},
-"22": {
-&"id": "22",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -198,95 +182,108 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "23",
+&"next_id": "21",
 &"type": "mutation"
 },
-"23": {
+"21": {
 &"character": "Eikia",
-&"id": "23",
-&"next_id": "25",
+&"id": "21",
+&"next_id": "23",
 &"siblings": Array[Dictionary]([{
 &"condition": {},
-&"id": "23",
+&"id": "21",
 &"weight": 1.0
 }, {
 &"condition": {},
-&"id": "24",
+&"id": "22",
 &"weight": 1.0
 }]),
 &"static_id": "",
 &"text": "I just need this, really.",
 &"type": "dialogue"
 },
-"24": {
+"22": {
 &"character": "Eikia",
-&"id": "24",
-&"next_id": "25",
+&"id": "22",
+&"next_id": "23",
 &"siblings": Array[Dictionary]([{
 &"condition": {},
-&"id": "23",
+&"id": "21",
 &"weight": 1.0
 }, {
 &"condition": {},
-&"id": "24",
+&"id": "22",
 &"weight": 1.0
 }]),
 &"static_id": "",
 &"text": "The Great Mycellium just needs me to have this. You can keep the other stuff.",
 &"type": "dialogue"
 },
-"25": {
-&"id": "25",
+"23": {
+&"id": "23",
 &"is_snippet": false,
 &"next_id": "end",
 &"next_id_after": "",
 &"type": "goto"
 },
-"26": {
-&"id": "26",
-&"next_id": "27",
+"24": {
+&"id": "24",
+&"next_id": "25",
 &"type": "cue"
 },
-"27": {
+"25": {
 &"character": "Eikia",
-&"id": "27",
-&"next_id": "29",
+&"id": "25",
+&"next_id": "27",
 &"siblings": Array[Dictionary]([{
 &"condition": {},
-&"id": "27",
+&"id": "25",
 &"weight": 1.0
 }, {
 &"condition": {},
-&"id": "28",
+&"id": "26",
 &"weight": 1.0
 }]),
 &"static_id": "",
 &"text": "I tire of this. This is my final offer.",
 &"type": "dialogue"
 },
-"28": {
+"26": {
 &"character": "Eikia",
-&"id": "28",
-&"next_id": "29",
+&"id": "26",
+&"next_id": "27",
 &"siblings": Array[Dictionary]([{
 &"condition": {},
-&"id": "27",
+&"id": "25",
 &"weight": 1.0
 }, {
 &"condition": {},
-&"id": "28",
+&"id": "26",
 &"weight": 1.0
 }]),
 &"static_id": "",
 &"text": "I'm being more than generous. This is my final offer.",
 &"type": "dialogue"
 },
-"29": {
-&"id": "29",
+"27": {
+&"id": "27",
 &"is_snippet": false,
 &"next_id": "end",
 &"next_id_after": "",
 &"type": "goto"
+},
+"28": {
+&"id": "28",
+&"next_id": "29",
+&"type": "cue"
+},
+"29": {
+&"character": "Eikia",
+&"id": "29",
+&"next_id": "30",
+&"static_id": "",
+&"text": "No.",
+&"type": "dialogue"
 },
 "3": {
 &"id": "3",
@@ -319,25 +316,12 @@ lines = {
 "30": {
 &"id": "30",
 &"next_id": "31",
-&"type": "cue"
-},
-"31": {
-&"character": "Eikia",
-&"id": "31",
-&"next_id": "32",
-&"static_id": "",
-&"text": "No.",
-&"type": "dialogue"
-},
-"32": {
-&"id": "32",
-&"next_id": "33",
 &"static_id": "",
 &"text": "=>END",
 &"type": "dialogue"
 },
-"33": {
-&"id": "33",
+"31": {
+&"id": "31",
 &"is_snippet": false,
 &"next_id": "end",
 &"next_id_after": "",

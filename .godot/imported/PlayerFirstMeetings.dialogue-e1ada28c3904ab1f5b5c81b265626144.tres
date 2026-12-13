@@ -6,13 +6,13 @@
 script = ExtResource("1_ncy6x")
 using_states = PackedStringArray()
 cues = {
-"back_to_NPC": "18",
+"back_to_NPC": "98",
 "eikiafirstmeeting1": "2",
-"eikiafirstmeeting2": "22",
-"eikiafirstmeeting3": "38",
-"eikiafirstmeeting4": "53",
+"eikiafirstmeeting2": "20",
+"eikiafirstmeeting3": "36",
+"eikiafirstmeeting4": "52",
 "eikiafirstmeeting5": "67",
-"eikiafirstmeeting6": "81"
+"eikiafirstmeeting6": "82"
 }
 character_names = PackedStringArray("{{player_name}}")
 first_cue = "1"
@@ -42,6 +42,13 @@ lines = {
 &"static_id": "",
 &"text": "I sure do!",
 &"type": "dialogue"
+},
+"100": {
+&"id": "100",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
 },
 "12": {
 &"character": "{{player_name}}",
@@ -78,54 +85,19 @@ lines = {
 "15": {
 &"id": "15",
 &"is_snippet": false,
-&"next_id": "18",
+&"next_id": "98",
 &"next_id_after": "",
 &"type": "goto"
-},
-"16": {
-&"id": "16",
-&"next_id": "17",
-&"type": ""
-},
-"17": {
-&"id": "17",
-&"next_id": "18",
-&"type": "cue"
 },
 "18": {
 &"id": "18",
-&"mutation": {
-&"expression": Array[Dictionary]([{
-&"i": 3,
-&"type": "variable",
-&"value": "bubble"
-}, {
-&"i": 9,
-&"type": "dot"
-}, {
-&"function": "change_speaker",
-&"i": 10,
-&"type": &"function",
-&"value": Array[Array]([Array[Dictionary]([{
-&"i": 25,
-&"type": "string",
-&"value": "NPC"
-}, {
-&"i": 30,
-&"type": "parens_close"
-}])])
-}]),
-&"is_blocking": true
-},
 &"next_id": "19",
-&"type": "mutation"
+&"type": ""
 },
 "19": {
 &"id": "19",
-&"is_snippet": false,
-&"next_id": "end",
-&"next_id_after": "",
-&"type": "goto"
+&"next_id": "20",
+&"type": "cue"
 },
 "2": {
 &"id": "2",
@@ -157,16 +129,6 @@ lines = {
 },
 "20": {
 &"id": "20",
-&"next_id": "21",
-&"type": ""
-},
-"21": {
-&"id": "21",
-&"next_id": "22",
-&"type": "cue"
-},
-"22": {
-&"id": "22",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -190,10 +152,10 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "23",
+&"next_id": "21",
 &"type": "mutation"
 },
-"23": {
+"21": {
 &"cases": Array[Dictionary]([{
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -202,7 +164,7 @@ lines = {
 &"value": "boisterous"
 }])
 },
-&"next_id": "25"
+&"next_id": "23"
 }, {
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -211,7 +173,7 @@ lines = {
 &"value": "shy"
 }])
 },
-&"next_id": "27"
+&"next_id": "25"
 }, {
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -220,7 +182,7 @@ lines = {
 &"value": "bubbly"
 }])
 },
-&"next_id": "29"
+&"next_id": "27"
 }, {
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -229,10 +191,10 @@ lines = {
 &"value": "formal"
 }])
 },
-&"next_id": "31"
+&"next_id": "29"
 }, {
 &"is_else": true,
-&"next_id": "34"
+&"next_id": "32"
 }]),
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -241,10 +203,26 @@ lines = {
 &"value": "personality"
 }])
 },
-&"id": "23",
-&"next_id": "24",
-&"next_id_after": "35",
+&"id": "21",
+&"next_id": "22",
+&"next_id_after": "33",
 &"type": "match"
+},
+"23": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 4,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "23",
+&"next_id": "33",
+&"static_id": "",
+&"text": "I'm afraid not, friend. You'll have to try back later!",
+&"type": "dialogue"
 },
 "25": {
 &"character": "{{player_name}}",
@@ -257,9 +235,9 @@ lines = {
 &"value_in_text": "{{player_name}}"
 }]),
 &"id": "25",
-&"next_id": "35",
+&"next_id": "33",
 &"static_id": "",
-&"text": "I'm afraid not, friend. You'll have to try back later!",
+&"text": "No... Sorry.",
 &"type": "dialogue"
 },
 "27": {
@@ -273,9 +251,9 @@ lines = {
 &"value_in_text": "{{player_name}}"
 }]),
 &"id": "27",
-&"next_id": "35",
+&"next_id": "33",
 &"static_id": "",
-&"text": "No... Sorry.",
+&"text": "Oh, no I don't think I do. I'm so sorry!",
 &"type": "dialogue"
 },
 "29": {
@@ -289,9 +267,9 @@ lines = {
 &"value_in_text": "{{player_name}}"
 }]),
 &"id": "29",
-&"next_id": "35",
+&"next_id": "30",
 &"static_id": "",
-&"text": "Oh, no I don't think I do. I'm so sorry!",
+&"text": "I am afraid we do not. But I do hope you'll return in the future in case that changes.",
 &"type": "dialogue"
 },
 "3": {
@@ -347,7 +325,7 @@ lines = {
 &"next_id_after": "15",
 &"type": "match"
 },
-"31": {
+"30": {
 &"character": "{{player_name}}",
 &"character_replacements": Array[Dictionary]([{
 &"expression": Array[Dictionary]([{
@@ -357,10 +335,10 @@ lines = {
 }]),
 &"value_in_text": "{{player_name}}"
 }]),
-&"id": "31",
-&"next_id": "32",
+&"id": "30",
+&"next_id": "33",
 &"static_id": "",
-&"text": "I am afraid we do not. But I do hope you'll return in the future in case that changes.",
+&"text": "But I do hope you'll return in the future in case that changes.",
 &"type": "dialogue"
 },
 "32": {
@@ -374,45 +352,57 @@ lines = {
 &"value_in_text": "{{player_name}}"
 }]),
 &"id": "32",
-&"next_id": "35",
-&"static_id": "",
-&"text": "But I do hope you'll return in the future in case that changes.",
-&"type": "dialogue"
-},
-"34": {
-&"character": "{{player_name}}",
-&"character_replacements": Array[Dictionary]([{
-&"expression": Array[Dictionary]([{
-&"i": 4,
-&"type": "variable",
-&"value": "player_name"
-}]),
-&"value_in_text": "{{player_name}}"
-}]),
-&"id": "34",
-&"next_id": "35",
+&"next_id": "33",
 &"static_id": "",
 &"text": "No.",
 &"type": "dialogue"
 },
-"35": {
-&"id": "35",
+"33": {
+&"id": "33",
 &"is_snippet": false,
-&"next_id": "end",
+&"next_id": "98",
 &"next_id_after": "",
 &"type": "goto"
 },
-"36": {
-&"id": "36",
-&"next_id": "37",
+"34": {
+&"id": "34",
+&"next_id": "35",
 &"type": ""
 },
-"37": {
-&"id": "37",
-&"next_id": "38",
+"35": {
+&"id": "35",
+&"next_id": "36",
 &"type": "cue"
 },
-"38": {
+"36": {
+&"id": "36",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 33,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "37",
+&"type": "mutation"
+},
+"37": {
 &"cases": Array[Dictionary]([{
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -421,7 +411,7 @@ lines = {
 &"value": "boisterous"
 }])
 },
-&"next_id": "40"
+&"next_id": "39"
 }, {
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -430,7 +420,7 @@ lines = {
 &"value": "shy"
 }])
 },
-&"next_id": "42"
+&"next_id": "41"
 }, {
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -439,7 +429,7 @@ lines = {
 &"value": "bubbly"
 }])
 },
-&"next_id": "44"
+&"next_id": "43"
 }, {
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -448,10 +438,10 @@ lines = {
 &"value": "formal"
 }])
 },
-&"next_id": "47"
+&"next_id": "46"
 }, {
 &"is_else": true,
-&"next_id": "50"
+&"next_id": "49"
 }]),
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -460,12 +450,12 @@ lines = {
 &"value": "personality"
 }])
 },
-&"id": "38",
-&"next_id": "39",
-&"next_id_after": "52",
+&"id": "37",
+&"next_id": "38",
+&"next_id_after": "50",
 &"type": "match"
 },
-"40": {
+"39": {
 &"character": "{{player_name}}",
 &"character_replacements": Array[Dictionary]([{
 &"expression": Array[Dictionary]([{
@@ -475,13 +465,13 @@ lines = {
 }]),
 &"value_in_text": "{{player_name}}"
 }]),
-&"id": "40",
-&"next_id": "52",
+&"id": "39",
+&"next_id": "50",
 &"static_id": "",
-&"text": "Hey, hope I'm not being rude, but have you got mushrooms growing on you?",
+&"text": "By gods, you've got mushrooms growing on you!",
 &"type": "dialogue"
 },
-"42": {
+"41": {
 &"character": "{{player_name}}",
 &"character_replacements": Array[Dictionary]([{
 &"expression": Array[Dictionary]([{
@@ -491,10 +481,26 @@ lines = {
 }]),
 &"value_in_text": "{{player_name}}"
 }]),
-&"id": "42",
-&"next_id": "52",
+&"id": "41",
+&"next_id": "50",
 &"static_id": "",
 &"text": "Are those... mushrooms on your horns?",
+&"type": "dialogue"
+},
+"43": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 4,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "43",
+&"next_id": "44",
+&"static_id": "",
+&"text": "Oh wow! You've got so many pretty mushrooms!",
 &"type": "dialogue"
 },
 "44": {
@@ -508,12 +514,12 @@ lines = {
 &"value_in_text": "{{player_name}}"
 }]),
 &"id": "44",
-&"next_id": "45",
+&"next_id": "50",
 &"static_id": "",
-&"text": "Oh wow! You've got so many pretty mushrooms!",
+&"text": "How'd they get there?",
 &"type": "dialogue"
 },
-"45": {
+"46": {
 &"character": "{{player_name}}",
 &"character_replacements": Array[Dictionary]([{
 &"expression": Array[Dictionary]([{
@@ -523,10 +529,10 @@ lines = {
 }]),
 &"value_in_text": "{{player_name}}"
 }]),
-&"id": "45",
-&"next_id": "52",
+&"id": "46",
+&"next_id": "47",
 &"static_id": "",
-&"text": "How'd they get there?",
+&"text": "I beg your forgiveness, but I could not help but notice that you seem to have fungi growing on your skin.",
 &"type": "dialogue"
 },
 "47": {
@@ -540,12 +546,12 @@ lines = {
 &"value_in_text": "{{player_name}}"
 }]),
 &"id": "47",
-&"next_id": "48",
+&"next_id": "50",
 &"static_id": "",
-&"text": "I beg your forgiveness, but I could not help but notice that you seem to have fungi growing on your skin.",
+&"text": "And horns.",
 &"type": "dialogue"
 },
-"48": {
+"49": {
 &"character": "{{player_name}}",
 &"character_replacements": Array[Dictionary]([{
 &"expression": Array[Dictionary]([{
@@ -555,10 +561,10 @@ lines = {
 }]),
 &"value_in_text": "{{player_name}}"
 }]),
-&"id": "48",
-&"next_id": "52",
+&"id": "49",
+&"next_id": "50",
 &"static_id": "",
-&"text": "And horns.",
+&"text": "Why have you got mushrooms growing on you?",
 &"type": "dialogue"
 },
 "5": {
@@ -578,30 +584,44 @@ lines = {
 &"type": "dialogue"
 },
 "50": {
-&"character": "{{player_name}}",
-&"character_replacements": Array[Dictionary]([{
-&"expression": Array[Dictionary]([{
-&"i": 4,
-&"type": "variable",
-&"value": "player_name"
-}]),
-&"value_in_text": "{{player_name}}"
-}]),
 &"id": "50",
-&"next_id": "52",
-&"static_id": "",
-&"text": "Why have you got mushrooms growing on you?",
-&"type": "dialogue"
+&"is_snippet": false,
+&"next_id": "98",
+&"next_id_after": "",
+&"type": "goto"
 },
 "51": {
 &"id": "51",
 &"next_id": "52",
-&"type": ""
+&"type": "cue"
 },
 "52": {
 &"id": "52",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 33,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
 &"next_id": "53",
-&"type": "cue"
+&"type": "mutation"
 },
 "53": {
 &"cases": Array[Dictionary]([{
@@ -653,7 +673,7 @@ lines = {
 },
 &"id": "53",
 &"next_id": "54",
-&"next_id_after": "66",
+&"next_id_after": "65",
 &"type": "match"
 },
 "55": {
@@ -667,7 +687,7 @@ lines = {
 &"value_in_text": "{{player_name}}"
 }]),
 &"id": "55",
-&"next_id": "66",
+&"next_id": "65",
 &"static_id": "",
 &"text": "Disturbing? There's mushrooms growing out of your skin!",
 &"type": "dialogue"
@@ -699,7 +719,7 @@ lines = {
 &"value_in_text": "{{player_name}}"
 }]),
 &"id": "58",
-&"next_id": "66",
+&"next_id": "65",
 &"static_id": "",
 &"text": "Sorry.",
 &"type": "dialogue"
@@ -731,7 +751,7 @@ lines = {
 &"value_in_text": "{{player_name}}"
 }]),
 &"id": "60",
-&"next_id": "66",
+&"next_id": "65",
 &"static_id": "",
 &"text": "Oh yes! I think it's icky.",
 &"type": "dialogue"
@@ -747,7 +767,7 @@ lines = {
 &"value_in_text": "{{player_name}}"
 }]),
 &"id": "62",
-&"next_id": "66",
+&"next_id": "65",
 &"static_id": "",
 &"text": "I must say I do find them a bit... disquieting to look at.",
 &"type": "dialogue"
@@ -763,15 +783,17 @@ lines = {
 &"value_in_text": "{{player_name}}"
 }]),
 &"id": "64",
-&"next_id": "66",
+&"next_id": "65",
 &"static_id": "",
 &"text": "Yes.",
 &"type": "dialogue"
 },
 "65": {
 &"id": "65",
-&"next_id": "66",
-&"type": ""
+&"is_snippet": false,
+&"next_id": "98",
+&"next_id_after": "",
+&"type": "goto"
 },
 "66": {
 &"id": "66",
@@ -779,6 +801,34 @@ lines = {
 &"type": "cue"
 },
 "67": {
+&"id": "67",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 33,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "68",
+&"type": "mutation"
+},
+"68": {
 &"cases": Array[Dictionary]([{
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -787,7 +837,7 @@ lines = {
 &"value": "boisterous"
 }])
 },
-&"next_id": "69"
+&"next_id": "70"
 }, {
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -796,7 +846,7 @@ lines = {
 &"value": "shy"
 }])
 },
-&"next_id": "72"
+&"next_id": "73"
 }, {
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -805,7 +855,7 @@ lines = {
 &"value": "bubbly"
 }])
 },
-&"next_id": "74"
+&"next_id": "75"
 }, {
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -814,10 +864,10 @@ lines = {
 &"value": "formal"
 }])
 },
-&"next_id": "76"
+&"next_id": "77"
 }, {
 &"is_else": true,
-&"next_id": "78"
+&"next_id": "79"
 }]),
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -826,26 +876,10 @@ lines = {
 &"value": "personality"
 }])
 },
-&"id": "67",
-&"next_id": "68",
+&"id": "68",
+&"next_id": "69",
 &"next_id_after": "80",
 &"type": "match"
-},
-"69": {
-&"character": "{{player_name}}",
-&"character_replacements": Array[Dictionary]([{
-&"expression": Array[Dictionary]([{
-&"i": 4,
-&"type": "variable",
-&"value": "player_name"
-}]),
-&"value_in_text": "{{player_name}}"
-}]),
-&"id": "69",
-&"next_id": "70",
-&"static_id": "",
-&"text": "Nah, doesn't bother me in the least. I've seen stranger!",
-&"type": "dialogue"
 },
 "70": {
 &"character": "{{player_name}}",
@@ -858,12 +892,28 @@ lines = {
 &"value_in_text": "{{player_name}}"
 }]),
 &"id": "70",
+&"next_id": "71",
+&"static_id": "",
+&"text": "Nah, doesn't bother me in the least. I've seen stranger!",
+&"type": "dialogue"
+},
+"71": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 4,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "71",
 &"next_id": "80",
 &"static_id": "",
 &"text": "I just thought they were interesting.",
 &"type": "dialogue"
 },
-"72": {
+"73": {
 &"character": "{{player_name}}",
 &"character_replacements": Array[Dictionary]([{
 &"expression": Array[Dictionary]([{
@@ -873,13 +923,13 @@ lines = {
 }]),
 &"value_in_text": "{{player_name}}"
 }]),
-&"id": "72",
+&"id": "73",
 &"next_id": "80",
 &"static_id": "",
 &"text": "No, they don't bother me. I was just curious.",
 &"type": "dialogue"
 },
-"74": {
+"75": {
 &"character": "{{player_name}}",
 &"character_replacements": Array[Dictionary]([{
 &"expression": Array[Dictionary]([{
@@ -889,13 +939,13 @@ lines = {
 }]),
 &"value_in_text": "{{player_name}}"
 }]),
-&"id": "74",
+&"id": "75",
 &"next_id": "80",
 &"static_id": "",
 &"text": "No, not at all! I just thought they were neat!",
 &"type": "dialogue"
 },
-"76": {
+"77": {
 &"character": "{{player_name}}",
 &"character_replacements": Array[Dictionary]([{
 &"expression": Array[Dictionary]([{
@@ -905,13 +955,13 @@ lines = {
 }]),
 &"value_in_text": "{{player_name}}"
 }]),
-&"id": "76",
+&"id": "77",
 &"next_id": "80",
 &"static_id": "",
 &"text": "Not in the least. I only found it a remarkable physical trait. I meant no offense.",
 &"type": "dialogue"
 },
-"78": {
+"79": {
 &"character": "{{player_name}}",
 &"character_replacements": Array[Dictionary]([{
 &"expression": Array[Dictionary]([{
@@ -921,16 +971,11 @@ lines = {
 }]),
 &"value_in_text": "{{player_name}}"
 }]),
-&"id": "78",
+&"id": "79",
 &"next_id": "80",
 &"static_id": "",
 &"text": "No. Just noticed them.",
 &"type": "dialogue"
-},
-"79": {
-&"id": "79",
-&"next_id": "80",
-&"type": ""
 },
 "8": {
 &"character": "{{player_name}}",
@@ -950,10 +995,45 @@ lines = {
 },
 "80": {
 &"id": "80",
-&"next_id": "81",
-&"type": "cue"
+&"is_snippet": false,
+&"next_id": "98",
+&"next_id_after": "",
+&"type": "goto"
 },
 "81": {
+&"id": "81",
+&"next_id": "82",
+&"type": "cue"
+},
+"82": {
+&"id": "82",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 33,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "83",
+&"type": "mutation"
+},
+"83": {
 &"cases": Array[Dictionary]([{
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -962,7 +1042,7 @@ lines = {
 &"value": "boisterous"
 }])
 },
-&"next_id": "83"
+&"next_id": "85"
 }, {
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -971,7 +1051,7 @@ lines = {
 &"value": "shy"
 }])
 },
-&"next_id": "85"
+&"next_id": "87"
 }, {
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -980,7 +1060,7 @@ lines = {
 &"value": "bubbly"
 }])
 },
-&"next_id": "87"
+&"next_id": "89"
 }, {
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -989,10 +1069,10 @@ lines = {
 &"value": "formal"
 }])
 },
-&"next_id": "89"
+&"next_id": "91"
 }, {
 &"is_else": true,
-&"next_id": "91"
+&"next_id": "93"
 }]),
 &"condition": {
 &"expression": Array[Dictionary]([{
@@ -1001,26 +1081,10 @@ lines = {
 &"value": "personality"
 }])
 },
-&"id": "81",
-&"next_id": "82",
-&"next_id_after": "92",
-&"type": "match"
-},
-"83": {
-&"character": "{{player_name}}",
-&"character_replacements": Array[Dictionary]([{
-&"expression": Array[Dictionary]([{
-&"i": 4,
-&"type": "variable",
-&"value": "player_name"
-}]),
-&"value_in_text": "{{player_name}}"
-}]),
 &"id": "83",
-&"next_id": "92",
-&"static_id": "",
-&"text": "Nah, I think they add character! You're an interesting person.",
-&"type": "dialogue"
+&"next_id": "84",
+&"next_id_after": "94",
+&"type": "match"
 },
 "85": {
 &"character": "{{player_name}}",
@@ -1033,9 +1097,9 @@ lines = {
 &"value_in_text": "{{player_name}}"
 }]),
 &"id": "85",
-&"next_id": "92",
+&"next_id": "94",
 &"static_id": "",
-&"text": "No. I think they're cool.",
+&"text": "Nah, I think they add character! You're an interesting person.",
 &"type": "dialogue"
 },
 "87": {
@@ -1049,9 +1113,9 @@ lines = {
 &"value_in_text": "{{player_name}}"
 }]),
 &"id": "87",
-&"next_id": "92",
+&"next_id": "94",
 &"static_id": "",
-&"text": "What?! No! I think they're [i]beautiful![/i]",
+&"text": "No. I think they're cool.",
 &"type": "dialogue"
 },
 "89": {
@@ -1065,9 +1129,9 @@ lines = {
 &"value_in_text": "{{player_name}}"
 }]),
 &"id": "89",
-&"next_id": "92",
+&"next_id": "94",
 &"static_id": "",
-&"text": "Not in the least. I find them both lovely and fascinating.",
+&"text": "What?! No! I think they're [i]beautiful![/i]",
 &"type": "dialogue"
 },
 "91": {
@@ -1081,13 +1145,74 @@ lines = {
 &"value_in_text": "{{player_name}}"
 }]),
 &"id": "91",
-&"next_id": "92",
+&"next_id": "94",
+&"static_id": "",
+&"text": "Not in the least. I find them both lovely and fascinating.",
+&"type": "dialogue"
+},
+"93": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 4,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "93",
+&"next_id": "94",
 &"static_id": "",
 &"text": "No. They're nice.",
 &"type": "dialogue"
 },
-"92": {
-&"id": "92",
+"94": {
+&"id": "94",
+&"is_snippet": false,
+&"next_id": "98",
+&"next_id_after": "",
+&"type": "goto"
+},
+"96": {
+&"id": "96",
+&"next_id": "97",
+&"type": ""
+},
+"97": {
+&"id": "97",
+&"next_id": "98",
+&"type": "cue"
+},
+"98": {
+&"id": "98",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "NPC"
+}, {
+&"i": 30,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "99",
+&"type": "mutation"
+},
+"99": {
+&"id": "99",
 &"is_snippet": false,
 &"next_id": "end",
 &"next_id_after": "",

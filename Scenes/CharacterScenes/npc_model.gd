@@ -1,5 +1,5 @@
 extends Sprite2D
-
+var char_resource:NPC
 @onready var head_anim: AnimationPlayer = $Head/AnimationPlayer
 @onready var eyes_anim: AnimationPlayer = $Eyes/AnimationPlayer
 @onready var leftarm_anim: AnimationPlayer = $LeftArm/AnimationPlayer
@@ -32,10 +32,13 @@ func body_anim(bodypart:String,anim:String)->void:
 				elif face_expression == "frown":
 					head_anim.play("default_frown")
 		"eyes":
+			eyes_anim.stop()
 			eyes_anim.play(anim)
 		"leftarm":
+			leftarm_anim.stop()
 			leftarm_anim.play(anim)
 		"rightarm":
+			rightarm_anim.stop()
 			rightarm_anim.play(anim)
 
 func expression(face:String,eyes_express:String = "default", leftarm_express:String = "default", rightarm_express = "default")->void:
@@ -44,7 +47,6 @@ func expression(face:String,eyes_express:String = "default", leftarm_express:Str
 	body_anim("leftarm",leftarm_express)
 	body_anim("rightarm",rightarm_express)
 func set_NPC_to_model(charName:String)->void:
-	var char_resource:NPC
 	char_resource = NPCManager.get_NPC(charName)
 	#print("sent_NPC_to_model getting ", char_resource)
 	if char_resource.get_texture("hat"):
