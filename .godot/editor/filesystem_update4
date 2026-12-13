@@ -3,6 +3,6 @@ res://Characters/Alric/AlricInfo.tres
 res://Characters/Beatrice/BeatriceInfo.tres
 res://Characters/eikia/EikiaInfo.tres
 res://floor_tile_set.tres
-res://Scripts/Resources/NPC.gd
 res://Scenes/StoreScenes/StoreFront.gd
-res://Scenes/CharacterScenes/npc_model.gd
+res://Scenes/StoreScenes/stock_menu.tscn
+res://Scenes/UI/item_stock.gd

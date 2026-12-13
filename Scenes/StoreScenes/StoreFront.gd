@@ -431,7 +431,19 @@ func finalize_purchase()->void:
 	NPC_leave()
 	clean_up_purchase()
 	
-	
+func place_item_on_counter(item:Item)->void:
+	var new_node : Sprite2D = ScenePaths.ITEM_NODE_2D.instantiate()
+	new_node.assign_item(item)
+	%CounterItemHolder.add_child(new_node)
+	if dragging_item:
+		new_node.global_position = %CounterItemHolder.get_global_mouse_position()
+		purchase_receipt.add_to_sale(item)
+		%StockMenuContainer.remove_item_from_menu(item)
+	else:
+		#place in preselected spot
+		return
+	items_on_counter.append(item)
+	return
 func clean_up_purchase()->void:
 	purchase_receipt.toss_receipt()
 	accepted_items.clear()
@@ -443,13 +455,7 @@ func _input(event):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and (event.pressed or event.is_released()):
 			if dragging_item and allow_dropping:
-				var new_node : Sprite2D = ScenePaths.ITEM_NODE_2D.instantiate()
 				var item_being_dragged : Item = drag_preview.get_dragged_item()
-				new_node.assign_item(item_being_dragged)
-				%CounterItemHolder.add_child(new_node)
-				new_node.global_position = %CounterItemHolder.get_global_mouse_position()
-				items_on_counter.append(item_being_dragged)
+				place_item_on_counter(item_being_dragged)
 				dragging_item = false
-				purchase_receipt.add_to_sale(item_being_dragged)
-				%StockMenuContainer.remove_item_from_menu(item_being_dragged)
 				drag_preview.queue_free()

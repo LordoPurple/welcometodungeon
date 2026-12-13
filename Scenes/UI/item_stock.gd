@@ -38,7 +38,7 @@ func populate_inventory_menu(item_type_selected : String = "all")->void:
 		for child in %InventorySelection.get_children():
 			child.queue_free()
 		##Creates Stack icons for item types we have multiple of
-	for item_type in item_inventory.keys(): ##keys are weapon and armor
+	for item_type in item_inventory.keys(): ##keys are currently weapon and armor
 		if item_type_selected == "all" or item_type == item_type_selected:
 			if item_inventory[item_type].size() > 1:
 				var itemstackicon : PanelContainer = ItemRegistry.INVENTORY_STACK_ICON.duplicate().instantiate()
@@ -83,6 +83,9 @@ func _on_item_clicked(icon) -> void:
 			currently_explored_stack.change_count(-1)
 		%PopupWindow.visible = false
 func remove_item_from_menu(item:Item)->void:
+	var item_type: String = item.get_item_type()
+	item_inventory[item_type].erase(item)
+	StoreInfo.itemInventory[item_type].erase(item)
 	print("Time to remove ", item, " otherwise known as ", item.get_item_name())
 	if currently_explored_stack:
 		print("Removing from stack")
