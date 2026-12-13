@@ -408,11 +408,11 @@ func finalize_purchase()->void:
 		#Add to relationship with player if items have "Likes" tag matches
 		var has_like: bool = false
 		for tag in item.get_item_tags():
-			if current_NPC.get_likes().has(tag):
+			if current_NPC.get_likes().has(tag): 
 				has_like = true
 				break
 		if has_like:
-			current_NPC.change_relationship(1)
+			current_NPC.change_relationship("player",1)
 			
 		#Equip the item if it's better than what they're wearing
 		if item.get_item_type() == "armor":

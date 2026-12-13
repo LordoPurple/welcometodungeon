@@ -1,5 +1,7 @@
 import "res://Characters/_Player/dialogues/PlayerDialog.dialogue" as player
-~ start
+~ _0
+$> charbody.char_resource.progress_dialogue_chain("firstmeeting")
+$> queue_dialogue("firstmeeting")
 $> StateManager.set_flag("met_alric",true)
 ???: Hi there! I noticed this shop opened up and had to check it out!
 Alric: They call me Adventure Alric, but you can just call me Alric! I've been dungeon-delving for a pretty long time

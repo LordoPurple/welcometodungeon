@@ -48,6 +48,9 @@ enum bodyType {all,tiny,small,medium,large}
 	"Wisdom" : 0,
 	"Intelligence" : 0
 }
+@export var relationships : Dictionary[String,int] = {
+	"player" : 0
+}
 #region Equipment
 @export_group("Equipment")
 @export var equipped_weapon : Weapon
@@ -172,7 +175,8 @@ func get_texture(bodypart:String)->Texture2D:
 		"held":
 			return held_resource
 	return
-
+func get_relationship(charname:String)->int:
+	return relationships[charname]
 func get_equipped_armor(body_slot:String)->Armor:
 	return equipped_armor.get(body_slot, null)
 func get_likes()->Array[String]:
@@ -194,8 +198,8 @@ func check_needs()->void:
 		needs["legs_armor"] = 1 - equipped_armor["Legs"].get_durability()/ equipped_armor["Legs"].get_max_durability()
 	if equipped_armor["Feet"].get_item_ID() != "naked":
 		needs["feet_armor"] = 1 - equipped_armor["Feet"].get_durability()/ equipped_armor["Feet"].get_max_durability()
-func change_relationship(amount:int)->void:
-	stats["Relationship"] += amount
+func change_relationship(charName: String, amount:int)->void:
+	relationships[charName] += amount
 func add_to_inventory(item:Item)->void:
 	inventory.append(item)
 

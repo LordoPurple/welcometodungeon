@@ -1,9 +1,11 @@
-import "res://Characters/_Player/dialogues/PlayerFirstMeetings.dialogue" as player
+
 
 ~ _0
+$> StateManager.set_flag("met_eikia",true)
 $> charbody.char_resource.progress_dialogue_chain("firstmeeting")
 $> queue_dialogue("firstmeeting")
 $> locals.asked_about_mushrooms = false
+$> locals.asked_about_mycellium = false
 $> locals.insulted_mushrooms = false
 $> charbody.expression("frown")
 ???: Hello.
@@ -16,21 +18,61 @@ Eikia: Hopefully my patronage will benefit us both.
 ~ _01
 Eikia: Do you have any weapons for a paladin of the Great Mycellium?
 - Yes
-	=>< player/eikiafirstmeeting1
+	$> bubble.change_speaker("player")
+	match personality:
+		when "boisterous":
+			{{player_name}}: You bet I do! Whatever you need, we've got.
+			{{player_name}}: Probably!
+		when "shy":
+			{{player_name}}: I think so.
+		when "bubbly":
+			{{player_name}}: I sure do!
+		when "formal":
+			{{player_name}}: Indeed I do. I hope you will find that they are in excellent condition, as well.
+		else:
+			{{player_name}}: Yeah.
+	$> bubble.change_speaker("NPC")
 	$> charbody.expression("smile","default","default","raised")
 	Eikia: Excellent. Then I would like to buy a new weapon from you. Mine is tarnished.
 	$> charbody.expression("smile","default","default","default")
 	$> game.start_sale()
 	=> END
 - No
-	=>< player/eikiafirstmeeting2
+	$> bubble.change_speaker("player")
+	match personality:
+		when "boisterous":
+			{{player_name}}: I'm afraid not, friend. You'll have to try back later!
+		when "shy":
+			{{player_name}}: No... Sorry.
+		when "bubbly":
+			{{player_name}}: Oh, no I don't think I do. I'm so sorry!
+		when "formal":
+			{{player_name}}: I am afraid we do not. But I do hope you'll return in the future in case that changes.
+			{{player_name}}: But I do hope you'll return in the future in case that changes.
+		else:
+			{{player_name}}: No.
+	$> bubble.change_speaker("NPC")
 	$> charbody.expression("frown","default","default","default")
 	Eikia: That is unfortunate. I will have to peruse elsewhere.
 	$> charbody.expression("frown","default","default","raised")
 	Eikia: I wish you a safe evening. May the Great Mycellium watch over us.
 - Address the Mushrooms [if not locals.asked_about_mushrooms /]
 	$> locals.asked_about_mushrooms = true
-	=>< player/eikiafirstmeeting3
+	$> bubble.change_speaker("player")
+	match personality:
+		when "boisterous":
+			{{player_name}}: By gods, you've got mushrooms growing on you!
+		when "shy":
+			{{player_name}}: Are those... mushrooms on your horns?
+		when "bubbly":
+			{{player_name}}: Oh wow! You've got so many pretty mushrooms!
+			{{player_name}}: How'd they get there?
+		when "formal":
+			{{player_name}}: I beg your forgiveness, but I could not help but notice that you seem to have fungi growing on your skin.
+			{{player_name}}: And horns.
+		else:
+			{{player_name}}: Why have you got mushrooms growing on you?
+	$> bubble.change_speaker("NPC")
 	$> charbody.expression("frown","default_side","default","default")
 	Eikia: Oh, yes. I don't even notice them most days, to be honest.
 	$> charbody.expression("frown","closed","default","default")
@@ -41,14 +83,41 @@ Eikia: Do you have any weapons for a paladin of the Great Mycellium?
 	Eikia: Do they disturb you?
 	- Yes
 		$> locals.insulted_mushrooms = true
+		$> bubble.change_speaker("player")
 		$> charbody.expression("frown","sarcastic","default","default")
-		=>< player/eikiafirstmeeting4
+		match personality:
+			when "boisterous":
+				{{player_name}}: Disturbing? There's mushrooms growing out of your skin!
+			when "shy":
+				{{player_name}}: Kind of, yes.
+				{{player_name}}: Sorry.
+			when "bubbly":
+				{{player_name}}: Oh yes! I think it's icky.
+			when "formal":
+				{{player_name}}: I must say I do find them a bit... disquieting to look at.
+			else:
+				{{player_name}}: Yes.
+		$> charbody.change_relationship("player",-1)
+		$> bubble.change_speaker("NPC")
 		$> charbody.expression("frown","sad","default","default")
 		Eikia: Oh. Well, nothing I can do about that. It's a part of me.
 		$> charbody.expression("frown","default","default","default")
 		Eikia: Nonetheless...
 	- No
-		=>< player/eikiafirstmeeting5
+		$> bubble.change_speaker("player")
+		match personality:
+			when "boisterous":
+				{{player_name}}: Nah, doesn't bother me in the least. I've seen stranger!
+				{{player_name}}: I just thought they were interesting.
+			when "shy":
+				{{player_name}}: No, they don't bother me. I was just curious.
+			when "bubbly":
+				{{player_name}}: No, not at all! I just thought they were neat!
+			when "formal":
+				{{player_name}}: Not in the least. I only found it a remarkable physical trait. I meant no offense.
+			else:
+				{{player_name}}: No. Just noticed them.
+		$> bubble.change_speaker("NPC")
 		$> charbody.expression("smile","raised","default","default")
 		Eikia: That's good to hear! They're part of me and a symbol of my devotion, so they stay!
 		$> charbody.expression("smile","sad","default","raised")
@@ -56,11 +125,68 @@ Eikia: Do you have any weapons for a paladin of the Great Mycellium?
 		$> charbody.expression("smile","default","default","default")
 		Eikia: Speaking of which.
 	- Compliment them
-		=>< player/eikiafirstmeeting6
+		$> bubble.change_speaker("player")
+		match personality:
+			when "boisterous":
+				{{player_name}}: Nah, I think they add character! You're an interesting person.
+			when "shy":
+				{{player_name}}: No. I think they're cool.
+			when "bubbly":
+				{{player_name}}: What?! No! I think they're [i]beautiful![/i]
+			when "formal":
+				{{player_name}}: Not in the least. I find them both lovely and fascinating.
+			else:
+				{{player_name}}: No. They're nice.
+		$> charbody.change_relationship("player",1)
+		$> bubble.change_speaker("NPC")
 		Eikia: Thank you. It's not often my... flora, receives compliments.
 		Eikia: The works of the Great Mycellium are beautiful, and at times, awe-inspiring.
 		Eikia: I'm proud to bear his mark. I appreciate your respect for it.
 		Eikia: But now, back to our business!
+- "Great Mycellium"? [if not locals.asked_bout_mycellium /]
+	$> locals.asked_bout_mycellium = true
+	$> bubble.change_speaker("player")
+	match personality:
+		when "boisterous":
+			{{player_name}}: The Great Who What now? Is that your boss or something?
+		when "shy":
+			{{player_name}}: Who is that? The uh.. Great Mycellium?
+		when "bubbly":
+			{{player_name}}: "The Great Mycellium"? They sound like a big deal! Is that your boss?
+		when "formal":
+			{{player_name}}: I'm curious about this "Great Mycellium", if I may be so bold.
+		else:
+			{{player_name}}: Who's the Great Mycellium?
+	$> bubble.change_speaker("NPC")
+	$> charbody.expression("smile","raised","default","raised")
+	Eikia: Ah, his existence is a complicated one to explain. But he is my god. He goes by several names.
+	Eikia: He is Arbiter of the Fungril Network, the Spore Kepper, the Inevitable One -
+	Eikia: But the Great Mycellium suits for most of his followers.
+	Eikia: He connects us and gives us all brotherhood and purpose, and bids us do great tasks so that one day all of us may be under his cap.
+	Eikia: You could join us, if you'd like! I will warn you, though - you must be certain you are ready. 
+	Eikia: Your individuality will cease - you will be brought into his Great Network, and share your thoughts with all who are connected.
+	Eikia: You will be part of something greater, but yourself as you know it will no longer be.
+	- Yes (Relationship {{charbody.char_resource.get_relationship("player")}}) [if charbody.char_resource.get_relationship("player") >= 50 /]
+	- No
+		$> bubble.change_speaker("player")
+		match personality:
+			when "boisterous":
+				{{player_name}}: No thanks, I like my individuality just fine.
+				{{player_name}}: But great for you! Congratulations on your uh... greater purpose! And brotherhood and whatnot.
+			when "shy":
+				{{player_name}}: No, thank you.
+			when "bubbly":
+				{{player_name}}: Ooo that sounds great but I'm enjoying my individuality a lot!
+				{{player_name}}: Maybe another time, though!
+			when "formal":
+				{{player_name}}: I will have to decline, but thank you for the invitation.
+			else:
+				{{player_name}}: No.
+		$> bubble.change_speaker("NPC")
+		Eikia: I understand. It is a great commitment, not to be taken lightly.
+		Eikia: Maybe one day you will be ready.
+		Eikia: In the meantime, if we could return to the business at hand.
+		=> _01
 => _01
 
 ~ _1

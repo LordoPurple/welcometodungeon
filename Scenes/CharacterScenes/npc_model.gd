@@ -4,6 +4,7 @@ var char_resource:NPC
 @onready var eyes_anim: AnimationPlayer = $Eyes/AnimationPlayer
 @onready var leftarm_anim: AnimationPlayer = $LeftArm/AnimationPlayer
 @onready var rightarm_anim: AnimationPlayer = $RightArm/AnimationPlayer
+@onready var mood_indicator: AnimationPlayer = $RelationShipIndicator/AnimationPlayer
 var face_expression:String = "smile"
 
 
@@ -40,7 +41,17 @@ func body_anim(bodypart:String,anim:String)->void:
 		"rightarm":
 			rightarm_anim.stop()
 			rightarm_anim.play(anim)
-
+		"relationship":
+			if anim == "up":
+				mood_indicator.play("relationshipup")
+			if anim == "down":
+				mood_indicator.play("relationshipdown")
+func change_relationship(charName: String, amount:int)->void:
+	if amount > 0:
+		body_anim("relationship","up")
+	if amount < 0:
+		body_anim("relationship","down")
+	char_resource.change_relationship(charName,amount)
 func expression(face:String,eyes_express:String = "default", leftarm_express:String = "default", rightarm_express = "default")->void:
 	face_expression = face
 	body_anim("eyes",eyes_express)

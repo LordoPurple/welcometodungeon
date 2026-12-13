@@ -7,17 +7,10 @@ script = ExtResource("1_r5kty")
 using_states = PackedStringArray()
 cues = {
 "_0": "3",
-"_01": "16",
-"_1": "66",
-"player/back_to_NPC": "65nwfy6ok1e1@98",
-"player/eikiafirstmeeting1": "65nwfy6ok1e1@2",
-"player/eikiafirstmeeting2": "65nwfy6ok1e1@20",
-"player/eikiafirstmeeting3": "65nwfy6ok1e1@36",
-"player/eikiafirstmeeting4": "65nwfy6ok1e1@52",
-"player/eikiafirstmeeting5": "65nwfy6ok1e1@67",
-"player/eikiafirstmeeting6": "65nwfy6ok1e1@82"
+"_01": "18",
+"_1": "192"
 }
-character_names = PackedStringArray("???", "Eikia")
+character_names = PackedStringArray("???", "Eikia", "{{player_name}}")
 first_cue = "2"
 lines = {
 "1": {
@@ -26,15 +19,599 @@ lines = {
 &"type": ""
 },
 "10": {
-&"character": "Eikia",
+&"character": "???",
 &"id": "10",
 &"next_id": "11",
+&"static_id": "",
+&"text": "Hello.",
+&"type": "dialogue"
+},
+"100": {
+&"id": "100",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "NPC"
+}, {
+&"i": 30,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "101",
+&"type": "mutation"
+},
+"101": {
+&"id": "101",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "frown"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "sad"
+}]), Array[Dictionary]([{
+&"i": 37,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 47,
+&"type": "string",
+&"value": "default"
+}, {
+&"i": 56,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "102",
+&"type": "mutation"
+},
+"102": {
+&"character": "Eikia",
+&"id": "102",
+&"next_id": "103",
+&"static_id": "",
+&"text": "Oh. Well, nothing I can do about that. It's a part of me.",
+&"type": "dialogue"
+},
+"103": {
+&"id": "103",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "frown"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 41,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 51,
+&"type": "string",
+&"value": "default"
+}, {
+&"i": 60,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "104",
+&"type": "mutation"
+},
+"104": {
+&"character": "Eikia",
+&"id": "104",
+&"next_id": "189",
+&"static_id": "",
+&"text": "Nonetheless...",
+&"type": "dialogue"
+},
+"105": {
+&"id": "105",
+&"next_id": "106",
+&"static_id": "",
+&"text": "No",
+&"type": "response"
+},
+"106": {
+&"id": "106",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 33,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "107",
+&"type": "mutation"
+},
+"107": {
+&"cases": Array[Dictionary]([{
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "string",
+&"value": "boisterous"
+}])
+},
+&"next_id": "109"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "string",
+&"value": "shy"
+}])
+},
+&"next_id": "112"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "string",
+&"value": "bubbly"
+}])
+},
+&"next_id": "114"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "string",
+&"value": "formal"
+}])
+},
+&"next_id": "116"
+}, {
+&"is_else": true,
+&"next_id": "118"
+}]),
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "variable",
+&"value": "personality"
+}])
+},
+&"id": "107",
+&"next_id": "108",
+&"next_id_after": "119",
+&"type": "match"
+},
+"109": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "109",
+&"next_id": "110",
+&"static_id": "",
+&"text": "Nah, doesn't bother me in the least. I've seen stranger!",
+&"type": "dialogue"
+},
+"11": {
+&"character": "???",
+&"id": "11",
+&"next_id": "12",
+&"static_id": "",
+&"text": "I am called Eikia. I come on behalf of the Great Mycellium.",
+&"type": "dialogue"
+},
+"110": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "110",
+&"next_id": "119",
+&"static_id": "",
+&"text": "I just thought they were interesting.",
+&"type": "dialogue"
+},
+"112": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "112",
+&"next_id": "119",
+&"static_id": "",
+&"text": "No, they don't bother me. I was just curious.",
+&"type": "dialogue"
+},
+"114": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "114",
+&"next_id": "119",
+&"static_id": "",
+&"text": "No, not at all! I just thought they were neat!",
+&"type": "dialogue"
+},
+"116": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "116",
+&"next_id": "119",
+&"static_id": "",
+&"text": "Not in the least. I only found it a remarkable physical trait. I meant no offense.",
+&"type": "dialogue"
+},
+"118": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "118",
+&"next_id": "119",
+&"static_id": "",
+&"text": "No. Just noticed them.",
+&"type": "dialogue"
+},
+"119": {
+&"id": "119",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "NPC"
+}, {
+&"i": 30,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "120",
+&"type": "mutation"
+},
+"12": {
+&"character": "Eikia",
+&"id": "12",
+&"next_id": "13",
 &"static_id": "",
 &"text": "I heard tell of a shopkeeper that may have items to aid in our battles ahead.",
 &"type": "dialogue"
 },
-"11": {
-&"id": "11",
+"120": {
+&"id": "120",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "smile"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "raised"
+}]), Array[Dictionary]([{
+&"i": 40,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 50,
+&"type": "string",
+&"value": "default"
+}, {
+&"i": 59,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "121",
+&"type": "mutation"
+},
+"121": {
+&"character": "Eikia",
+&"id": "121",
+&"next_id": "122",
+&"static_id": "",
+&"text": "That's good to hear! They're part of me and a symbol of my devotion, so they stay!",
+&"type": "dialogue"
+},
+"122": {
+&"id": "122",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "smile"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "sad"
+}]), Array[Dictionary]([{
+&"i": 37,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 47,
+&"type": "string",
+&"value": "raised"
+}, {
+&"i": 55,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "123",
+&"type": "mutation"
+},
+"123": {
+&"character": "Eikia",
+&"id": "123",
+&"next_id": "124",
+&"static_id": "",
+&"text": "But I am glad you will not be uncomfortable during our proceedings.",
+&"type": "dialogue"
+},
+"124": {
+&"id": "124",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "smile"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 41,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 51,
+&"type": "string",
+&"value": "default"
+}, {
+&"i": 60,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "125",
+&"type": "mutation"
+},
+"125": {
+&"character": "Eikia",
+&"id": "125",
+&"next_id": "189",
+&"static_id": "",
+&"text": "Speaking of which.",
+&"type": "dialogue"
+},
+"126": {
+&"id": "126",
+&"next_id": "127",
+&"static_id": "",
+&"text": "Compliment them",
+&"type": "response"
+},
+"127": {
+&"id": "127",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 33,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "128",
+&"type": "mutation"
+},
+"128": {
+&"cases": Array[Dictionary]([{
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "string",
+&"value": "boisterous"
+}])
+},
+&"next_id": "130"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "string",
+&"value": "shy"
+}])
+},
+&"next_id": "132"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "string",
+&"value": "bubbly"
+}])
+},
+&"next_id": "134"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "string",
+&"value": "formal"
+}])
+},
+&"next_id": "136"
+}, {
+&"is_else": true,
+&"next_id": "138"
+}]),
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "variable",
+&"value": "personality"
+}])
+},
+&"id": "128",
+&"next_id": "129",
+&"next_id_after": "139",
+&"type": "match"
+},
+"13": {
+&"id": "13",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -70,19 +647,325 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "12",
+&"next_id": "14",
 &"type": "mutation"
 },
-"12": {
+"130": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "130",
+&"next_id": "139",
+&"static_id": "",
+&"text": "Nah, I think they add character! You're an interesting person.",
+&"type": "dialogue"
+},
+"132": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "132",
+&"next_id": "139",
+&"static_id": "",
+&"text": "No. I think they're cool.",
+&"type": "dialogue"
+},
+"134": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "134",
+&"next_id": "139",
+&"static_id": "",
+&"text": "What?! No! I think they're [i]beautiful![/i]",
+&"type": "dialogue"
+},
+"136": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "136",
+&"next_id": "139",
+&"static_id": "",
+&"text": "Not in the least. I find them both lovely and fascinating.",
+&"type": "dialogue"
+},
+"138": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "138",
+&"next_id": "139",
+&"static_id": "",
+&"text": "No. They're nice.",
+&"type": "dialogue"
+},
+"139": {
+&"id": "139",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "change_relationship",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 32,
+&"type": "string",
+&"value": "player"
+}]), Array[Dictionary]([{
+&"i": 41,
+&"type": "number",
+&"value": 1
+}, {
+&"i": 42,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "140",
+&"type": "mutation"
+},
+"14": {
 &"character": "Eikia",
-&"id": "12",
-&"next_id": "13",
+&"id": "14",
+&"next_id": "15",
 &"static_id": "",
 &"text": "Your shop is small.",
 &"type": "dialogue"
 },
-"13": {
-&"id": "13",
+"140": {
+&"id": "140",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "NPC"
+}, {
+&"i": 30,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "141",
+&"type": "mutation"
+},
+"141": {
+&"character": "Eikia",
+&"id": "141",
+&"next_id": "142",
+&"static_id": "",
+&"text": "Thank you. It's not often my... flora, receives compliments.",
+&"type": "dialogue"
+},
+"142": {
+&"character": "Eikia",
+&"id": "142",
+&"next_id": "143",
+&"static_id": "",
+&"text": "The works of the Great Mycellium are beautiful, and at times, awe-inspiring.",
+&"type": "dialogue"
+},
+"143": {
+&"character": "Eikia",
+&"id": "143",
+&"next_id": "144",
+&"static_id": "",
+&"text": "I'm proud to bear his mark. I appreciate your respect for it.",
+&"type": "dialogue"
+},
+"144": {
+&"character": "Eikia",
+&"id": "144",
+&"next_id": "189",
+&"static_id": "",
+&"text": "But now, back to our business!",
+&"type": "dialogue"
+},
+"145": {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 23,
+&"type": "not"
+}, {
+&"i": 27,
+&"type": "variable",
+&"value": "locals"
+}, {
+&"i": 33,
+&"type": "dot"
+}, {
+&"i": 34,
+&"type": "variable",
+&"value": "asked_bout_mycellium"
+}])
+},
+&"condition_as_text": "not locals.asked_bout_mycellium",
+&"id": "145",
+&"next_id": "146",
+&"static_id": "",
+&"text": "\"Great Mycellium\"?",
+&"type": "response"
+},
+"146": {
+&"id": "146",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "locals"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"i": 10,
+&"type": "variable",
+&"value": "asked_bout_mycellium"
+}, {
+&"i": 31,
+&"type": "assignment",
+&"value": "="
+}, {
+&"i": 33,
+&"type": "variable",
+&"value": "true"
+}]),
+&"is_blocking": true
+},
+&"next_id": "147",
+&"type": "mutation"
+},
+"147": {
+&"id": "147",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 33,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "148",
+&"type": "mutation"
+},
+"148": {
+&"cases": Array[Dictionary]([{
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "string",
+&"value": "boisterous"
+}])
+},
+&"next_id": "150"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "string",
+&"value": "shy"
+}])
+},
+&"next_id": "152"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "string",
+&"value": "bubbly"
+}])
+},
+&"next_id": "154"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "string",
+&"value": "formal"
+}])
+},
+&"next_id": "156"
+}, {
+&"is_else": true,
+&"next_id": "158"
+}]),
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "variable",
+&"value": "personality"
+}])
+},
+&"id": "148",
+&"next_id": "149",
+&"next_id_after": "159",
+&"type": "match"
+},
+"15": {
+&"id": "15",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -118,47 +1001,931 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "14",
+&"next_id": "16",
 &"type": "mutation"
 },
-"14": {
-&"character": "Eikia",
-&"id": "14",
-&"next_id": "15",
+"150": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "150",
+&"next_id": "159",
 &"static_id": "",
-&"text": "Hopefully my patronage will benefit us both.",
+&"text": "The Great Who What now? Is that your boss or something?",
 &"type": "dialogue"
 },
-"15": {
-&"id": "15",
-&"next_id": "16",
-&"type": "cue"
+"152": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "152",
+&"next_id": "159",
+&"static_id": "",
+&"text": "Who is that? The uh.. Great Mycellium?",
+&"type": "dialogue"
+},
+"154": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "154",
+&"next_id": "159",
+&"static_id": "",
+&"text": "\"The Great Mycellium\"? They sound like a big deal! Is that your boss?",
+&"type": "dialogue"
+},
+"156": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "156",
+&"next_id": "159",
+&"static_id": "",
+&"text": "I'm curious about this \"Great Mycellium\", if I may be so bold.",
+&"type": "dialogue"
+},
+"158": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "158",
+&"next_id": "159",
+&"static_id": "",
+&"text": "Who's the Great Mycellium?",
+&"type": "dialogue"
+},
+"159": {
+&"id": "159",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "NPC"
+}, {
+&"i": 30,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "160",
+&"type": "mutation"
 },
 "16": {
 &"character": "Eikia",
 &"id": "16",
 &"next_id": "17",
 &"static_id": "",
-&"text": "Do you have any weapons for a paladin of the Great Mycellium?",
+&"text": "Hopefully my patronage will benefit us both.",
 &"type": "dialogue"
+},
+"160": {
+&"id": "160",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "smile"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "raised"
+}]), Array[Dictionary]([{
+&"i": 40,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 50,
+&"type": "string",
+&"value": "raised"
+}, {
+&"i": 58,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "161",
+&"type": "mutation"
+},
+"161": {
+&"character": "Eikia",
+&"id": "161",
+&"next_id": "162",
+&"static_id": "",
+&"text": "Ah, his existence is a complicated one to explain. But he is my god. He goes by several names.",
+&"type": "dialogue"
+},
+"162": {
+&"character": "Eikia",
+&"id": "162",
+&"next_id": "163",
+&"static_id": "",
+&"text": "He is Arbiter of the Fungril Network, the Spore Kepper, the Inevitable One -",
+&"type": "dialogue"
+},
+"163": {
+&"character": "Eikia",
+&"id": "163",
+&"next_id": "164",
+&"static_id": "",
+&"text": "But the Great Mycellium suits for most of his followers.",
+&"type": "dialogue"
+},
+"164": {
+&"character": "Eikia",
+&"id": "164",
+&"next_id": "165",
+&"static_id": "",
+&"text": "He connects us and gives us all brotherhood and purpose, and bids us do great tasks so that one day all of us may be under his cap.",
+&"type": "dialogue"
+},
+"165": {
+&"character": "Eikia",
+&"id": "165",
+&"next_id": "166",
+&"static_id": "",
+&"text": "You could join us, if you'd like! I will warn you, though - you must be certain you are ready.",
+&"type": "dialogue"
+},
+"166": {
+&"character": "Eikia",
+&"id": "166",
+&"next_id": "167",
+&"static_id": "",
+&"text": "Your individuality will cease - you will be brought into his Great Network, and share your thoughts with all who are connected.",
+&"type": "dialogue"
+},
+"167": {
+&"character": "Eikia",
+&"id": "167",
+&"next_id": "168",
+&"static_id": "",
+&"text": "You will be part of something greater, but yourself as you know it will no longer be.",
+&"type": "dialogue"
+},
+"168": {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 78,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 86,
+&"type": "dot"
+}, {
+&"i": 87,
+&"type": "variable",
+&"value": "char_resource"
+}, {
+&"i": 100,
+&"type": "dot"
+}, {
+&"function": "get_relationship",
+&"i": 101,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 118,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 126,
+&"type": "parens_close"
+}])])
+}, {
+&"i": 128,
+&"type": "comparison",
+&"value": ">="
+}, {
+&"i": 131,
+&"type": "number",
+&"value": 50
+}])
+},
+&"condition_as_text": "charbody.char_resource.get_relationship(\"player\") >= 50",
+&"id": "168",
+&"next_id": "189",
+&"responses": PackedStringArray("168", "169"),
+&"static_id": "",
+&"text": "Yes (Relationship {{charbody.char_resource.get_relationship(\"player\")}})",
+&"text_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 23,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 31,
+&"type": "dot"
+}, {
+&"i": 32,
+&"type": "variable",
+&"value": "char_resource"
+}, {
+&"i": 45,
+&"type": "dot"
+}, {
+&"function": "get_relationship",
+&"i": 46,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 63,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 71,
+&"type": "parens_close"
+}])])
+}]),
+&"value_in_text": "{{charbody.char_resource.get_relationship(\"player\")}}"
+}]),
+&"type": "response"
+},
+"169": {
+&"id": "169",
+&"next_id": "170",
+&"static_id": "",
+&"text": "No",
+&"type": "response"
 },
 "17": {
 &"id": "17",
 &"next_id": "18",
-&"responses": PackedStringArray("17", "24", "30"),
+&"type": "cue"
+},
+"170": {
+&"id": "170",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 33,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "171",
+&"type": "mutation"
+},
+"171": {
+&"cases": Array[Dictionary]([{
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "string",
+&"value": "boisterous"
+}])
+},
+&"next_id": "173"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "string",
+&"value": "shy"
+}])
+},
+&"next_id": "176"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "string",
+&"value": "bubbly"
+}])
+},
+&"next_id": "178"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "string",
+&"value": "formal"
+}])
+},
+&"next_id": "181"
+}, {
+&"is_else": true,
+&"next_id": "183"
+}]),
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "variable",
+&"value": "personality"
+}])
+},
+&"id": "171",
+&"next_id": "172",
+&"next_id_after": "184",
+&"type": "match"
+},
+"173": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "173",
+&"next_id": "174",
 &"static_id": "",
-&"text": "Yes",
-&"type": "response"
+&"text": "No thanks, I like my individuality just fine.",
+&"type": "dialogue"
+},
+"174": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "174",
+&"next_id": "184",
+&"static_id": "",
+&"text": "But great for you! Congratulations on your uh... greater purpose! And brotherhood and whatnot.",
+&"type": "dialogue"
+},
+"176": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "176",
+&"next_id": "184",
+&"static_id": "",
+&"text": "No, thank you.",
+&"type": "dialogue"
+},
+"178": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "178",
+&"next_id": "179",
+&"static_id": "",
+&"text": "Ooo that sounds great but I'm enjoying my individuality a lot!",
+&"type": "dialogue"
+},
+"179": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "179",
+&"next_id": "184",
+&"static_id": "",
+&"text": "Maybe another time, though!",
+&"type": "dialogue"
 },
 "18": {
+&"character": "Eikia",
 &"id": "18",
-&"is_snippet": true,
-&"next_id": "65nwfy6ok1e1@2",
-&"next_id_after": "19",
+&"next_id": "19",
+&"static_id": "",
+&"text": "Do you have any weapons for a paladin of the Great Mycellium?",
+&"type": "dialogue"
+},
+"181": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "181",
+&"next_id": "184",
+&"static_id": "",
+&"text": "I will have to decline, but thank you for the invitation.",
+&"type": "dialogue"
+},
+"183": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "183",
+&"next_id": "184",
+&"static_id": "",
+&"text": "No.",
+&"type": "dialogue"
+},
+"184": {
+&"id": "184",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "NPC"
+}, {
+&"i": 30,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "185",
+&"type": "mutation"
+},
+"185": {
+&"character": "Eikia",
+&"id": "185",
+&"next_id": "186",
+&"static_id": "",
+&"text": "I understand. It is a great commitment, not to be taken lightly.",
+&"type": "dialogue"
+},
+"186": {
+&"character": "Eikia",
+&"id": "186",
+&"next_id": "187",
+&"static_id": "",
+&"text": "Maybe one day you will be ready.",
+&"type": "dialogue"
+},
+"187": {
+&"character": "Eikia",
+&"id": "187",
+&"next_id": "188",
+&"static_id": "",
+&"text": "In the meantime, if we could return to the business at hand.",
+&"type": "dialogue"
+},
+"188": {
+&"id": "188",
+&"is_snippet": false,
+&"next_id": "18",
+&"next_id_after": "",
+&"type": "goto"
+},
+"189": {
+&"id": "189",
+&"is_snippet": false,
+&"next_id": "18",
+&"next_id_after": "",
 &"type": "goto"
 },
 "19": {
 &"id": "19",
+&"next_id": "20",
+&"responses": PackedStringArray("19", "39", "58", "145"),
+&"static_id": "",
+&"text": "Yes",
+&"type": "response"
+},
+"190": {
+&"id": "190",
+&"next_id": "191",
+&"type": ""
+},
+"191": {
+&"id": "191",
+&"next_id": "192",
+&"type": "cue"
+},
+"192": {
+&"character": "Eikia",
+&"id": "192",
+&"next_id": "193",
+&"static_id": "",
+&"text": "I thank you for your assistance.",
+&"type": "dialogue"
+},
+"193": {
+&"character": "Eikia",
+&"id": "193",
+&"next_id": "194",
+&"static_id": "",
+&"text": "My god bade me explore your city's dungeon, so I shall be doing so when I am through here.",
+&"type": "dialogue"
+},
+"194": {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "not"
+}, {
+&"i": 7,
+&"type": "variable",
+&"value": "locals"
+}, {
+&"i": 13,
+&"type": "dot"
+}, {
+&"i": 14,
+&"type": "variable",
+&"value": "insulted_mushrooms"
+}])
+},
+&"id": "194",
+&"next_id": "195",
+&"next_id_after": "198",
+&"next_sibling_id": "196",
+&"type": "condition"
+},
+"195": {
+&"character": "Eikia",
+&"id": "195",
+&"next_id": "198",
+&"static_id": "",
+&"text": "Your company has been pleasant and your services helpful!",
+&"type": "dialogue"
+},
+"196": {
+&"condition": {},
+&"id": "196",
+&"next_id": "197",
+&"next_id_after": "198",
+&"type": "condition"
+},
+"197": {
+&"character": "Eikia",
+&"id": "197",
+&"next_id": "198",
+&"static_id": "",
+&"text": "Though you insulted me a bit, I still appreciate your straightforward manner.",
+&"type": "dialogue"
+},
+"198": {
+&"character": "Eikia",
+&"id": "198",
+&"next_id": "199",
+&"static_id": "",
+&"text": "I shall return should I need more from you.",
+&"type": "dialogue"
+},
+"199": {
+&"character": "Eikia",
+&"id": "199",
+&"next_id": "200",
+&"static_id": "",
+&"text": "Until then, goodbye, and may the Great Mycellium watch over us.",
+&"type": "dialogue"
+},
+"2": {
+&"id": "2",
+&"next_id": "3",
+&"type": "cue"
+},
+"20": {
+&"id": "20",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 33,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "21",
+&"type": "mutation"
+},
+"200": {
+&"id": "200",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"201": {
+&"id": "201",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"21": {
+&"cases": Array[Dictionary]([{
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "string",
+&"value": "boisterous"
+}])
+},
+&"next_id": "23"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "string",
+&"value": "shy"
+}])
+},
+&"next_id": "26"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "string",
+&"value": "bubbly"
+}])
+},
+&"next_id": "28"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "string",
+&"value": "formal"
+}])
+},
+&"next_id": "30"
+}, {
+&"is_else": true,
+&"next_id": "32"
+}]),
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "variable",
+&"value": "personality"
+}])
+},
+&"id": "21",
+&"next_id": "22",
+&"next_id_after": "33",
+&"type": "match"
+},
+"23": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "23",
+&"next_id": "24",
+&"static_id": "",
+&"text": "You bet I do! Whatever you need, we've got.",
+&"type": "dialogue"
+},
+"24": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "24",
+&"next_id": "33",
+&"static_id": "",
+&"text": "Probably!",
+&"type": "dialogue"
+},
+"26": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "26",
+&"next_id": "33",
+&"static_id": "",
+&"text": "I think so.",
+&"type": "dialogue"
+},
+"28": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "28",
+&"next_id": "33",
+&"static_id": "",
+&"text": "I sure do!",
+&"type": "dialogue"
+},
+"3": {
+&"id": "3",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "StateManager"
+}, {
+&"i": 15,
+&"type": "dot"
+}, {
+&"function": "set_flag",
+&"i": 16,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "met_eikia"
+}]), Array[Dictionary]([{
+&"i": 37,
+&"type": "variable",
+&"value": "true"
+}, {
+&"i": 41,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "4",
+&"type": "mutation"
+},
+"30": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "30",
+&"next_id": "33",
+&"static_id": "",
+&"text": "Indeed I do. I hope you will find that they are in excellent condition, as well.",
+&"type": "dialogue"
+},
+"32": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "32",
+&"next_id": "33",
+&"static_id": "",
+&"text": "Yeah.",
+&"type": "dialogue"
+},
+"33": {
+&"id": "33",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "NPC"
+}, {
+&"i": 30,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "34",
+&"type": "mutation"
+},
+"34": {
+&"id": "34",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -194,24 +1961,19 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "20",
+&"next_id": "35",
 &"type": "mutation"
 },
-"2": {
-&"id": "2",
-&"next_id": "3",
-&"type": "cue"
-},
-"20": {
+"35": {
 &"character": "Eikia",
-&"id": "20",
-&"next_id": "21",
+&"id": "35",
+&"next_id": "36",
 &"static_id": "",
 &"text": "Excellent. Then I would like to buy a new weapon from you. Mine is tarnished.",
 &"type": "dialogue"
 },
-"21": {
-&"id": "21",
+"36": {
+&"id": "36",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -247,11 +2009,11 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "22",
+&"next_id": "37",
 &"type": "mutation"
 },
-"22": {
-&"id": "22",
+"37": {
+&"id": "37",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -271,128 +2033,25 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "23",
+&"next_id": "38",
 &"type": "mutation"
 },
-"23": {
-&"id": "23",
+"38": {
+&"id": "38",
 &"is_snippet": false,
 &"next_id": "end",
 &"next_id_after": "",
 &"type": "goto"
 },
-"24": {
-&"id": "24",
-&"next_id": "25",
+"39": {
+&"id": "39",
+&"next_id": "40",
 &"static_id": "",
 &"text": "No",
 &"type": "response"
 },
-"25": {
-&"id": "25",
-&"is_snippet": true,
-&"next_id": "65nwfy6ok1e1@20",
-&"next_id_after": "26",
-&"type": "goto"
-},
-"26": {
-&"id": "26",
-&"mutation": {
-&"expression": Array[Dictionary]([{
-&"i": 3,
-&"type": "variable",
-&"value": "charbody"
-}, {
-&"i": 11,
-&"type": "dot"
-}, {
-&"function": "expression",
-&"i": 12,
-&"type": &"function",
-&"value": Array[Array]([Array[Dictionary]([{
-&"i": 23,
-&"type": "string",
-&"value": "frown"
-}]), Array[Dictionary]([{
-&"i": 31,
-&"type": "string",
-&"value": "default"
-}]), Array[Dictionary]([{
-&"i": 41,
-&"type": "string",
-&"value": "default"
-}]), Array[Dictionary]([{
-&"i": 51,
-&"type": "string",
-&"value": "default"
-}, {
-&"i": 60,
-&"type": "parens_close"
-}])])
-}]),
-&"is_blocking": true
-},
-&"next_id": "27",
-&"type": "mutation"
-},
-"27": {
-&"character": "Eikia",
-&"id": "27",
-&"next_id": "28",
-&"static_id": "",
-&"text": "That is unfortunate. I will have to peruse elsewhere.",
-&"type": "dialogue"
-},
-"28": {
-&"id": "28",
-&"mutation": {
-&"expression": Array[Dictionary]([{
-&"i": 3,
-&"type": "variable",
-&"value": "charbody"
-}, {
-&"i": 11,
-&"type": "dot"
-}, {
-&"function": "expression",
-&"i": 12,
-&"type": &"function",
-&"value": Array[Array]([Array[Dictionary]([{
-&"i": 23,
-&"type": "string",
-&"value": "frown"
-}]), Array[Dictionary]([{
-&"i": 31,
-&"type": "string",
-&"value": "default"
-}]), Array[Dictionary]([{
-&"i": 41,
-&"type": "string",
-&"value": "default"
-}]), Array[Dictionary]([{
-&"i": 51,
-&"type": "string",
-&"value": "raised"
-}, {
-&"i": 59,
-&"type": "parens_close"
-}])])
-}]),
-&"is_blocking": true
-},
-&"next_id": "29",
-&"type": "mutation"
-},
-"29": {
-&"character": "Eikia",
-&"id": "29",
-&"next_id": "63",
-&"static_id": "",
-&"text": "I wish you a safe evening. May the Great Mycellium watch over us.",
-&"type": "dialogue"
-},
-"3": {
-&"id": "3",
+"4": {
+&"id": "4",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -423,10 +2082,332 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "4",
+&"next_id": "5",
 &"type": "mutation"
 },
-"30": {
+"40": {
+&"id": "40",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 33,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "41",
+&"type": "mutation"
+},
+"41": {
+&"cases": Array[Dictionary]([{
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "string",
+&"value": "boisterous"
+}])
+},
+&"next_id": "43"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "string",
+&"value": "shy"
+}])
+},
+&"next_id": "45"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "string",
+&"value": "bubbly"
+}])
+},
+&"next_id": "47"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "string",
+&"value": "formal"
+}])
+},
+&"next_id": "49"
+}, {
+&"is_else": true,
+&"next_id": "52"
+}]),
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "variable",
+&"value": "personality"
+}])
+},
+&"id": "41",
+&"next_id": "42",
+&"next_id_after": "53",
+&"type": "match"
+},
+"43": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "43",
+&"next_id": "53",
+&"static_id": "",
+&"text": "I'm afraid not, friend. You'll have to try back later!",
+&"type": "dialogue"
+},
+"45": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "45",
+&"next_id": "53",
+&"static_id": "",
+&"text": "No... Sorry.",
+&"type": "dialogue"
+},
+"47": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "47",
+&"next_id": "53",
+&"static_id": "",
+&"text": "Oh, no I don't think I do. I'm so sorry!",
+&"type": "dialogue"
+},
+"49": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "49",
+&"next_id": "50",
+&"static_id": "",
+&"text": "I am afraid we do not. But I do hope you'll return in the future in case that changes.",
+&"type": "dialogue"
+},
+"5": {
+&"id": "5",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"function": "queue_dialogue",
+&"i": 3,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 18,
+&"type": "string",
+&"value": "firstmeeting"
+}, {
+&"i": 32,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "6",
+&"type": "mutation"
+},
+"50": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "50",
+&"next_id": "53",
+&"static_id": "",
+&"text": "But I do hope you'll return in the future in case that changes.",
+&"type": "dialogue"
+},
+"52": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "52",
+&"next_id": "53",
+&"static_id": "",
+&"text": "No.",
+&"type": "dialogue"
+},
+"53": {
+&"id": "53",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "NPC"
+}, {
+&"i": 30,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "54",
+&"type": "mutation"
+},
+"54": {
+&"id": "54",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "frown"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 41,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 51,
+&"type": "string",
+&"value": "default"
+}, {
+&"i": 60,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "55",
+&"type": "mutation"
+},
+"55": {
+&"character": "Eikia",
+&"id": "55",
+&"next_id": "56",
+&"static_id": "",
+&"text": "That is unfortunate. I will have to peruse elsewhere.",
+&"type": "dialogue"
+},
+"56": {
+&"id": "56",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "frown"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 41,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 51,
+&"type": "string",
+&"value": "raised"
+}, {
+&"i": 59,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "57",
+&"type": "mutation"
+},
+"57": {
+&"character": "Eikia",
+&"id": "57",
+&"next_id": "189",
+&"static_id": "",
+&"text": "I wish you a safe evening. May the Great Mycellium watch over us.",
+&"type": "dialogue"
+},
+"58": {
 &"condition": {
 &"expression": Array[Dictionary]([{
 &"i": 26,
@@ -445,14 +2426,14 @@ lines = {
 }])
 },
 &"condition_as_text": "not locals.asked_about_mushrooms",
-&"id": "30",
-&"next_id": "31",
+&"id": "58",
+&"next_id": "59",
 &"static_id": "",
 &"text": "Address the Mushrooms",
 &"type": "response"
 },
-"31": {
-&"id": "31",
+"59": {
+&"id": "59",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -476,18 +2457,288 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "32",
+&"next_id": "60",
 &"type": "mutation"
 },
-"32": {
-&"id": "32",
-&"is_snippet": true,
-&"next_id": "65nwfy6ok1e1@36",
-&"next_id_after": "33",
-&"type": "goto"
+"6": {
+&"id": "6",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "locals"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"i": 10,
+&"type": "variable",
+&"value": "asked_about_mushrooms"
+}, {
+&"i": 32,
+&"type": "assignment",
+&"value": "="
+}, {
+&"i": 34,
+&"type": "variable",
+&"value": "false"
+}]),
+&"is_blocking": true
 },
-"33": {
-&"id": "33",
+&"next_id": "7",
+&"type": "mutation"
+},
+"60": {
+&"id": "60",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 33,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "61",
+&"type": "mutation"
+},
+"61": {
+&"cases": Array[Dictionary]([{
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "string",
+&"value": "boisterous"
+}])
+},
+&"next_id": "63"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "string",
+&"value": "shy"
+}])
+},
+&"next_id": "65"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "string",
+&"value": "bubbly"
+}])
+},
+&"next_id": "67"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "string",
+&"value": "formal"
+}])
+},
+&"next_id": "70"
+}, {
+&"is_else": true,
+&"next_id": "73"
+}]),
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 7,
+&"type": "variable",
+&"value": "personality"
+}])
+},
+&"id": "61",
+&"next_id": "62",
+&"next_id_after": "74",
+&"type": "match"
+},
+"63": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "63",
+&"next_id": "74",
+&"static_id": "",
+&"text": "By gods, you've got mushrooms growing on you!",
+&"type": "dialogue"
+},
+"65": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "65",
+&"next_id": "74",
+&"static_id": "",
+&"text": "Are those... mushrooms on your horns?",
+&"type": "dialogue"
+},
+"67": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "67",
+&"next_id": "68",
+&"static_id": "",
+&"text": "Oh wow! You've got so many pretty mushrooms!",
+&"type": "dialogue"
+},
+"68": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "68",
+&"next_id": "74",
+&"static_id": "",
+&"text": "How'd they get there?",
+&"type": "dialogue"
+},
+"7": {
+&"id": "7",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "locals"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"i": 10,
+&"type": "variable",
+&"value": "asked_about_mycellium"
+}, {
+&"i": 32,
+&"type": "assignment",
+&"value": "="
+}, {
+&"i": 34,
+&"type": "variable",
+&"value": "false"
+}]),
+&"is_blocking": true
+},
+&"next_id": "8",
+&"type": "mutation"
+},
+"70": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "70",
+&"next_id": "71",
+&"static_id": "",
+&"text": "I beg your forgiveness, but I could not help but notice that you seem to have fungi growing on your skin.",
+&"type": "dialogue"
+},
+"71": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "71",
+&"next_id": "74",
+&"static_id": "",
+&"text": "And horns.",
+&"type": "dialogue"
+},
+"73": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 5,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "73",
+&"next_id": "74",
+&"static_id": "",
+&"text": "Why have you got mushrooms growing on you?",
+&"type": "dialogue"
+},
+"74": {
+&"id": "74",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "NPC"
+}, {
+&"i": 30,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "75",
+&"type": "mutation"
+},
+"75": {
+&"id": "75",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -523,19 +2774,19 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "34",
+&"next_id": "76",
 &"type": "mutation"
 },
-"34": {
+"76": {
 &"character": "Eikia",
-&"id": "34",
-&"next_id": "35",
+&"id": "76",
+&"next_id": "77",
 &"static_id": "",
 &"text": "Oh, yes. I don't even notice them most days, to be honest.",
 &"type": "dialogue"
 },
-"35": {
-&"id": "35",
+"77": {
+&"id": "77",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -571,19 +2822,19 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "36",
+&"next_id": "78",
 &"type": "mutation"
 },
-"36": {
+"78": {
 &"character": "Eikia",
-&"id": "36",
-&"next_id": "37",
+&"id": "78",
+&"next_id": "79",
 &"static_id": "",
 &"text": "They are my holy signet; each spore, shroom and mold is a kiss from my god.",
 &"type": "dialogue"
 },
-"37": {
-&"id": "37",
+"79": {
+&"id": "79",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -619,19 +2870,47 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "38",
+&"next_id": "80",
 &"type": "mutation"
 },
-"38": {
+"8": {
+&"id": "8",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "locals"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"i": 10,
+&"type": "variable",
+&"value": "insulted_mushrooms"
+}, {
+&"i": 29,
+&"type": "assignment",
+&"value": "="
+}, {
+&"i": 31,
+&"type": "variable",
+&"value": "false"
+}]),
+&"is_blocking": true
+},
+&"next_id": "9",
+&"type": "mutation"
+},
+"80": {
 &"character": "Eikia",
-&"id": "38",
-&"next_id": "39",
+&"id": "80",
+&"next_id": "81",
 &"static_id": "",
 &"text": "A reminder that he is around me and within me always.",
 &"type": "dialogue"
 },
-"39": {
-&"id": "39",
+"81": {
+&"id": "81",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -667,48 +2946,27 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "40",
+&"next_id": "82",
 &"type": "mutation"
 },
-"4": {
-&"id": "4",
-&"mutation": {
-&"expression": Array[Dictionary]([{
-&"function": "queue_dialogue",
-&"i": 3,
-&"type": &"function",
-&"value": Array[Array]([Array[Dictionary]([{
-&"i": 18,
-&"type": "string",
-&"value": "firstmeeting"
-}, {
-&"i": 32,
-&"type": "parens_close"
-}])])
-}]),
-&"is_blocking": true
-},
-&"next_id": "5",
-&"type": "mutation"
-},
-"40": {
+"82": {
 &"character": "Eikia",
-&"id": "40",
-&"next_id": "41",
+&"id": "82",
+&"next_id": "83",
 &"static_id": "",
 &"text": "Do they disturb you?",
 &"type": "dialogue"
 },
-"41": {
-&"id": "41",
-&"next_id": "42",
-&"responses": PackedStringArray("41", "49", "57"),
+"83": {
+&"id": "83",
+&"next_id": "84",
+&"responses": PackedStringArray("83", "105", "126"),
 &"static_id": "",
 &"text": "Yes",
 &"type": "response"
 },
-"42": {
-&"id": "42",
+"84": {
+&"id": "84",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -732,11 +2990,39 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "43",
+&"next_id": "85",
 &"type": "mutation"
 },
-"43": {
-&"id": "43",
+"85": {
+&"id": "85",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "bubble"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"function": "change_speaker",
+&"i": 10,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 25,
+&"type": "string",
+&"value": "player"
+}, {
+&"i": 33,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "86",
+&"type": "mutation"
+},
+"86": {
+&"id": "86",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -772,439 +3058,80 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "44",
+&"next_id": "87",
 &"type": "mutation"
 },
-"44": {
-&"id": "44",
-&"is_snippet": true,
-&"next_id": "65nwfy6ok1e1@52",
-&"next_id_after": "45",
-&"type": "goto"
-},
-"45": {
-&"id": "45",
-&"mutation": {
-&"expression": Array[Dictionary]([{
-&"i": 3,
-&"type": "variable",
-&"value": "charbody"
-}, {
-&"i": 11,
-&"type": "dot"
-}, {
-&"function": "expression",
-&"i": 12,
-&"type": &"function",
-&"value": Array[Array]([Array[Dictionary]([{
-&"i": 23,
-&"type": "string",
-&"value": "frown"
-}]), Array[Dictionary]([{
-&"i": 31,
-&"type": "string",
-&"value": "sad"
-}]), Array[Dictionary]([{
-&"i": 37,
-&"type": "string",
-&"value": "default"
-}]), Array[Dictionary]([{
-&"i": 47,
-&"type": "string",
-&"value": "default"
-}, {
-&"i": 56,
-&"type": "parens_close"
-}])])
-}]),
-&"is_blocking": true
-},
-&"next_id": "46",
-&"type": "mutation"
-},
-"46": {
-&"character": "Eikia",
-&"id": "46",
-&"next_id": "47",
-&"static_id": "",
-&"text": "Oh. Well, nothing I can do about that. It's a part of me.",
-&"type": "dialogue"
-},
-"47": {
-&"id": "47",
-&"mutation": {
-&"expression": Array[Dictionary]([{
-&"i": 3,
-&"type": "variable",
-&"value": "charbody"
-}, {
-&"i": 11,
-&"type": "dot"
-}, {
-&"function": "expression",
-&"i": 12,
-&"type": &"function",
-&"value": Array[Array]([Array[Dictionary]([{
-&"i": 23,
-&"type": "string",
-&"value": "frown"
-}]), Array[Dictionary]([{
-&"i": 31,
-&"type": "string",
-&"value": "default"
-}]), Array[Dictionary]([{
-&"i": 41,
-&"type": "string",
-&"value": "default"
-}]), Array[Dictionary]([{
-&"i": 51,
-&"type": "string",
-&"value": "default"
-}, {
-&"i": 60,
-&"type": "parens_close"
-}])])
-}]),
-&"is_blocking": true
-},
-&"next_id": "48",
-&"type": "mutation"
-},
-"48": {
-&"character": "Eikia",
-&"id": "48",
-&"next_id": "63",
-&"static_id": "",
-&"text": "Nonetheless...",
-&"type": "dialogue"
-},
-"49": {
-&"id": "49",
-&"next_id": "50",
-&"static_id": "",
-&"text": "No",
-&"type": "response"
-},
-"5": {
-&"id": "5",
-&"mutation": {
-&"expression": Array[Dictionary]([{
-&"i": 3,
-&"type": "variable",
-&"value": "locals"
-}, {
-&"i": 9,
-&"type": "dot"
-}, {
-&"i": 10,
-&"type": "variable",
-&"value": "asked_about_mushrooms"
-}, {
-&"i": 32,
-&"type": "assignment",
-&"value": "="
-}, {
-&"i": 34,
-&"type": "variable",
-&"value": "false"
-}]),
-&"is_blocking": true
-},
-&"next_id": "6",
-&"type": "mutation"
-},
-"50": {
-&"id": "50",
-&"is_snippet": true,
-&"next_id": "65nwfy6ok1e1@67",
-&"next_id_after": "51",
-&"type": "goto"
-},
-"51": {
-&"id": "51",
-&"mutation": {
-&"expression": Array[Dictionary]([{
-&"i": 3,
-&"type": "variable",
-&"value": "charbody"
-}, {
-&"i": 11,
-&"type": "dot"
-}, {
-&"function": "expression",
-&"i": 12,
-&"type": &"function",
-&"value": Array[Array]([Array[Dictionary]([{
-&"i": 23,
-&"type": "string",
-&"value": "smile"
-}]), Array[Dictionary]([{
-&"i": 31,
-&"type": "string",
-&"value": "raised"
-}]), Array[Dictionary]([{
-&"i": 40,
-&"type": "string",
-&"value": "default"
-}]), Array[Dictionary]([{
-&"i": 50,
-&"type": "string",
-&"value": "default"
-}, {
-&"i": 59,
-&"type": "parens_close"
-}])])
-}]),
-&"is_blocking": true
-},
-&"next_id": "52",
-&"type": "mutation"
-},
-"52": {
-&"character": "Eikia",
-&"id": "52",
-&"next_id": "53",
-&"static_id": "",
-&"text": "That's good to hear! They're part of me and a symbol of my devotion, so they stay!",
-&"type": "dialogue"
-},
-"53": {
-&"id": "53",
-&"mutation": {
-&"expression": Array[Dictionary]([{
-&"i": 3,
-&"type": "variable",
-&"value": "charbody"
-}, {
-&"i": 11,
-&"type": "dot"
-}, {
-&"function": "expression",
-&"i": 12,
-&"type": &"function",
-&"value": Array[Array]([Array[Dictionary]([{
-&"i": 23,
-&"type": "string",
-&"value": "smile"
-}]), Array[Dictionary]([{
-&"i": 31,
-&"type": "string",
-&"value": "sad"
-}]), Array[Dictionary]([{
-&"i": 37,
-&"type": "string",
-&"value": "default"
-}]), Array[Dictionary]([{
-&"i": 47,
-&"type": "string",
-&"value": "raised"
-}, {
-&"i": 55,
-&"type": "parens_close"
-}])])
-}]),
-&"is_blocking": true
-},
-&"next_id": "54",
-&"type": "mutation"
-},
-"54": {
-&"character": "Eikia",
-&"id": "54",
-&"next_id": "55",
-&"static_id": "",
-&"text": "But I am glad you will not be uncomfortable during our proceedings.",
-&"type": "dialogue"
-},
-"55": {
-&"id": "55",
-&"mutation": {
-&"expression": Array[Dictionary]([{
-&"i": 3,
-&"type": "variable",
-&"value": "charbody"
-}, {
-&"i": 11,
-&"type": "dot"
-}, {
-&"function": "expression",
-&"i": 12,
-&"type": &"function",
-&"value": Array[Array]([Array[Dictionary]([{
-&"i": 23,
-&"type": "string",
-&"value": "smile"
-}]), Array[Dictionary]([{
-&"i": 31,
-&"type": "string",
-&"value": "default"
-}]), Array[Dictionary]([{
-&"i": 41,
-&"type": "string",
-&"value": "default"
-}]), Array[Dictionary]([{
-&"i": 51,
-&"type": "string",
-&"value": "default"
-}, {
-&"i": 60,
-&"type": "parens_close"
-}])])
-}]),
-&"is_blocking": true
-},
-&"next_id": "56",
-&"type": "mutation"
-},
-"56": {
-&"character": "Eikia",
-&"id": "56",
-&"next_id": "63",
-&"static_id": "",
-&"text": "Speaking of which.",
-&"type": "dialogue"
-},
-"57": {
-&"id": "57",
-&"next_id": "58",
-&"static_id": "",
-&"text": "Compliment them",
-&"type": "response"
-},
-"58": {
-&"id": "58",
-&"is_snippet": true,
-&"next_id": "65nwfy6ok1e1@82",
-&"next_id_after": "59",
-&"type": "goto"
-},
-"59": {
-&"character": "Eikia",
-&"id": "59",
-&"next_id": "60",
-&"static_id": "",
-&"text": "Thank you. It's not often my... flora, receives compliments.",
-&"type": "dialogue"
-},
-"6": {
-&"id": "6",
-&"mutation": {
-&"expression": Array[Dictionary]([{
-&"i": 3,
-&"type": "variable",
-&"value": "locals"
-}, {
-&"i": 9,
-&"type": "dot"
-}, {
-&"i": 10,
-&"type": "variable",
-&"value": "insulted_mushrooms"
-}, {
-&"i": 29,
-&"type": "assignment",
-&"value": "="
-}, {
-&"i": 31,
-&"type": "variable",
-&"value": "false"
-}]),
-&"is_blocking": true
-},
-&"next_id": "7",
-&"type": "mutation"
-},
-"60": {
-&"character": "Eikia",
-&"id": "60",
-&"next_id": "61",
-&"static_id": "",
-&"text": "The works of the Great Mycellium are beautiful, and at times, awe-inspiring.",
-&"type": "dialogue"
-},
-"61": {
-&"character": "Eikia",
-&"id": "61",
-&"next_id": "62",
-&"static_id": "",
-&"text": "I'm proud to bear his mark. I appreciate your respect for it.",
-&"type": "dialogue"
-},
-"62": {
-&"character": "Eikia",
-&"id": "62",
-&"next_id": "63",
-&"static_id": "",
-&"text": "But now, back to our business!",
-&"type": "dialogue"
-},
-"63": {
-&"id": "63",
-&"is_snippet": false,
-&"next_id": "16",
-&"next_id_after": "",
-&"type": "goto"
-},
-"64": {
-&"id": "64",
-&"next_id": "65",
-&"type": ""
-},
-"65": {
-&"id": "65",
-&"next_id": "66",
-&"type": "cue"
-},
-"66": {
-&"character": "Eikia",
-&"id": "66",
-&"next_id": "67",
-&"static_id": "",
-&"text": "I thank you for your assistance.",
-&"type": "dialogue"
-},
-"67": {
-&"character": "Eikia",
-&"id": "67",
-&"next_id": "68",
-&"static_id": "",
-&"text": "My god bade me explore your city's dungeon, so I shall be doing so when I am through here.",
-&"type": "dialogue"
-},
-"68": {
+"87": {
+&"cases": Array[Dictionary]([{
 &"condition": {
 &"expression": Array[Dictionary]([{
-&"i": 3,
-&"type": "not"
-}, {
-&"i": 7,
-&"type": "variable",
-&"value": "locals"
-}, {
-&"i": 13,
-&"type": "dot"
-}, {
-&"i": 14,
-&"type": "variable",
-&"value": "insulted_mushrooms"
+&"i": 8,
+&"type": "string",
+&"value": "boisterous"
 }])
 },
-&"id": "68",
-&"next_id": "69",
-&"next_id_after": "72",
-&"next_sibling_id": "70",
-&"type": "condition"
+&"next_id": "89"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "string",
+&"value": "shy"
+}])
 },
-"69": {
-&"character": "Eikia",
-&"id": "69",
-&"next_id": "72",
+&"next_id": "91"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "string",
+&"value": "bubbly"
+}])
+},
+&"next_id": "94"
+}, {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "string",
+&"value": "formal"
+}])
+},
+&"next_id": "96"
+}, {
+&"is_else": true,
+&"next_id": "98"
+}]),
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"i": 8,
+&"type": "variable",
+&"value": "personality"
+}])
+},
+&"id": "87",
+&"next_id": "88",
+&"next_id_after": "99",
+&"type": "match"
+},
+"89": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "89",
+&"next_id": "99",
 &"static_id": "",
-&"text": "Your company has been pleasant and your services helpful!",
+&"text": "Disturbing? There's mushrooms growing out of your skin!",
 &"type": "dialogue"
 },
-"7": {
-&"id": "7",
+"9": {
+&"id": "9",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -1228,69 +3155,120 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "8",
+&"next_id": "10",
 &"type": "mutation"
 },
-"70": {
-&"condition": {},
-&"id": "70",
-&"next_id": "71",
-&"next_id_after": "72",
-&"type": "condition"
-},
-"71": {
-&"character": "Eikia",
-&"id": "71",
-&"next_id": "72",
+"91": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "91",
+&"next_id": "92",
 &"static_id": "",
-&"text": "Though you insulted me a bit, I still appreciate your straightforward manner.",
+&"text": "Kind of, yes.",
 &"type": "dialogue"
 },
-"72": {
-&"character": "Eikia",
-&"id": "72",
-&"next_id": "73",
+"92": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "92",
+&"next_id": "99",
 &"static_id": "",
-&"text": "I shall return should I need more from you.",
+&"text": "Sorry.",
 &"type": "dialogue"
 },
-"73": {
-&"character": "Eikia",
-&"id": "73",
-&"next_id": "74",
+"94": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "94",
+&"next_id": "99",
 &"static_id": "",
-&"text": "Until then, goodbye, and may the Great Mycellium watch over us.",
+&"text": "Oh yes! I think it's icky.",
 &"type": "dialogue"
 },
-"74": {
-&"id": "74",
-&"is_snippet": false,
-&"next_id": "end",
-&"next_id_after": "",
-&"type": "goto"
-},
-"75": {
-&"id": "75",
-&"is_snippet": false,
-&"next_id": "end",
-&"next_id_after": "",
-&"type": "goto"
-},
-"8": {
-&"character": "???",
-&"id": "8",
-&"next_id": "9",
+"96": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "96",
+&"next_id": "99",
 &"static_id": "",
-&"text": "Hello.",
+&"text": "I must say I do find them a bit... disquieting to look at.",
 &"type": "dialogue"
 },
-"9": {
-&"character": "???",
-&"id": "9",
-&"next_id": "10",
+"98": {
+&"character": "{{player_name}}",
+&"character_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"i": 6,
+&"type": "variable",
+&"value": "player_name"
+}]),
+&"value_in_text": "{{player_name}}"
+}]),
+&"id": "98",
+&"next_id": "99",
 &"static_id": "",
-&"text": "I am called Eikia. I come on behalf of the Great Mycellium.",
+&"text": "Yes.",
 &"type": "dialogue"
+},
+"99": {
+&"id": "99",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "change_relationship",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 32,
+&"type": "string",
+&"value": "player"
+}]), Array[Dictionary]([{
+&"i": 41,
+&"type": "number",
+&"value": -1
+}, {
+&"i": 43,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "100",
+&"type": "mutation"
 }
 }
 metadata/dialogue_manager_version = "4.2.0"

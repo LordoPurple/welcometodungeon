@@ -1,5 +1,8 @@
 import "res://Characters/_Player/dialogues/PlayerDialog.dialogue" as player
-~ start
+~ _0
+$> StateManager.set_flag("met_beatrice",true)
+$> charbody.char_resource.progress_dialogue_chain("firstmeeting")
+$> queue_dialogue("firstmeeting")
 if StateManager.check_flag("met_alric")
 	=> tutorial_met_alric
 ???: Hi there! I noticed this shop opened up and had to check it out! 
