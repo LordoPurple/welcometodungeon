@@ -6,3 +6,5 @@ res://floor_tile_set.tres
 res://Scenes/StoreScenes/StoreFront.gd
 res://Scenes/StoreScenes/stock_menu.tscn
 res://Scenes/UI/item_stock.gd
+res://Items/item_node_2d.tscn
+res://Items/item_node_2d.gd

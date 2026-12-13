@@ -25,9 +25,6 @@ func get_item()->Item:
 func _on_area_2d_mouse_entered() -> void:
 	mouse_inside = true
 	#print("mouse inside")
-
-
-
 func _on_area_2d_mouse_exited() -> void:
 	mouse_inside = false
 	#print("mouse outside")
