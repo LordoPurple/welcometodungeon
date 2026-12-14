@@ -8,18 +8,8 @@ class_name Weapon
 @export var weapon_type : weaponTypes
 enum weaponTypes {sword,hammer,axe,bow,crossbow,gun,}
 enum usable_classes {bard,cleric,paladin,ranger,rogue,warrior,warlock,wizard}
-var bard : String = "bard"
-var cleric : String = "cleric"
-var paladin : String = "paladin"
-var ranger : String = "ranger"
-var rogue : String = "rogue"
-var warrior : String = "warrior"
-var warlock : String = "warlock"
-var wizard : String = "wizard"
 @export var handedness : handsNeeded
 enum handsNeeded {one_handed,two_handed}
-var one_handed : String = "one-handed"
-var two_handed : String = "two-handed"
 @export var damage : int
 @export var weap_damage_type : Array[damageType]
 enum damageType {slashing,piercing,blunt}

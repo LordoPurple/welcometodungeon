@@ -3,7 +3,7 @@ extends Node
 
 var story_flags : Dictionary[String,bool] = {
 	"tutorial_completed" : false,
-	"met_alric" : false,
+	"met_alric" : true,
 	"met_beatrice" : false,
 	"met_eikia" : false
 }

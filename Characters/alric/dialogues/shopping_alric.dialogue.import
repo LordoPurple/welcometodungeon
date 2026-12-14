@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c12ma1ne1ofuw"
+path="res://.godot/imported/shopping_alric.dialogue-804761fd4274c1035426b8cb7318c9b7.tres"
+
+[deps]
+
+source_file="res://Characters/alric/dialogues/shopping_alric.dialogue"
+dest_files=["res://.godot/imported/shopping_alric.dialogue-804761fd4274c1035426b8cb7318c9b7.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cibkcs42ni4rw"
+path="res://.godot/imported/firstmeeting_alric.dialogue-bf316f6ccf2fdec70c6cfde4ce149eee.tres"
+
+[deps]
+
+source_file="res://Characters/alric/dialogues/firstmeeting_alric.dialogue"
+dest_files=["res://.godot/imported/firstmeeting_alric.dialogue-bf316f6ccf2fdec70c6cfde4ce149eee.tres"]
+
+[params]
+
+defaults=true

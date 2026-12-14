@@ -101,6 +101,7 @@ size_flags_vertical = 3
 
 [node name="BudgetLabel" type="Label" parent="ContentsMargin/AllContents/TotalMargin/VBoxContainer/DCTracker" unique_id=1447780046]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.79607844, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)

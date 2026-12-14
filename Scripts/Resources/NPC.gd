@@ -24,7 +24,9 @@ enum bodyType {all,tiny,small,medium,large}
 @export var preferred_armor:Array[String]
 @export var abilities:Array[String]
 @export var likes : Array[String]
+@export var revealed_likes : Array[String]
 @export var dislikes : Array[String]
+@export var revealed_dislikes : Array[String]
 @export var needs : Dictionary[String,float] = {
 	"weapon" : 1,
 	"head_armor" : 1,

@@ -1,5 +1,7 @@
 Label
+HBoxContainer
 VBoxContainer
+RichTextLabel
 PanelContainer
 Popup
 AnimationPlayer

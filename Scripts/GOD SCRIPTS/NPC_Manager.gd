@@ -2,7 +2,7 @@ extends Node
 
 
 ##ALL NPC RESOURCE REFS
-const ALRIC_INFO = preload("res://Characters/Alric/AlricInfo.tres")
+const ALRIC_INFO = preload("uid://pm6xwvm0vuog")
 const BEATRICE_INFO = preload("uid://c5b2vjxj15ijl")
 const EIKIA_INFO = preload("uid://ctso53467ye4a")
 

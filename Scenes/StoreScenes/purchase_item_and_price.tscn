@@ -28,6 +28,7 @@ copper_coins = NodePath("MarginContainer/Coins/CopperContainer/CopperHBox/Copper
 unique_name_in_owner = true
 custom_minimum_size = Vector2(98.5, 0)
 layout_mode = 2
+size_flags_horizontal = 0
 size_flags_vertical = 1
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_xc3tt")

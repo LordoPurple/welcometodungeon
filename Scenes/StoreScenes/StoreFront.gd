@@ -25,16 +25,18 @@ var remaining_patience: int = 10
 var accepted_items: Dictionary[Item, int] = {}
 var haggling_items: Dictionary[Item, int] = {}
 var refused_items: Array[Item] = []
-
+var requested_items : Array[Dictionary] = []
 func _ready() -> void:
 	%StockMenuContainer.stock_dragging.connect(drag_item)
 	purchase_receipt.make_offer.connect(sales_attempt)
 	purchase_receipt.finalize_purchase.connect(finalize_purchase)
 	purchase_receipt.counteroffer.connect(NPC_haggle)
+
 	fill_NPC_queue()
 	store_room.floor_and_ceiling_size(StoreInfo.store_floor_size())
 	set_counter()
 	set_furniture()
+	
 	%StockMenuContainer.closing_menu.connect(inventory_menu_is_open)
 	
 	dialog_bubble.dialogue_label.started_typing.connect(talkinganimate.bind(true))
@@ -97,7 +99,6 @@ func NPC_speak(dialogueChoice:String,cueSelect:String = "NA")->void:
 		cue = cueSelect
 	DialogueManager.show_dialogue_balloon_scene(dialog_bubble,dialog["resource"],cue,[{"bubble" = dialog_bubble}])
 	#DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,"test",[{"bubble" = dialog_bubble}])
-
 func animate_NPC(bodypart:String,anim:String)->void:
 	shopper_1.body_anim(bodypart,anim)
 func talkinganimate(on:bool)->void:
@@ -109,7 +110,6 @@ func _on_ledgerbutton_pressed() -> void:
 	if !inventory_menu_open and !inventory_menu_locked:
 		inventory_menu_open = true
 		%StockMenuContainer.activate_menu()
-
 func prefs(character:String, typeofpref:String, numberofprefs:int = 0, in_dialogue:bool = true)->String:
 	var sentence : String = ""
 	var tagslooking : Array = NPCManager.get_NPC(character).get_preference_tags(typeofpref)
@@ -142,7 +142,7 @@ func NPC_leave()->void:
 func queue_dialogue(dialog:String)->void:
 	queued_dialogue = dialog
 	print("Queued dialogue: ", dialog)
-	
+
 ## --------- Queue Manager
 func fill_NPC_queue()->void:
 	NPC_queue = ScheduleManager.player_shop_visitors()
@@ -168,14 +168,15 @@ func set_NPC(npc:NPC,shopperNO:int = 1)->void:
 	var tween : Tween = create_tween()
 	tween.tween_property(shopper_1, "modulate:a", 1.0,0.5)
 	await tween.finished
-	char_dialog = npc.get_dialogue()
+	#char_dialog = npc.get_dialogue()
 	#print("NPC: ", npc.get_ID())
 	#print("Dialogue: ", char_dialog)
 	current_NPC = npc
+	get_requests()
 	remaining_patience = current_NPC.get_stat("Patience")
 	purchase_receipt.set_NPC_budget(current_NPC.get_money_held())
 	if StateManager.has_met(current_NPC.get_ID()):
-		NPC_speak("sup")
+		NPC_speak("shopping","greeting")
 	else:
 		NPC_speak("firstmeeting")
 	#DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,"sup",[{"bubble" = dialog_bubble}])
@@ -189,6 +190,40 @@ func end_conversation()->void:
 ##---- Sales Management
 func start_sale()->void:
 	purchase_receipt.show()
+func get_requests() -> void:
+	var npc_needs: Dictionary = current_NPC.get_needs()
+	for need in npc_needs.keys():
+		if npc_needs[need] >= 0.9:
+			if need == "weapon":
+				set_request("type", "weapon")
+				print("Weapon request added: ", requested_items[-1])
+			elif need.ends_with("_armor"):
+				set_request("type", "armor")
+				requested_items[-1]["subtype"] = need
+				print("Armor request added: ", requested_items[-1])
+func has_request(item_type: String) -> bool:
+	for request in requested_items:
+		if request["type"] == item_type:
+			return true
+	return false
+func set_request(requestType: String, request: String) -> void:
+	var new_request: Dictionary = {
+		"type": "",
+		"subtype": "",
+		"tags": []
+	}
+
+	if requestType == "type":
+		new_request["type"] = request
+	elif requestType == "subtype":
+		new_request["subtype"] = request
+	else:
+		print("Wrong request type")
+		return
+	requested_items.append(new_request)
+func specific_requests()->String:
+	return ""
+
 func sales_attempt()->void:
 	inventory_menu_locked = true
 	var items_and_prices : Dictionary[Item, Vector3] = purchase_receipt.get_items_and_prices()
@@ -467,7 +502,6 @@ func finalize_purchase(success:bool=true)->void:
 	await DialogueManager.dialogue_ended
 	NPC_leave()
 	clean_up_purchase()
-	
 func place_item_on_counter(item:Item)->void:
 	var new_node : Sprite2D = ScenePaths.ITEM_NODE_2D.instantiate()
 	new_node.assign_item(item)

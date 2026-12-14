@@ -15,6 +15,6 @@ item_name = "Iron Long Sword"
 item_type = 1
 est_value = Vector3i(0, 2, 0)
 true_value = Vector3i(0, 2, 0)
-tags = Array[String](["practical", "traditional", "modest"])
+tags = Array[String](["sword", "practical", "traditional", "modest"])
 item_image = ExtResource("1_844ja")
 item_ID = "longsword_iron"

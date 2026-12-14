@@ -26,7 +26,6 @@ shape = SubResource("RectangleShape2D_cfhek")
 
 [node name="PriceTag" type="PanelContainer" parent="." unique_id=365700886]
 unique_name_in_owner = true
-visible = false
 texture_filter = 1
 custom_minimum_size = Vector2(150, 0)
 offset_left = -105.0

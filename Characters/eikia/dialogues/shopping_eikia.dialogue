@@ -1,5 +1,11 @@
 import "res://Characters/_Player/dialogues/PlayerDialog.dialogue" as player
 
+
+~ greeting
+Eikia: The Great Mycellium blesses you.
+Eikia: I need to resupply for the battles ahead.
+Eikia: Anything you can supply.
+$> game.start_sale()
 ~ counteroffer
 $> charbody.expression("frown","default","default","default")
 $> game.await_player_input(true)
@@ -25,6 +31,10 @@ $> charbody.expression("smile","default","default","default")
 $> charbody.expression("frown","default","raised","default")
 % Eikia: It is unfortunate we could not find an agreement. Goodbye.
 %% Eikia: Since we cannot agree, I will leave. May the Great Mycellium watch over us.
+=> END
+
+~ missingrequest
+%% Eikia: Are you unable to fulfil my request?
 => END
 
 ~ partialacceptance

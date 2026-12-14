@@ -1,0 +1,68 @@
+#COMMANDS USED
+# Char Animation:  $> charbody.expression("frown","default","default","default")
+# Make Bubble Stay:  $> game.await_player_input(true)
+# Move Bubble Speaker:   $> bubble.change_speaker("player/NPC")
+# Player Dialogue:
+#	match personality:
+#		when "boisterous":
+#			{{player_name}}: 
+#		when "shy":
+#			{{player_name}}: 
+#		when "bubbly":
+#			{{player_name}}: 
+#		when "formal":
+#			{{player_name}}: 
+#		else:
+#			{{player_name}}: 
+
+
+#SHOPPING TEXTBODY
+
+import "res://Characters/_Player/dialogues/PlayerDialog.dialogue" as player
+~ greeting
+Alric: Hey! Looking to buy, today.
+if game.has_request("weapon")
+	Alric: I specifically need a weapon, mine isn't in great shape.
+$> game.start_sale()
+=> END
+~ counteroffer
+$> charbody.expression("smile","default","default","default")
+$> game.await_player_input(true)
+% Alric: How about this instead?
+% Alric: I'd be willing to pay this.
+=> END
+~ dislike
+$> charbody.expression("frown","angry","raised","default")
+% Alric: Not the biggest fan of that.
+%% Alric: That's not my style.
+=> END
+~ completepurchase
+$> charbody.expression("smile","default","default","default")
+% Alric: Alright, thanks! That's all I needed.
+%% Alric: Glad we could reach an agreement. Appreciated!
+=> END
+~ incompletepurchase
+$> charbody.expression("frown","default","raised","default")
+% Alric: That's the nature of adventuring: sometimes you don't get what you want.
+%% Alric: Eh, it's fine. I'll find what I need somewhere.
+=> END
+~ missingrequest
+$> charbody.expression("frown","sarcastic","default","raised")
+% Alric: Oh, do you not have what I need?
+% Alric: I had something specific in mind. Do you have any?
+=> END
+~ partialacceptance
+$> charbody.expression("smile","sad","default","raised")
+% Alric: I only have enough for some of this.
+% Alric: I'm gonna prioritize what I need.
+=> END
+~ finaloffer
+$> charbody.expression("smile","angry","raised","raised")
+% Alric: You drive a hard bargain, but this is where I'm gonna have to draw the line.
+% Alric: Final offer! Take it or leave it.
+=> END
+~ refusal
+$> charbody.expression("frown","sarcastic_side","default","default")
+% Alric: Uhh nah.
+% Alric: That doesn't really work for me.
+=> END
