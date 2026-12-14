@@ -71,7 +71,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.5034891, 0.32069993, 0.073178716, 1)
 theme_override_fonts/font = ExtResource("3_vrsud")
 theme_override_font_sizes/font_size = 16
-text = "Highest Val. 1g2s3c"
+text = "Highest Val. Sold "
 
 [node name="tags" type="Label" parent="PriceTag/VBoxContainer" unique_id=993115672]
 unique_name_in_owner = true
@@ -79,7 +79,6 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.5034891, 0.32069993, 0.073178716, 1)
 theme_override_fonts/font = ExtResource("3_vrsud")
 theme_override_font_sizes/font_size = 17
-text = "Tag1,tag2,tag3"
 
 [connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]

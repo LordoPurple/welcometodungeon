@@ -21,7 +21,6 @@ enum itemType {furniture, weapon, armor}
 @export var item_image : Texture2D
 @export var item_ID : String
 @export var item_3D_model : PackedScene
-var highest_sold : int = 0
 ## Return values
 func get_item_tags()->Array[String]:
 	return tags

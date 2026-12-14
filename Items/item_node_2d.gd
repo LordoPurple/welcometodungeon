@@ -20,13 +20,16 @@ func assign_item(item:Item)->void:
 	collider.shape = RectangleShape2D.new()
 	collider.shape.size = self.texture.get_size() - Vector2(10,10)
 	%ItemName.text = item_representing.get_item_name()
-	%Category.text = str(item.get_item_type())
+	%Category.text = str(item.get_item_type()).capitalize()
 	if item.get_item_type() == "weapon":
-		%Category.text += str("(" + item.get_weapon_type() + ")")
+		%Category.text += str(" (" + item.get_weapon_type().capitalize() + ")")
 	elif item.get_item_type() == "armor":
-		%Category.text += str("(" + item.slot_worn() + ")")
+		%Category.text += str(" (" + item.slot_worn().capitalize() + ")")
 	var item_est_value : Dictionary = item.estimate_value()
 	%EstValue.text += str(ItemRegistry.convert_to_string(item_est_value["min"])) + " - " + str(ItemRegistry.convert_to_string(item_est_value["max"]))
+	%HighestSold. text += str(ItemRegistry.convert_to_string(PlayerManager.highest_sold_value(item)))
+	for tag in item.get_item_tags():
+		%tags.text += tag + "  "
 func show_pricetag(on : bool)->void:
 	if on:
 		%PriceTag.show()

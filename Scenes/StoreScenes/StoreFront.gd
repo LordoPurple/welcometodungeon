@@ -438,6 +438,8 @@ func finalize_purchase(success:bool=true)->void:
 		accepted_items[item] = haggling_items[item]
 	haggling_items.clear()
 	for item in accepted_items.keys():
+		PlayerManager.highest_sold_value(item,accepted_items[item])
+		print(PlayerManager.highest_sold_value(item))
 		current_NPC.add_to_inventory(item)
 		
 		#Add to relationship with player if items have "Likes" tag matches
