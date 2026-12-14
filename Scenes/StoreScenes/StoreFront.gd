@@ -9,6 +9,7 @@ const SPOTFINDER = preload("uid://bp2yl5wed2yj7")
 @onready var player_cam = %PlayerView
 @onready var shopper_1: Sprite2D = %Shopper1
 @onready var inventory_menu_open : bool = false
+@onready var inventory_menu_locked : bool = false
 @onready var NPC_queue : Array[NPC]
 @onready var current_queue_number : int = 0
 @onready var current_NPC : NPC
@@ -105,7 +106,7 @@ func talkinganimate(on:bool)->void:
 	else:
 		animate_NPC("head","default")
 func _on_ledgerbutton_pressed() -> void:
-	if !inventory_menu_open:
+	if !inventory_menu_open and !inventory_menu_locked:
 		inventory_menu_open = true
 		%StockMenuContainer.activate_menu()
 
@@ -184,14 +185,16 @@ func end_conversation()->void:
 	await tween.finished
 	await get_tree().create_timer(1).timeout
 	continue_queue()
+
 ##---- Sales Management
 func start_sale()->void:
 	purchase_receipt.show()
 func sales_attempt()->void:
+	inventory_menu_locked = true
 	var items_and_prices : Dictionary[Item, Vector3] = purchase_receipt.get_items_and_prices()
 	var remaining_money: int = ItemRegistry.convert_to_copper(current_NPC.get_money_held())
 	var items_by_need : Array[Dictionary] = []
-	
+	var disliked_item : bool = false
 	#Checks how much we're breaking NPCs budget
 	var total_asking_price: int = 0
 	for price in items_and_prices.values():
@@ -220,6 +223,11 @@ func sales_attempt()->void:
 		var item: Item = entry["item"]
 		var preference_result: String = check_item_preferences(item)
 
+		if preference_result == "disliked":
+			refused_items.append(item)
+			disliked_item = true
+			continue
+			
 		if preference_result == "refused":
 			refused_items.append(item)
 			continue
@@ -240,15 +248,44 @@ func sales_attempt()->void:
 
 			"refused":
 				refused_items.append(item)
+			
+	##reduces patience for each rejected item
+	var refused_count: int = refused_items.size()
+	var patience_loss: int = 0
+
+	for item in range(refused_count):
+		if item == 0:
+			continue
+		elif item == 1:
+			patience_loss += 1
+		elif item <= 3:
+			patience_loss += 2
+		else:
+			patience_loss += 3
+
+	remaining_patience = maxi(0, remaining_patience - patience_loss)
+
+	print("Refused items: ", refused_count)
+	print("Patience lost from refusals: ", patience_loss)
+	print("Remaining patience: ", remaining_patience)
 	if haggling_items.size() > 0:
+		if refused_items.size() > 0:
+			if disliked_item:
+				purchase_receipt.refuse_items(refused_items)
+				NPC_speak("shopping","dislike")
+				await DialogueManager.dialogue_ended
 		NPC_haggle()
 	elif accepted_items.size() > 0 and refused_items.size() > 0:
 		NPC_speak("shopping","partialacceptance")
-		NPC_haggle()
+		if disliked_item:
+			purchase_receipt.refuse_items(refused_items)
+			NPC_speak("shopping","dislike")
+			await DialogueManager.dialogue_ended
+		finalize_purchase()
 	elif accepted_items.size() > 0:
 		finalize_purchase()
 	else:
-		NPC_speak("shopping","refusal")
+		finalize_purchase(false)
 func calculate_cost_willingness(item:Item):
 	var true_value: int = ItemRegistry.convert_to_copper(item.get_true_value())
 	var NPC_wealth : float = float(ItemRegistry.convert_to_copper(current_NPC.get_money_held())) / true_value
@@ -380,24 +417,22 @@ func check_item_preferences(item: Item) -> String:
 		if current_NPC.get_likes().has(tag):
 			matching_likes += 1
 
-	if matching_dislikes >= 2:
-		return "refused"
-
-	if matching_dislikes == 1:
-		willingness_to_buy[item] = roundi(willingness_to_buy[item] * 0.8)
-		NPC_speak("shopping","dislike")
+	if matching_dislikes >= 1:
+		return "disliked"
 
 	if matching_likes > 0:
 		willingness_to_buy[item] = roundi(willingness_to_buy[item] * 1.1)
 
 	return "accepted"
-func finalize_purchase()->void:
+func finalize_purchase(success:bool=true)->void:
 	await_player_input(false)
 	purchase_receipt.hide()
 	if queued_dialogue == "":
-		NPC_speak("shopping","completepurchase")
+		if success:
+			NPC_speak("shopping","completepurchase")
+		else:
+			NPC_speak("shopping","incompletepurchase")
 	else:
-		print("SHOULD be doing the ELSE")
 		NPC_speak(queued_dialogue)
 	for item in haggling_items.keys():
 		accepted_items[item] = haggling_items[item]
@@ -450,6 +485,7 @@ func clean_up_purchase()->void:
 	haggling_items.clear()
 	refused_items.clear()
 	willingness_to_buy.clear()
+	inventory_menu_locked = false
 ##---------- Inputs
 func _input(event):
 	if event is InputEventMouseButton:

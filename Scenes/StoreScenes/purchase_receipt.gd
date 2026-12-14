@@ -83,6 +83,9 @@ func adjust_values(item_and_values:Dictionary,npc_haggling:bool = false)->void:
 	for item in item_and_values.keys():
 		item_tag_connections[item].set_value(ItemRegistry.convert_to_gold(item_and_values[item]),npc_haggling)
 	get_total()
+func refuse_items(refused_items:Array) ->void:
+	for item in refused_items:
+		item_tag_connections[item].scratch()
 func NPC_haggle(accepted_items:Dictionary,haggling_items:Dictionary,refused_items:Array)->void:
 	NPC_offer = true
 	adjust_values(haggling_items,true)

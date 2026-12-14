@@ -1,9 +1,12 @@
 extends Item
 class_name Weapon
 
+
 @export var durability : int
 @export var max_durability : int
 @export var classes : Array[usable_classes]
+@export var weapon_type : weaponTypes
+enum weaponTypes {sword,hammer,axe,bow,crossbow,gun,}
 enum usable_classes {bard,cleric,paladin,ranger,rogue,warrior,warlock,wizard}
 var bard : String = "bard"
 var cleric : String = "cleric"
@@ -38,6 +41,8 @@ func damage_types()->Array[String]:
 	for type in weap_damage_type:
 		damage_types.append(damageType.keys()[type])
 	return damage_types
+func get_weapon_type()->String:
+	return weaponTypes.keys()[weapon_type]
 func get_durability()->int:
 	return durability
 func get_max_durability()->int:

@@ -138,10 +138,14 @@ Eikia: Do you have any weapons for a paladin of the Great Mycellium?
 			else:
 				{{player_name}}: No. They're nice.
 		$> charbody.change_relationship("player",1)
+		$> charbody.expression("smile","sad_side","default","raised")
 		$> bubble.change_speaker("NPC")
 		Eikia: Thank you. It's not often my... flora, receives compliments.
+		$> charbody.expression("smile","sad_closed","default","raised")
 		Eikia: The works of the Great Mycellium are beautiful, and at times, awe-inspiring.
+		$> charbody.expression("smile","raised","default","default")
 		Eikia: I'm proud to bear his mark. I appreciate your respect for it.
+		$> charbody.expression("smile","raised","default","raised")
 		Eikia: But now, back to our business!
 - "Great Mycellium"? [if not locals.asked_bout_mycellium /]
 	$> locals.asked_bout_mycellium = true
@@ -160,10 +164,14 @@ Eikia: Do you have any weapons for a paladin of the Great Mycellium?
 	$> bubble.change_speaker("NPC")
 	$> charbody.expression("smile","raised","default","raised")
 	Eikia: Ah, his existence is a complicated one to explain. But he is my god. He goes by several names.
+	$> charbody.expression("smile","default_side","raised","default")
 	Eikia: He is Arbiter of the Fungril Network, the Spore Kepper, the Inevitable One -
-	Eikia: But the Great Mycellium suits for most of his followers.
+	$> charbody.expression("smile","default","default","default")
+	Eikia: But "the Great Mycellium" suits for most of his followers.
 	Eikia: He connects us and gives us all brotherhood and purpose, and bids us do great tasks so that one day all of us may be under his cap.
+	$> charbody.expression("smile","raised","raised","raised")
 	Eikia: You could join us, if you'd like! I will warn you, though - you must be certain you are ready. 
+	$> charbody.expression("default","default","default","raised")
 	Eikia: Your individuality will cease - you will be brought into his Great Network, and share your thoughts with all who are connected.
 	Eikia: You will be part of something greater, but yourself as you know it will no longer be.
 	- Yes (Relationship {{charbody.char_resource.get_relationship("player")}}) [if charbody.char_resource.get_relationship("player") >= 50 /]
@@ -183,19 +191,26 @@ Eikia: Do you have any weapons for a paladin of the Great Mycellium?
 			else:
 				{{player_name}}: No.
 		$> bubble.change_speaker("NPC")
+		$> charbody.expression("frown","closed","default","default")
 		Eikia: I understand. It is a great commitment, not to be taken lightly.
+		$> charbody.expression("frown","default","default","default")
 		Eikia: Maybe one day you will be ready.
+		$> charbody.expression("smile","default","default","raised")
 		Eikia: In the meantime, if we could return to the business at hand.
 		=> _01
 => _01
 
 ~ _1
+$> charbody.expression("frown","default","default","raised")
 Eikia: I thank you for your assistance.
 Eikia: My god bade me explore your city's dungeon, so I shall be doing so when I am through here.
 if not locals.insulted_mushrooms 
+	$> charbody.expression("smile","raised","raised","raised")
 	Eikia: Your company has been pleasant and your services helpful! 
 else
-	Eikia: Though you insulted me a bit, I still appreciate your straightforward manner.
-Eikia: I shall return should I need more from you.
+	$> charbody.expression("frown","angry","raised","default")
+	Eikia: Despite your insult to me, and by proxy insult to my god,
+$> charbody.expression("frown","default","default","raised")
+Eikia: I shall return should I need supplies from you.
 Eikia: Until then, goodbye, and may the Great Mycellium watch over us.
 => END

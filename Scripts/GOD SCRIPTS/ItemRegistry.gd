@@ -33,6 +33,27 @@ func convert_to_gold(total_copper:int)->Vector3:
 	silver = (total_copper % 100) / 10
 	copper = total_copper % 10
 	return Vector3(gold,silver,copper)
+func convert_to_string(total_copper:int) -> String:
+	var gold : int
+	var silver : int
+	var copper : int
+	gold = total_copper / 100
+	silver = (total_copper % 100) / 10
+	copper = total_copper % 10
+	var moneystring : String = ""
+	if gold > 0:
+		moneystring += str(gold) + "g"
+	if silver > 0:
+		if gold > 0:
+			moneystring += ","
+		moneystring += str(silver) + "s"
+	if copper > 0:
+		if gold > 0 or silver > 0:
+			moneystring += ","
+		moneystring += str(copper) + "c"
+	if gold == 0 and silver == 0 and copper == 0:
+		moneystring = "0c"
+	return moneystring
 func get_item(itemname:String)->Resource:
 	return get(itemname)
 	#match itemname:

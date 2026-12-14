@@ -8,6 +8,7 @@ var stats : Dictionary[String,int] = {
 	"wisdom" : 1,
 	"charisma" : 1
 }
+var item_estimates : Dictionary
 func set_player_dialogue(dialogueNeeded: String)->void:
 	return 
 var player_dialogue_path = "res://Characters/_Player/PlayerDialog.dialogue"

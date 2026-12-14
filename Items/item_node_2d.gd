@@ -19,16 +19,29 @@ func assign_item(item:Item)->void:
 	self.texture = item.get_item_image()
 	collider.shape = RectangleShape2D.new()
 	collider.shape.size = self.texture.get_size() - Vector2(10,10)
-
+	%ItemName.text = item_representing.get_item_name()
+	%Category.text = str(item.get_item_type())
+	if item.get_item_type() == "weapon":
+		%Category.text += str("(" + item.get_weapon_type() + ")")
+	elif item.get_item_type() == "armor":
+		%Category.text += str("(" + item.slot_worn() + ")")
+	var item_est_value : Dictionary = item.estimate_value()
+	%EstValue.text += str(ItemRegistry.convert_to_string(item_est_value["min"])) + " - " + str(ItemRegistry.convert_to_string(item_est_value["max"]))
+func show_pricetag(on : bool)->void:
+	if on:
+		%PriceTag.show()
+	else:
+		%PriceTag.hide()
 func get_item()->Item:
 	return item_representing
 func _on_area_2d_mouse_entered() -> void:
+	show_pricetag(true)
 	mouse_inside = true
 	#print("mouse inside")
 func _on_area_2d_mouse_exited() -> void:
 	mouse_inside = false
 	#print("mouse outside")
-	
+	show_pricetag(false)
 
 
 func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:

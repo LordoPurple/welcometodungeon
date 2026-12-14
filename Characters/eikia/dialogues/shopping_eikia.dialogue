@@ -1,18 +1,28 @@
 import "res://Characters/_Player/dialogues/PlayerDialog.dialogue" as player
 
 ~ counteroffer
+$> charbody.expression("frown","default","default","default")
 $> game.await_player_input(true)
 % Eikia: I must be more frugal. How about this, instead?
 % Eikia: I have a counteroffer.
 % Eikia: I need this money for my continued service to the Great Mycellium. Here is my counteroffer.
 => END
 
+~ dislike
+$> charbody.expression("frown","angry","raised","default")
+% Eikia: That is not something I'd use.
+% Eikia: That doesn't befit a paladin of the Great Mycellium.
+% Eikia: I don't think I'll take that.
+=> END
+
 ~ completepurchase
-% Eikia: Thanks. Good doing business.
-% Eikia: Cool. May the Great Mycellium watch over you.
+$> charbody.expression("smile","default","default","default")
+% Eikia: Thank you. Good doing business.
+% Eikia: Thank you. May the Great Mycellium watch over you.
 % Eikia: That works for me. Thanks.
 => END
 ~ incompletepurchase
+$> charbody.expression("frown","default","raised","default")
 % Eikia: It is unfortunate we could not find an agreement. Goodbye.
 %% Eikia: Since we cannot agree, I will leave. May the Great Mycellium watch over us.
 => END
@@ -20,12 +30,13 @@ $> game.await_player_input(true)
 ~ partialacceptance
 $> game.await_player_input(true)
 % Eikia: I just need this, really.
-% Eikia: The Great Mycellium just needs me to have this. You can keep the other stuff.
+% Eikia: The Great Mycellium just needs me to have this. You can keep the rest.
 => END
 ~ finaloffer
+$> game.await_player_input(true)
 % Eikia: I tire of this. This is my final offer.
 % Eikia: I'm being more than generous. This is my final offer.
 => END
 ~ refusal
 Eikia: No.
-=>END
+=> END

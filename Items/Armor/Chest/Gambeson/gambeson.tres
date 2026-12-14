@@ -17,6 +17,7 @@ item_name = "Gambeson"
 item_type = 2
 est_value = Vector3i(0, 2, 0)
 true_value = Vector3i(0, 2, 0)
+tags = Array[String](["modern"])
 item_image = ExtResource("1_bqpe2")
 item_ID = "gambeson"
 metadata/_custom_type_script = "uid://cysqsj5xlbm1e"

@@ -13,7 +13,9 @@ signal price_changed
 func set_item(item:Item)->void:
 	item_being_sold = item
 	%ItemName.text = item.get_item_name()
-	set_value(item.get_est_value())
+	var val_estimate_range : Dictionary = item.estimate_value()
+
+	set_value(ItemRegistry.convert_to_gold(roundi((val_estimate_range["min"] + val_estimate_range["max"]) / 2.0)))
 
 
 func set_value(value:Vector3i,is_haggle_value : bool = false)->void:

@@ -21,6 +21,7 @@ enum itemType {furniture, weapon, armor}
 @export var item_image : Texture2D
 @export var item_ID : String
 @export var item_3D_model : PackedScene
+var highest_sold : int = 0
 ## Return values
 func get_item_tags()->Array[String]:
 	return tags
@@ -45,3 +46,27 @@ func get_true_value()->Vector3i:
 ## Set Values
 func assign_name(newname : String)->void:
 	item_name = newname
+
+func estimate_value() -> Dictionary:
+	var item : Item = self
+	var current_estimates : Dictionary = PlayerManager.item_estimates
+	var smarts : int = PlayerManager.stats["intelligence"]
+	if not current_estimates.has(item.get_item_ID()):
+		current_estimates[item.get_item_ID()] = {
+			"min_modifier": randf_range(0.1, 0.3),
+			"max_modifier": randf_range(3.0, 5.0)
+		}
+
+	var true_value: int = ItemRegistry.convert_to_copper(item.get_true_value())
+
+	var modifiers: Dictionary = current_estimates[item.get_item_ID()]
+
+	var smarts_factor: float = (5.0 - clampf(float(smarts), 0.0, 5.0)) / 5.0
+
+	var estimated_min: int = roundi(lerpf(1.0, modifiers["min_modifier"], smarts_factor) * true_value)
+	var estimated_max: int = roundi(lerpf(1.0, modifiers["max_modifier"], smarts_factor) * true_value)
+
+	return {
+		"min": estimated_min,
+		"max": estimated_max
+	}
