@@ -1,10 +1,12 @@
+PanelContainer
+Control
+AnimationPlayer
+PopupPanel
 VBoxContainer
 Label
 HBoxContainer
 RichTextLabel
-PanelContainer
 Popup
-AnimationPlayer
 Sprite2D
 MarginContainer
 TextureButton

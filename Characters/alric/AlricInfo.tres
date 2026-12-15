@@ -36,15 +36,8 @@ preferred_weapons = Array[String](["sword", "axe"])
 preferred_handling = 1
 preferred_armor = Array[String](["medium", "shield"])
 abilities = Array[String](["leadership"])
-likes = Array[String](["green", "yellow", "heroic", "practical"])
+likes = Array[String](["heroic", "practical"])
 dislikes = Array[String](["risque", "natural", "dainty", "modern"])
-needs = Dictionary[String, float]({
-"chest_armor": 1.0,
-"feet_armor": 0.0,
-"head_armor": 1.0,
-"legs_armor": 0.0,
-"weapon": 1.0
-})
 stats = Dictionary[String, int]({
 "Damage": 0,
 "Defense": 0,

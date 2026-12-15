@@ -113,6 +113,8 @@ func char_name()->String:
 	return character_name
 func get_money_held()->Vector3i:
 	return money_on_hand
+func get_race()->String:
+	return species
 func get_stat(stat_name: String) -> int:
 	return stats.get(stat_name, 0)
 func get_needs()->Dictionary:
@@ -184,10 +186,16 @@ func get_relationship(charname:String)->int:
 	return relationships[charname]
 func get_equipped_armor(body_slot:String)->Armor:
 	return equipped_armor.get(body_slot, null)
-func get_likes()->Array[String]:
-	return likes
-func get_dislikes()->Array[String]:
-	return dislikes
+func get_likes(revealed : String = "")->Array[String]:
+	if revealed == "revealed":
+		return revealed_likes
+	else:
+		return likes
+func get_dislikes(revealed : String = "")->Array[String]:
+	if revealed == "revealed":
+		return revealed_dislikes
+	else:
+		return dislikes
 #endregion
 func check_needs()->void:
 	#Item need = percentage they need it (scale of 0 to 1)

@@ -47,6 +47,8 @@ func body_anim(bodypart:String,anim:String)->void:
 			if anim == "down":
 				mood_indicator.play("relationshipdown")
 func change_relationship(charName: String, amount:int)->void:
+	if amount == 0:
+		return
 	if amount > 0:
 		body_anim("relationship","up")
 	if amount < 0:
@@ -79,3 +81,29 @@ func set_NPC_to_model(charName:String)->void:
 		held.position = char_resource.get_position("held")
 		held.rotation = char_resource.get_held_rotation()
 		held.scale = char_resource.get_held_scale()
+func clear_NPC_model() -> void:
+	helm.texture = null
+	helm.position = Vector2.ZERO
+
+	head.texture = null
+	head.position = Vector2.ZERO
+
+	eyes.texture = null
+	eyes.position = Vector2.ZERO
+
+	body.texture = null
+	body.position = Vector2.ZERO
+
+	left_arm.texture = null
+	left_arm.position = Vector2.ZERO
+
+	right_arm.texture = null
+	right_arm.position = Vector2.ZERO
+
+	legs.texture = null
+
+	held.texture = null
+	held.position = Vector2.ZERO
+	held.rotation = 0.0
+	held.scale = Vector2.ONE
+	

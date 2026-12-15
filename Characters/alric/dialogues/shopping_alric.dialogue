@@ -54,6 +54,10 @@ $> charbody.expression("frown","angry","raised","default")
 $> charbody.expression("smile","default","default","default")
 % Alric: Alright, thanks! That's all I needed.
 % Alric: Glad we could reach an agreement. Appreciated!
+if game.tags_satisfied() > 0
+	$> charbody.change_relationship("player",tags_satisfied())
+	Alric: Oh wow, you even got the style I wanted! Awesome!
+	
 => END
 ~ incompletepurchase
 $> charbody.expression("frown","default","raised","default")

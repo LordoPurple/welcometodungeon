@@ -1,0 +1,304 @@
+[gd_scene format=3 uid="uid://cghtd20i7v0pm"]
+
+[ext_resource type="Script" uid="uid://iaitbwd4rnfd" path="res://Scenes/StoreScenes/shopper_info.gd" id="1_sk1pb"]
+[ext_resource type="Texture2D" uid="uid://chvx1drtmlw0d" path="res://Art/Menus/requestform.png" id="2_84iyu"]
+[ext_resource type="FontFile" uid="uid://l6s5gcxt3q72" path="res://Fonts/alagard.ttf" id="3_w6usm"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p1olm"]
+texture = ExtResource("2_84iyu")
+texture_margin_left = 24.0
+texture_margin_top = 21.0
+texture_margin_right = 6.0
+texture_margin_bottom = 25.0
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 0, 256, 221)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_maa2d"]
+texture = ExtResource("2_84iyu")
+texture_margin_left = 24.0
+texture_margin_top = 21.0
+texture_margin_right = 6.0
+texture_margin_bottom = 25.0
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 0, 256, 221)
+
+[node name="ShopperInfo" type="Control" unique_id=1808925742]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_sk1pb")
+
+[node name="CharFormHor" type="PanelContainer" parent="." unique_id=161290935]
+unique_name_in_owner = true
+visible = false
+custom_maximum_size = Vector2(413, -1)
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 417.0
+offset_bottom = 109.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_p1olm")
+
+[node name="InfoVBox" type="HBoxContainer" parent="CharFormHor" unique_id=506792316]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NameBox" type="VBoxContainer" parent="CharFormHor/InfoVBox" unique_id=1905616792]
+layout_mode = 2
+
+[node name="NameRace" type="VBoxContainer" parent="CharFormHor/InfoVBox/NameBox" unique_id=420868139]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="InfoCharNameH" type="Label" parent="CharFormHor/InfoVBox/NameBox/NameRace" unique_id=1976250191]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_w6usm")
+text = "Char Name"
+
+[node name="RaceClassInfo" type="HBoxContainer" parent="CharFormHor/InfoVBox/NameBox/NameRace" unique_id=592974824]
+layout_mode = 2
+
+[node name="RaceH" type="Label" parent="CharFormHor/InfoVBox/NameBox/NameRace/RaceClassInfo" unique_id=1777657775]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_w6usm")
+theme_override_font_sizes/font_size = 13
+text = "Race"
+
+[node name="ClassH" type="Label" parent="CharFormHor/InfoVBox/NameBox/NameRace/RaceClassInfo" unique_id=912200997]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_w6usm")
+theme_override_font_sizes/font_size = 13
+text = "Class"
+
+[node name="BudgetInfoBox" type="VBoxContainer" parent="CharFormHor/InfoVBox/NameBox" unique_id=1184799241]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="LabelBudget" type="RichTextLabel" parent="CharFormHor/InfoVBox/NameBox/BudgetInfoBox" unique_id=365418379]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.5019608, 0.32156864, 0.07450981, 1)
+theme_override_fonts/normal_font = ExtResource("3_w6usm")
+theme_override_font_sizes/normal_font_size = 11
+bbcode_enabled = true
+text = "[u]Budget: [/u]"
+fit_content = true
+
+[node name="InfoBudgetH" type="Label" parent="CharFormHor/InfoVBox/NameBox/BudgetInfoBox" unique_id=1870984520]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_w6usm")
+theme_override_font_sizes/font_size = 13
+text = "1g, 2s, 3c"
+
+[node name="LikesInfoBox" type="VBoxContainer" parent="CharFormHor/InfoVBox" unique_id=494151872]
+custom_minimum_size = Vector2(64.415, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 1
+
+[node name="LabelLikes" type="RichTextLabel" parent="CharFormHor/InfoVBox/LikesInfoBox" unique_id=1261405293]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.5019608, 0.32156864, 0.07450981, 1)
+theme_override_fonts/normal_font = ExtResource("3_w6usm")
+theme_override_font_sizes/normal_font_size = 11
+bbcode_enabled = true
+text = "[u]Likes:[/u] "
+fit_content = true
+
+[node name="InfoLikesH" type="Label" parent="CharFormHor/InfoVBox/LikesInfoBox" unique_id=1872498421]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_w6usm")
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 2
+
+[node name="DislikesInfoBox" type="VBoxContainer" parent="CharFormHor/InfoVBox" unique_id=1292259136]
+custom_minimum_size = Vector2(70.355, 0)
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="LabelDislikes" type="RichTextLabel" parent="CharFormHor/InfoVBox/DislikesInfoBox" unique_id=1114929346]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.5019608, 0.32156864, 0.07450981, 1)
+theme_override_fonts/normal_font = ExtResource("3_w6usm")
+theme_override_font_sizes/normal_font_size = 11
+bbcode_enabled = true
+text = "[u]Dislikes[/u]"
+fit_content = true
+
+[node name="InfoDislikesH" type="Label" parent="CharFormHor/InfoVBox/DislikesInfoBox" unique_id=460630594]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_w6usm")
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 2
+
+[node name="RequestsBox" type="VBoxContainer" parent="CharFormHor/InfoVBox" unique_id=2090662772]
+custom_minimum_size = Vector2(57.785, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Requests" type="RichTextLabel" parent="CharFormHor/InfoVBox/RequestsBox" unique_id=1059365726]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.5019608, 0.32156864, 0.07450981, 1)
+theme_override_fonts/normal_font = ExtResource("3_w6usm")
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "[u]Requests[/u]"
+fit_content = true
+
+[node name="InfoRequestsH" type="Label" parent="CharFormHor/InfoVBox/RequestsBox" unique_id=220779418]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_w6usm")
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="CharFormVert" type="PanelContainer" parent="." unique_id=1768778641]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(177, 0)
+custom_maximum_size = Vector2(177, -1)
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 181.0
+offset_bottom = 206.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_maa2d")
+
+[node name="InfoVBox" type="VBoxContainer" parent="CharFormVert" unique_id=1732837508]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CharFormVert/InfoVBox" unique_id=1156711184]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="InfoCharNameV" type="Label" parent="CharFormVert/InfoVBox/VBoxContainer2" unique_id=1100610860]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_w6usm")
+text = "Char Name"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CharFormVert/InfoVBox/VBoxContainer2" unique_id=1475546669]
+layout_mode = 2
+
+[node name="RaceV" type="Label" parent="CharFormVert/InfoVBox/VBoxContainer2/HBoxContainer" unique_id=751618598]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_w6usm")
+theme_override_font_sizes/font_size = 13
+
+[node name="ClassV" type="Label" parent="CharFormVert/InfoVBox/VBoxContainer2/HBoxContainer" unique_id=259112624]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_w6usm")
+theme_override_font_sizes/font_size = 13
+
+[node name="BudgetInfoBox" type="VBoxContainer" parent="CharFormVert/InfoVBox" unique_id=1257182886]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="LabelBudget" type="RichTextLabel" parent="CharFormVert/InfoVBox/BudgetInfoBox" unique_id=954128694]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.5019608, 0.32156864, 0.07450981, 1)
+theme_override_fonts/normal_font = ExtResource("3_w6usm")
+theme_override_font_sizes/normal_font_size = 11
+bbcode_enabled = true
+text = "[u]Budget: [/u]"
+fit_content = true
+
+[node name="InfoBudgetV" type="Label" parent="CharFormVert/InfoVBox/BudgetInfoBox" unique_id=1263177592]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_w6usm")
+theme_override_font_sizes/font_size = 13
+text = "1g, 2s, 3c"
+
+[node name="LikesInfoBox" type="VBoxContainer" parent="CharFormVert/InfoVBox" unique_id=1689099952]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="LabelLikes" type="RichTextLabel" parent="CharFormVert/InfoVBox/LikesInfoBox" unique_id=1949287264]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.5019608, 0.32156864, 0.07450981, 1)
+theme_override_fonts/normal_font = ExtResource("3_w6usm")
+theme_override_font_sizes/normal_font_size = 11
+bbcode_enabled = true
+text = "[u]Likes:[/u] "
+fit_content = true
+
+[node name="InfoLikesV" type="Label" parent="CharFormVert/InfoVBox/LikesInfoBox" unique_id=322388216]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_w6usm")
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 2
+
+[node name="DislikesInfoBox" type="VBoxContainer" parent="CharFormVert/InfoVBox" unique_id=932753511]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="LabelDislikes" type="RichTextLabel" parent="CharFormVert/InfoVBox/DislikesInfoBox" unique_id=198892146]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.5019608, 0.32156864, 0.07450981, 1)
+theme_override_fonts/normal_font = ExtResource("3_w6usm")
+theme_override_font_sizes/normal_font_size = 11
+bbcode_enabled = true
+text = "[u]Dislikes[/u]"
+fit_content = true
+
+[node name="InfoDislikesV" type="Label" parent="CharFormVert/InfoVBox/DislikesInfoBox" unique_id=1582450148]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_w6usm")
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CharFormVert/InfoVBox" unique_id=2138437786]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Requests" type="RichTextLabel" parent="CharFormVert/InfoVBox/VBoxContainer" unique_id=1701925969]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.5019608, 0.32156864, 0.07450981, 1)
+theme_override_fonts/normal_font = ExtResource("3_w6usm")
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "[u]Requests[/u]"
+fit_content = true
+
+[node name="InfoRequestsV" type="Label" parent="CharFormVert/InfoVBox/VBoxContainer" unique_id=1899204341]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(177, 0)
+custom_maximum_size = Vector2(177, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_w6usm")
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3

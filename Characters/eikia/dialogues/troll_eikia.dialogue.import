@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cuple15dcbulv"
+path="res://.godot/imported/troll_eikia.dialogue-e5d8757dab9a4a5df156f0dd5b93288f.tres"
+
+[deps]
+
+source_file="res://Characters/eikia/dialogues/troll_eikia.dialogue"
+dest_files=["res://.godot/imported/troll_eikia.dialogue-e5d8757dab9a4a5df156f0dd5b93288f.tres"]
+
+[params]
+
+defaults=true

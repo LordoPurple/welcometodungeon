@@ -7,6 +7,7 @@ var currently_selected_icon : PanelContainer
 signal stock_dragging(item)
 var section_browsing : String = "all"
 var menu_tween : Tween
+signal opening_menu
 signal closing_menu
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -117,12 +118,12 @@ func change_icon(affected_icon:PanelContainer,target_type:String = "stack")->voi
 		
 	return
 func activate_menu() -> void:
-	print("TWEENING, HO")
+	opening_menu.emit()
 	show()
 	menu_tween = create_tween()
 	menu_tween.tween_property(self, "position:y", 206,0.6)
 func deactivate_menu() -> void:
-	print("UNTWEENING GOODBYE")
+	closing_menu.emit()
 	menu_tween = create_tween()
 	menu_tween.tween_property(self, "position:y", 455,0.6)
 	await menu_tween.finished
