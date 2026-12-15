@@ -21,6 +21,8 @@ enum bodyType {all,tiny,small,medium,large}
 #region Preferences
 @export_group("Preferences")
 @export var preferred_weapons: Array[String]
+@export var preferred_handling: weaponhandling
+enum weaponhandling {either,one_handed,two_handed}
 @export var preferred_armor:Array[String]
 @export var abilities:Array[String]
 @export var likes : Array[String]
@@ -128,7 +130,8 @@ func get_preference_tags(type:String)->Array:
 	return preferred_things
 func get_dialogue()->DialogueResource:
 	return dialog
-
+func get_preferred_handling()->String:
+	return weaponhandling.keys()[preferred_handling]
 func get_position(bodypart:String)->Vector2:
 	match bodypart:
 		"hat":

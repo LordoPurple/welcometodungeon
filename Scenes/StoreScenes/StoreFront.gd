@@ -26,6 +26,7 @@ var accepted_items: Dictionary[Item, int] = {}
 var haggling_items: Dictionary[Item, int] = {}
 var refused_items: Array[Item] = []
 var requested_items : Array[Dictionary] = []
+var requested_tags : Array[String] = []
 func _ready() -> void:
 	%StockMenuContainer.stock_dragging.connect(drag_item)
 	purchase_receipt.make_offer.connect(sales_attempt)
@@ -49,8 +50,6 @@ func _process(delta: float) -> void:
 			allow_dropping = true
 		else:
 			allow_dropping = false
-func poop()->void:
-	print("POOPY")
 
 func set_counter()->void:
 	var spot_finder : Node3D = SPOTFINDER.instantiate()
@@ -110,32 +109,7 @@ func _on_ledgerbutton_pressed() -> void:
 	if !inventory_menu_open and !inventory_menu_locked:
 		inventory_menu_open = true
 		%StockMenuContainer.activate_menu()
-func prefs(character:String, typeofpref:String, numberofprefs:int = 0, in_dialogue:bool = true)->String:
-	var sentence : String = ""
-	var tagslooking : Array = NPCManager.get_NPC(character).get_preference_tags(typeofpref)
-	var bbcodestart: String
-	if typeofpref == "weapon" or typeofpref == "likes":
-		bbcodestart = "[color=dark_green]"
-	elif typeofpref == "armor":
-		bbcodestart = "[color=blue]"
-	elif typeofpref == "dislikes":
-		bbcodestart = "[color=red]"
-	for tag in tagslooking:
-		print("Looking at tag: ",tag)
-	## numberofprefs = -1 will return a random tag
-	## numberofprefs = 0 will return all of them
-	if numberofprefs == 0:
-		for i in range(tagslooking.size()):
-			sentence += bbcodestart + tagslooking[i] + "[/color]"
-			if i < tagslooking.size() - 1:
-				if in_dialogue:
-					sentence += " or "
-				else:
-					sentence += " , "
-	if numberofprefs == -1:
-		var randompick : int = randi_range(0,tagslooking.size()-1)
-		sentence += bbcodestart + tagslooking[randompick] + "[/color]"
-	return sentence
+
 func NPC_leave()->void:
 	var tween : Tween = create_tween()
 	tween.tween_property(shopper_1, "modulate:a", 0.0,0.5)
@@ -172,7 +146,7 @@ func set_NPC(npc:NPC,shopperNO:int = 1)->void:
 	#print("NPC: ", npc.get_ID())
 	#print("Dialogue: ", char_dialog)
 	current_NPC = npc
-	get_requests()
+	fill_requests()
 	remaining_patience = current_NPC.get_stat("Patience")
 	purchase_receipt.set_NPC_budget(current_NPC.get_money_held())
 	if StateManager.has_met(current_NPC.get_ID()):
@@ -190,18 +164,39 @@ func end_conversation()->void:
 ##---- Sales Management
 func start_sale()->void:
 	purchase_receipt.show()
-func get_requests() -> void:
+func fill_requests() -> void:
+	#Add specific tag requests
+	var liked_tags: Array = current_NPC.get_likes().duplicate()
+	var tag_chance: float = randf()
+	var tag_count: int = 0
+
+	if tag_chance < 0.6:
+		tag_count = 0
+	elif tag_chance < 0.9:
+		tag_count = 1
+	else:
+		tag_count = 2
+	liked_tags.shuffle()
+	for i in range(mini(tag_count, liked_tags.size())):
+		requested_tags.append(liked_tags[i])
+	#Add specific items and armro from needs
 	var npc_needs: Dictionary = current_NPC.get_needs()
 	for need in npc_needs.keys():
 		if npc_needs[need] >= 0.9:
 			if need == "weapon":
 				set_request("type", "weapon")
+				requested_items[-1]["weapon_type"] = current_NPC.preferred_weapons
+				requested_items[-1]["handling"] = current_NPC.get_preferred_handling()
+				
 				print("Weapon request added: ", requested_items[-1])
 			elif need.ends_with("_armor"):
 				set_request("type", "armor")
 				requested_items[-1]["subtype"] = need
 				print("Armor request added: ", requested_items[-1])
 func has_request(item_type: String) -> bool:
+	if item_type == "tags":
+		return not requested_tags.is_empty()
+
 	for request in requested_items:
 		if request["type"] == item_type:
 			return true
@@ -210,7 +205,8 @@ func set_request(requestType: String, request: String) -> void:
 	var new_request: Dictionary = {
 		"type": "",
 		"subtype": "",
-		"tags": []
+		"weapon_type": [],
+		"handling": ""
 	}
 
 	if requestType == "type":
@@ -223,7 +219,49 @@ func set_request(requestType: String, request: String) -> void:
 	requested_items.append(new_request)
 func specific_requests()->String:
 	return ""
+func requests_satisfied() -> bool:
+	var requested_item_found: bool = false
+	var items_on_counter: Array = %CounterItemHolder.get_children()
+	for request in requested_items:
+		for counteritem in items_on_counter:
+			var item: Item = counteritem.get_item()
+			var item_matches: bool = false
+			if request["type"] == "weapon" and item.get_item_type() == "weapon":
+				var weapon_type_matches: bool = request["weapon_type"].is_empty() or request["weapon_type"].has(counteritem.get_item().get_weapon_type())
+				var handling_matches: bool = request["handling"] == "either" or request["handling"] == counteritem.get_item().weapon_handling()
+				item_matches = weapon_type_matches and handling_matches
+			elif request["type"] == "armor" and item.get_item_type() == "armor":
+				item_matches = request["subtype"] == "" or request["subtype"] == counteritem.get_item().slot_worn() + "_armor"
+			if item_matches:
+				requested_item_found = true
 
+	if !requested_item_found:
+		return false
+
+	return true
+func tags_satisfied() -> Array[String]:
+	var satisfied_tags: Array[String] = []
+	var items_on_counter: Array = %CounterItemHolder.get_children()
+
+	for request in requested_items:
+		for counteritem in items_on_counter:
+			var item: Item = counteritem.get_item()
+			var item_matches: bool = false
+
+			if request["type"] == "weapon" and item.get_item_type() == "weapon":
+				var weapon_type_matches: bool = request["weapon_type"].is_empty() or request["weapon_type"].has(item.get_weapon_type())
+				var handling_matches: bool = request["handling"] == "either" or request["handling"] == item.weapon_handling()
+				item_matches = weapon_type_matches and handling_matches
+
+			elif request["type"] == "armor" and item.get_item_type() == "armor":
+				item_matches = request["subtype"] == "" or request["subtype"] == item.slot_worn() + "_armor"
+
+			if item_matches:
+				for tag in requested_tags:
+					if item.get_item_tags().has(tag) and not satisfied_tags.has(tag):
+						satisfied_tags.append(tag)
+
+	return satisfied_tags
 func sales_attempt()->void:
 	inventory_menu_locked = true
 	var items_and_prices : Dictionary[Item, Vector3] = purchase_receipt.get_items_and_prices()
@@ -256,6 +294,8 @@ func sales_attempt()->void:
 
 	for entry in items_by_need:
 		var item: Item = entry["item"]
+		if not willingness_to_buy.has(item):
+			calculate_cost_willingness(item)
 		var preference_result: String = check_item_preferences(item)
 
 		if preference_result == "disliked":
@@ -266,8 +306,7 @@ func sales_attempt()->void:
 		if preference_result == "refused":
 			refused_items.append(item)
 			continue
-		if not willingness_to_buy.has(item):
-			calculate_cost_willingness(item)
+
 
 		var asking_price: int = ItemRegistry.convert_to_copper(items_and_prices[item])
 		
@@ -531,3 +570,80 @@ func _input(event):
 				place_item_on_counter(item_being_dragged)
 				dragging_item = false
 				drag_preview.queue_free()
+## --------- Dialogue Helpers
+func prefs(character:String, typeofpref:String, numberofprefs:int = 0, in_dialogue:bool = true)->String:
+	var sentence : String = ""
+	var tagslooking : Array = NPCManager.get_NPC(character).get_preference_tags(typeofpref)
+	var bbcodestart: String
+	if typeofpref == "weapon" or typeofpref == "likes":
+		bbcodestart = "[color=dark_green]"
+	elif typeofpref == "armor":
+		bbcodestart = "[color=blue]"
+	elif typeofpref == "dislikes":
+		bbcodestart = "[color=red]"
+	for tag in tagslooking:
+		print("Looking at tag: ",tag)
+	## numberofprefs = -1 will return a random tag
+	## numberofprefs = 0 will return all of them
+	if numberofprefs == 0:
+		for i in range(tagslooking.size()):
+			sentence += bbcodestart + tagslooking[i] + "[/color]"
+			if i < tagslooking.size() - 1:
+				if in_dialogue:
+					sentence += " or "
+				else:
+					sentence += " , "
+	if numberofprefs == -1:
+		var randompick : int = randi_range(0,tagslooking.size()-1)
+		sentence += bbcodestart + tagslooking[randompick] + "[/color]"
+	return sentence
+func get_request_text(item_type: String) -> String:
+	var sentence: String = ""
+	var bbcode: String = ""
+
+	if item_type == "weapon" or item_type == "tags":
+		bbcode = "[color=dark_green]"
+	elif item_type == "armor":
+		bbcode = "[color=blue]"
+
+	if item_type == "tags":
+		var tag_text: Array[String] = []
+		for tag in requested_tags:
+			tag_text.append(bbcode + tag.capitalize() + "[/color]")
+		return " or ".join(tag_text)
+
+	if item_type == "armor":
+		var armor_requests: Array[String] = []
+		for armor_request in requested_items:
+			if armor_request["type"] == "armor":
+				var armor_name: String = armor_request["subtype"].trim_suffix("_armor").replace("_", " ")
+				armor_requests.append(bbcode + armor_name + " armor[/color]")
+		return " and ".join(armor_requests)
+
+	for request in requested_items:
+		if request["type"] != item_type:
+			continue
+
+		match item_type:
+			"weapon":
+				if request["handling"] != "either" and request["handling"] != "":
+					sentence += request["handling"].replace("_", "-") + " "
+
+				if request["weapon_type"].is_empty():
+					sentence += "weapon"
+				else:
+					for i in range(request["weapon_type"].size()):
+						sentence += request["weapon_type"][i]
+						if i < request["weapon_type"].size() - 2:
+							sentence += ", "
+						elif i < request["weapon_type"].size() - 1:
+							sentence += " or "
+
+				sentence = bbcode + sentence + "[/color]"
+
+			_:
+				sentence = item_type.replace("_", " ")
+
+		return sentence
+
+	return ""

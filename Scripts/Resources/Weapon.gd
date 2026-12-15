@@ -8,7 +8,7 @@ class_name Weapon
 @export var weapon_type : weaponTypes
 enum weaponTypes {sword,hammer,axe,bow,crossbow,gun,}
 enum usable_classes {bard,cleric,paladin,ranger,rogue,warrior,warlock,wizard}
-@export var handedness : handsNeeded
+@export var handling: handsNeeded
 enum handsNeeded {one_handed,two_handed}
 @export var damage : int
 @export var weap_damage_type : Array[damageType]
@@ -33,6 +33,8 @@ func damage_types()->Array[String]:
 	return damage_types
 func get_weapon_type()->String:
 	return weaponTypes.keys()[weapon_type]
+func weapon_handling()->String:
+	return handsNeeded.keys()[handling]
 func get_durability()->int:
 	return durability
 func get_max_durability()->int:

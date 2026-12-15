@@ -130,6 +130,7 @@ offset_bottom = 249.0
 
 [node name="CharFormVert" type="PanelContainer" parent="CanvasLayer" unique_id=1005330712]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(177, 0)
 custom_maximum_size = Vector2(177, -1)
 offset_left = 4.0
@@ -144,6 +145,7 @@ theme_override_constants/separation = 6
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/CharFormVert/InfoVBox" unique_id=75994272]
 layout_mode = 2
+theme_override_constants/separation = 0
 
 [node name="InfoCharName" type="Label" parent="CanvasLayer/CharFormVert/InfoVBox/VBoxContainer2" unique_id=878100010]
 layout_mode = 2
@@ -154,11 +156,19 @@ text = "Char Name"
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/CharFormVert/InfoVBox/VBoxContainer2" unique_id=110933175]
 layout_mode = 2
 
-[node name="3" type="Label" parent="CanvasLayer/CharFormVert/InfoVBox/VBoxContainer2/HBoxContainer" unique_id=1178418936]
+[node name="Race" type="Label" parent="CanvasLayer/CharFormVert/InfoVBox/VBoxContainer2/HBoxContainer" unique_id=1178418936]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("14_wynxe")
+theme_override_font_sizes/font_size = 13
+text = "Race"
 
-[node name="R" type="Label" parent="CanvasLayer/CharFormVert/InfoVBox/VBoxContainer2/HBoxContainer" unique_id=240589511]
+[node name="Class" type="Label" parent="CanvasLayer/CharFormVert/InfoVBox/VBoxContainer2/HBoxContainer" unique_id=240589511]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("14_wynxe")
+theme_override_font_sizes/font_size = 13
+text = "Class"
 
 [node name="BudgetInfoBox" type="VBoxContainer" parent="CanvasLayer/CharFormVert/InfoVBox" unique_id=63145196]
 layout_mode = 2
@@ -168,7 +178,7 @@ theme_override_constants/separation = 1
 layout_mode = 2
 theme_override_colors/default_color = Color(0.5019608, 0.32156864, 0.07450981, 1)
 theme_override_fonts/normal_font = ExtResource("14_wynxe")
-theme_override_font_sizes/normal_font_size = 13
+theme_override_font_sizes/normal_font_size = 11
 bbcode_enabled = true
 text = "[u]Budget: [/u]"
 fit_content = true
@@ -177,6 +187,7 @@ fit_content = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("14_wynxe")
+theme_override_font_sizes/font_size = 13
 text = "1g, 2s, 3c"
 
 [node name="LikesInfoBox" type="VBoxContainer" parent="CanvasLayer/CharFormVert/InfoVBox" unique_id=1142608391]
@@ -187,7 +198,7 @@ theme_override_constants/separation = 1
 layout_mode = 2
 theme_override_colors/default_color = Color(0.5019608, 0.32156864, 0.07450981, 1)
 theme_override_fonts/normal_font = ExtResource("14_wynxe")
-theme_override_font_sizes/normal_font_size = 13
+theme_override_font_sizes/normal_font_size = 11
 bbcode_enabled = true
 text = "[u]Likes:[/u] "
 fit_content = true
@@ -196,6 +207,7 @@ fit_content = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("14_wynxe")
+theme_override_font_sizes/font_size = 13
 text = "Modest, Practical, Natural"
 autowrap_mode = 2
 
@@ -207,7 +219,7 @@ theme_override_constants/separation = 1
 layout_mode = 2
 theme_override_colors/default_color = Color(0.5019608, 0.32156864, 0.07450981, 1)
 theme_override_fonts/normal_font = ExtResource("14_wynxe")
-theme_override_font_sizes/normal_font_size = 13
+theme_override_font_sizes/normal_font_size = 11
 bbcode_enabled = true
 text = "[u]Dislikes[/u]"
 fit_content = true
@@ -216,6 +228,7 @@ fit_content = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("14_wynxe")
+theme_override_font_sizes/font_size = 13
 text = "Metal, Modern"
 autowrap_mode = 2
 
@@ -238,52 +251,75 @@ custom_maximum_size = Vector2(177, -1)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("14_wynxe")
+theme_override_font_sizes/font_size = 13
 text = "Sword, Armor, Potions"
 autowrap_mode = 3
 
 [node name="CharFormHor" type="PanelContainer" parent="CanvasLayer" unique_id=1553650720]
 unique_name_in_owner = true
-visible = false
+custom_maximum_size = Vector2(413, -1)
 offset_left = 4.0
 offset_top = 3.0
-offset_right = 373.0
-offset_bottom = 114.0
+offset_right = 417.0
+offset_bottom = 109.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_cfhek")
 
 [node name="InfoVBox" type="HBoxContainer" parent="CanvasLayer/CharFormHor" unique_id=1917916880]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/CharFormHor/InfoVBox" unique_id=896946506]
+[node name="NameBox" type="VBoxContainer" parent="CanvasLayer/CharFormHor/InfoVBox" unique_id=896946506]
 layout_mode = 2
 
-[node name="InfoCharName" type="Label" parent="CanvasLayer/CharFormHor/InfoVBox/VBoxContainer2" unique_id=247655266]
+[node name="NameRace" type="VBoxContainer" parent="CanvasLayer/CharFormHor/InfoVBox/NameBox" unique_id=614583337]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="InfoCharName" type="Label" parent="CanvasLayer/CharFormHor/InfoVBox/NameBox/NameRace" unique_id=247655266]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("14_wynxe")
 text = "Char Name"
 
-[node name="BudgetInfoBox" type="VBoxContainer" parent="CanvasLayer/CharFormHor/InfoVBox/VBoxContainer2" unique_id=1800651882]
+[node name="RaceClassInfo" type="HBoxContainer" parent="CanvasLayer/CharFormHor/InfoVBox/NameBox/NameRace" unique_id=1683009132]
+layout_mode = 2
+
+[node name="Race" type="Label" parent="CanvasLayer/CharFormHor/InfoVBox/NameBox/NameRace/RaceClassInfo" unique_id=171298119]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("14_wynxe")
+theme_override_font_sizes/font_size = 13
+text = "Race"
+
+[node name="Class" type="Label" parent="CanvasLayer/CharFormHor/InfoVBox/NameBox/NameRace/RaceClassInfo" unique_id=1134435137]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("14_wynxe")
+theme_override_font_sizes/font_size = 13
+text = "Class"
+
+[node name="BudgetInfoBox" type="VBoxContainer" parent="CanvasLayer/CharFormHor/InfoVBox/NameBox" unique_id=1800651882]
 layout_mode = 2
 theme_override_constants/separation = 1
 
-[node name="LabelBudget" type="RichTextLabel" parent="CanvasLayer/CharFormHor/InfoVBox/VBoxContainer2/BudgetInfoBox" unique_id=1216759154]
+[node name="LabelBudget" type="RichTextLabel" parent="CanvasLayer/CharFormHor/InfoVBox/NameBox/BudgetInfoBox" unique_id=1216759154]
 layout_mode = 2
 theme_override_colors/default_color = Color(0.5019608, 0.32156864, 0.07450981, 1)
 theme_override_fonts/normal_font = ExtResource("14_wynxe")
-theme_override_font_sizes/normal_font_size = 13
+theme_override_font_sizes/normal_font_size = 11
 bbcode_enabled = true
 text = "[u]Budget: [/u]"
 fit_content = true
 
-[node name="InfoBudget" type="Label" parent="CanvasLayer/CharFormHor/InfoVBox/VBoxContainer2/BudgetInfoBox" unique_id=719693562]
+[node name="InfoBudget" type="Label" parent="CanvasLayer/CharFormHor/InfoVBox/NameBox/BudgetInfoBox" unique_id=719693562]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("14_wynxe")
+theme_override_font_sizes/font_size = 13
 text = "1g, 2s, 3c"
 
 [node name="LikesInfoBox" type="VBoxContainer" parent="CanvasLayer/CharFormHor/InfoVBox" unique_id=1051995372]
-custom_minimum_size = Vector2(80.815, 0)
+custom_minimum_size = Vector2(64.415, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -293,17 +329,17 @@ theme_override_constants/separation = 1
 layout_mode = 2
 theme_override_colors/default_color = Color(0.5019608, 0.32156864, 0.07450981, 1)
 theme_override_fonts/normal_font = ExtResource("14_wynxe")
-theme_override_font_sizes/normal_font_size = 13
+theme_override_font_sizes/normal_font_size = 11
 bbcode_enabled = true
 text = "[u]Likes:[/u] "
 fit_content = true
 
 [node name="InfoLabel" type="Label" parent="CanvasLayer/CharFormHor/InfoVBox/LikesInfoBox" unique_id=1752435745]
-custom_maximum_size = Vector2(80, -1)
+custom_maximum_size = Vector2(70, -1)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("14_wynxe")
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 13
 text = "Modest, Practical, Natural"
 autowrap_mode = 2
 
@@ -316,26 +352,27 @@ theme_override_constants/separation = 1
 layout_mode = 2
 theme_override_colors/default_color = Color(0.5019608, 0.32156864, 0.07450981, 1)
 theme_override_fonts/normal_font = ExtResource("14_wynxe")
-theme_override_font_sizes/normal_font_size = 13
+theme_override_font_sizes/normal_font_size = 11
 bbcode_enabled = true
 text = "[u]Dislikes[/u]"
 fit_content = true
 
 [node name="InfoDislikes" type="Label" parent="CanvasLayer/CharFormHor/InfoVBox/DislikesInfoBox" unique_id=67206946]
-custom_minimum_size = Vector2(80, 0)
+custom_maximum_size = Vector2(70, -1)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("14_wynxe")
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 13
 text = "Metal, Modern"
 autowrap_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/CharFormHor/InfoVBox" unique_id=2077920420]
+[node name="RequestsBox" type="VBoxContainer" parent="CanvasLayer/CharFormHor/InfoVBox" unique_id=2077920420]
 custom_minimum_size = Vector2(57.785, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 1
 
-[node name="Requests" type="RichTextLabel" parent="CanvasLayer/CharFormHor/InfoVBox/VBoxContainer" unique_id=1237064535]
+[node name="Requests" type="RichTextLabel" parent="CanvasLayer/CharFormHor/InfoVBox/RequestsBox" unique_id=1237064535]
 layout_mode = 2
 theme_override_colors/default_color = Color(0.5019608, 0.32156864, 0.07450981, 1)
 theme_override_fonts/normal_font = ExtResource("14_wynxe")
@@ -344,12 +381,12 @@ bbcode_enabled = true
 text = "[u]Requests[/u]"
 fit_content = true
 
-[node name="InfoRequests" type="Label" parent="CanvasLayer/CharFormHor/InfoVBox/VBoxContainer" unique_id=272682336]
-custom_maximum_size = Vector2(80, -1)
+[node name="InfoRequests" type="Label" parent="CanvasLayer/CharFormHor/InfoVBox/RequestsBox" unique_id=272682336]
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("14_wynxe")
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 13
 text = "Sword, Armor, Potions"
 autowrap_mode = 3
 

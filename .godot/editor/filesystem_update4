@@ -1,0 +1,15 @@
+res://Scenes/StoreScenes/StoreFront.tscn
+res://Characters/alric/AlricInfo.tres
+res://Characters/beatrice/BeatriceInfo.tres
+res://Characters/eikia/EikiaInfo.tres
+res://floor_tile_set.tres
+res://Scripts/GOD SCRIPTS/ItemRegistry.gd
+res://Scenes/StoreScenes/StoreFront.gd
+res://Scenes/StoreScenes/purchase_item_and_price.tscn
+res://Scripts/Resources/Weapon.gd
+res://Items/Weapons/Longswords/longsword_iron.tres
+res://Scripts/Resources/NPC.gd
+res://Scripts/GOD SCRIPTS/StateManager.gd
+res://Scenes/StoreScenes/purchase_receipt.tscn
+res://Items/item_node_2d.tscn
+res://Scenes/StoreScenes/purchase_receipt.gd

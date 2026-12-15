@@ -6,20 +6,21 @@
 script = ExtResource("1_30bxg")
 using_states = PackedStringArray()
 cues = {
-"completepurchase": "39",
-"counteroffer": "28",
-"dislike": "34",
-"finaloffer": "59",
+"completepurchase": "53",
+"counteroffer": "38",
+"dislike": "44",
+"finaloffer": "73",
 "greeting": "22",
-"incompletepurchase": "44",
-"missingrequest": "49",
-"partialacceptance": "54",
+"incompletepurchase": "58",
+"missingitem": "49",
+"missingrequest": "63",
+"partialacceptance": "68",
 "player/accepthelp": "d1rh48gyghvo8@8",
 "player/back_to_NPC": "d1rh48gyghvo8@30",
 "player/generalaffirmative": "d1rh48gyghvo8@23",
 "player/refusehelp": "d1rh48gyghvo8@17",
 "player/test": "d1rh48gyghvo8@14",
-"refusal": "64"
+"refusal": "78"
 }
 character_names = PackedStringArray("Alric", "%% Alric")
 first_cue = "21"
@@ -35,51 +36,264 @@ lines = {
 &"type": "cue"
 },
 "22": {
-&"character": "Alric",
-&"id": "22",
-&"next_id": "23",
-&"static_id": "",
-&"text": "Hey! Looking to buy, today.",
-&"type": "dialogue"
-},
-"23": {
 &"condition": {
 &"expression": Array[Dictionary]([{
-&"i": 3,
-&"type": "variable",
-&"value": "game"
-}, {
-&"i": 7,
-&"type": "dot"
-}, {
 &"function": "has_request",
-&"i": 8,
+&"i": 3,
 &"type": &"function",
 &"value": Array[Array]([Array[Dictionary]([{
-&"i": 20,
+&"i": 15,
 &"type": "string",
 &"value": "weapon"
 }, {
-&"i": 28,
+&"i": 23,
+&"type": "parens_close"
+}])])
+}, {
+&"i": 25,
+&"type": "and_or",
+&"value": "and"
+}, {
+&"function": "has_request",
+&"i": 29,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 41,
+&"type": "string",
+&"value": "armor"
+}, {
+&"i": 48,
 &"type": "parens_close"
 }])])
 }])
 },
-&"id": "23",
-&"next_id": "24",
-&"next_id_after": "25",
+&"id": "22",
+&"next_id": "23",
+&"next_id_after": "26",
+&"next_sibling_id": "24",
 &"type": "condition"
 },
+"23": {
+&"id": "23",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "locals"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"i": 10,
+&"type": "variable",
+&"value": "needboth"
+}, {
+&"i": 19,
+&"type": "assignment",
+&"value": "="
+}, {
+&"i": 21,
+&"type": "variable",
+&"value": "true"
+}]),
+&"is_blocking": true
+},
+&"next_id": "26",
+&"type": "mutation"
+},
 "24": {
-&"character": "Alric",
+&"condition": {},
 &"id": "24",
 &"next_id": "25",
-&"static_id": "",
-&"text": "I specifically need a weapon, mine isn't in great shape.",
-&"type": "dialogue"
+&"next_id_after": "26",
+&"type": "condition"
 },
 "25": {
 &"id": "25",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "locals"
+}, {
+&"i": 9,
+&"type": "dot"
+}, {
+&"i": 10,
+&"type": "variable",
+&"value": "needboth"
+}, {
+&"i": 19,
+&"type": "assignment",
+&"value": "="
+}, {
+&"i": 21,
+&"type": "variable",
+&"value": "false"
+}]),
+&"is_blocking": true
+},
+&"next_id": "26",
+&"type": "mutation"
+},
+"26": {
+&"character": "Alric",
+&"id": "26",
+&"next_id": "27",
+&"static_id": "",
+&"text": "Hey! Looking to buy, today.",
+&"type": "dialogue"
+},
+"27": {
+&"character": "Alric",
+&"id": "27",
+&"next_id": "28",
+&"static_id": "",
+&"text": "I specifically need [if has_request(\"weapon\")]a weapon[/if][if locals.needboth] and [/if][if game.has_request(\"armor\")]some armor[/if]. Mine isn't in great shape.",
+&"type": "dialogue"
+},
+"28": {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"function": "has_request",
+&"i": 3,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 15,
+&"type": "string",
+&"value": "weapon"
+}, {
+&"i": 23,
+&"type": "parens_close"
+}])])
+}])
+},
+&"id": "28",
+&"next_id": "29",
+&"next_id_after": "30",
+&"type": "condition"
+},
+"29": {
+&"character": "Alric",
+&"id": "29",
+&"next_id": "30",
+&"static_id": "",
+&"text": "A {{get_request_text(\"weapon\")}}, ideally.",
+&"text_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"function": "get_request_text",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 29,
+&"type": "string",
+&"value": "weapon"
+}, {
+&"i": 37,
+&"type": "parens_close"
+}])])
+}]),
+&"value_in_text": "{{get_request_text(\"weapon\")}}"
+}]),
+&"type": "dialogue"
+},
+"30": {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"function": "has_request",
+&"i": 3,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 15,
+&"type": "string",
+&"value": "armor"
+}, {
+&"i": 22,
+&"type": "parens_close"
+}])])
+}])
+},
+&"id": "30",
+&"next_id": "31",
+&"next_id_after": "32",
+&"type": "condition"
+},
+"31": {
+&"character": "Alric",
+&"id": "31",
+&"next_id": "32",
+&"static_id": "",
+&"text": "For armor I'll need {{get_request_text(\"armor\")}}.",
+&"text_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"function": "get_request_text",
+&"i": 30,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 47,
+&"type": "string",
+&"value": "armor"
+}, {
+&"i": 54,
+&"type": "parens_close"
+}])])
+}]),
+&"value_in_text": "{{get_request_text(\"armor\")}}"
+}]),
+&"type": "dialogue"
+},
+"32": {
+&"condition": {
+&"expression": Array[Dictionary]([{
+&"function": "has_request",
+&"i": 3,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 15,
+&"type": "string",
+&"value": "tags"
+}, {
+&"i": 21,
+&"type": "parens_close"
+}])])
+}])
+},
+&"id": "32",
+&"next_id": "33",
+&"next_id_after": "35",
+&"type": "condition"
+},
+"33": {
+&"character": "Alric",
+&"id": "33",
+&"next_id": "35",
+&"static_id": "",
+&"text": "I'd like for something to be {{get_request_text(\"tags\")}}.",
+&"text_replacements": Array[Dictionary]([{
+&"expression": Array[Dictionary]([{
+&"function": "get_request_text",
+&"i": 39,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 56,
+&"type": "string",
+&"value": "tags"
+}, {
+&"i": 62,
+&"type": "parens_close"
+}])])
+}]),
+&"value_in_text": "{{get_request_text(\"tags\")}}"
+}]),
+&"type": "dialogue"
+},
+"34": {
+&"id": "34",
+&"next_id": "35",
+&"type": ""
+},
+"35": {
+&"id": "35",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -99,23 +313,23 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "26",
+&"next_id": "36",
 &"type": "mutation"
 },
-"26": {
-&"id": "26",
+"36": {
+&"id": "36",
 &"is_snippet": false,
 &"next_id": "end",
 &"next_id_after": "",
 &"type": "goto"
 },
-"27": {
-&"id": "27",
-&"next_id": "28",
+"37": {
+&"id": "37",
+&"next_id": "38",
 &"type": "cue"
 },
-"28": {
-&"id": "28",
+"38": {
+&"id": "38",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -151,11 +365,11 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "29",
+&"next_id": "39",
 &"type": "mutation"
 },
-"29": {
-&"id": "29",
+"39": {
+&"id": "39",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -179,178 +393,6 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "30",
-&"type": "mutation"
-},
-"30": {
-&"character": "Alric",
-&"id": "30",
-&"next_id": "32",
-&"siblings": Array[Dictionary]([{
-&"condition": {},
-&"id": "30",
-&"weight": 1.0
-}, {
-&"condition": {},
-&"id": "31",
-&"weight": 1.0
-}]),
-&"static_id": "",
-&"text": "How about this instead?",
-&"type": "dialogue"
-},
-"31": {
-&"character": "Alric",
-&"id": "31",
-&"next_id": "32",
-&"siblings": Array[Dictionary]([{
-&"condition": {},
-&"id": "30",
-&"weight": 1.0
-}, {
-&"condition": {},
-&"id": "31",
-&"weight": 1.0
-}]),
-&"static_id": "",
-&"text": "I'd be willing to pay this.",
-&"type": "dialogue"
-},
-"32": {
-&"id": "32",
-&"is_snippet": false,
-&"next_id": "end",
-&"next_id_after": "",
-&"type": "goto"
-},
-"33": {
-&"id": "33",
-&"next_id": "34",
-&"type": "cue"
-},
-"34": {
-&"id": "34",
-&"mutation": {
-&"expression": Array[Dictionary]([{
-&"i": 3,
-&"type": "variable",
-&"value": "charbody"
-}, {
-&"i": 11,
-&"type": "dot"
-}, {
-&"function": "expression",
-&"i": 12,
-&"type": &"function",
-&"value": Array[Array]([Array[Dictionary]([{
-&"i": 23,
-&"type": "string",
-&"value": "frown"
-}]), Array[Dictionary]([{
-&"i": 31,
-&"type": "string",
-&"value": "angry"
-}]), Array[Dictionary]([{
-&"i": 39,
-&"type": "string",
-&"value": "raised"
-}]), Array[Dictionary]([{
-&"i": 48,
-&"type": "string",
-&"value": "default"
-}, {
-&"i": 57,
-&"type": "parens_close"
-}])])
-}]),
-&"is_blocking": true
-},
-&"next_id": "35",
-&"type": "mutation"
-},
-"35": {
-&"character": "Alric",
-&"id": "35",
-&"next_id": "37",
-&"siblings": Array[Dictionary]([{
-&"condition": {},
-&"id": "35",
-&"weight": 1.0
-}, {
-&"condition": {},
-&"id": "36",
-&"weight": 1.0
-}]),
-&"static_id": "",
-&"text": "Not the biggest fan of that.",
-&"type": "dialogue"
-},
-"36": {
-&"character": "%% Alric",
-&"id": "36",
-&"next_id": "37",
-&"siblings": Array[Dictionary]([{
-&"condition": {},
-&"id": "35",
-&"weight": 1.0
-}, {
-&"condition": {},
-&"id": "36",
-&"weight": 1.0
-}]),
-&"static_id": "",
-&"text": "That's not my style.",
-&"type": "dialogue"
-},
-"37": {
-&"id": "37",
-&"is_snippet": false,
-&"next_id": "end",
-&"next_id_after": "",
-&"type": "goto"
-},
-"38": {
-&"id": "38",
-&"next_id": "39",
-&"type": "cue"
-},
-"39": {
-&"id": "39",
-&"mutation": {
-&"expression": Array[Dictionary]([{
-&"i": 3,
-&"type": "variable",
-&"value": "charbody"
-}, {
-&"i": 11,
-&"type": "dot"
-}, {
-&"function": "expression",
-&"i": 12,
-&"type": &"function",
-&"value": Array[Array]([Array[Dictionary]([{
-&"i": 23,
-&"type": "string",
-&"value": "smile"
-}]), Array[Dictionary]([{
-&"i": 31,
-&"type": "string",
-&"value": "default"
-}]), Array[Dictionary]([{
-&"i": 41,
-&"type": "string",
-&"value": "default"
-}]), Array[Dictionary]([{
-&"i": 51,
-&"type": "string",
-&"value": "default"
-}, {
-&"i": 60,
-&"type": "parens_close"
-}])])
-}]),
-&"is_blocking": true
-},
 &"next_id": "40",
 &"type": "mutation"
 },
@@ -368,11 +410,11 @@ lines = {
 &"weight": 1.0
 }]),
 &"static_id": "",
-&"text": "Alright, thanks! That's all I needed.",
+&"text": "How about this instead?",
 &"type": "dialogue"
 },
 "41": {
-&"character": "%% Alric",
+&"character": "Alric",
 &"id": "41",
 &"next_id": "42",
 &"siblings": Array[Dictionary]([{
@@ -385,7 +427,7 @@ lines = {
 &"weight": 1.0
 }]),
 &"static_id": "",
-&"text": "Glad we could reach an agreement. Appreciated!",
+&"text": "I'd be willing to pay this.",
 &"type": "dialogue"
 },
 "42": {
@@ -421,17 +463,17 @@ lines = {
 }]), Array[Dictionary]([{
 &"i": 31,
 &"type": "string",
-&"value": "default"
+&"value": "angry"
 }]), Array[Dictionary]([{
-&"i": 41,
+&"i": 39,
 &"type": "string",
 &"value": "raised"
 }]), Array[Dictionary]([{
-&"i": 50,
+&"i": 48,
 &"type": "string",
 &"value": "default"
 }, {
-&"i": 59,
+&"i": 57,
 &"type": "parens_close"
 }])])
 }]),
@@ -454,7 +496,7 @@ lines = {
 &"weight": 1.0
 }]),
 &"static_id": "",
-&"text": "That's the nature of adventuring: sometimes you don't get what you want.",
+&"text": "Not the biggest fan of that.",
 &"type": "dialogue"
 },
 "46": {
@@ -471,7 +513,7 @@ lines = {
 &"weight": 1.0
 }]),
 &"static_id": "",
-&"text": "Eh, it's fine. I'll find what I need somewhere.",
+&"text": "That's not my style.",
 &"type": "dialogue"
 },
 "47": {
@@ -487,7 +529,225 @@ lines = {
 &"type": "cue"
 },
 "49": {
+&"character": "Alric",
 &"id": "49",
+&"next_id": "51",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "49",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "50",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "Oh, do you not have what I need?",
+&"type": "dialogue"
+},
+"50": {
+&"character": "Alric",
+&"id": "50",
+&"next_id": "51",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "49",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "50",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "Um, I'd really prefer at least some of what I asked for.",
+&"type": "dialogue"
+},
+"51": {
+&"id": "51",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"52": {
+&"id": "52",
+&"next_id": "53",
+&"type": "cue"
+},
+"53": {
+&"id": "53",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "smile"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 41,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 51,
+&"type": "string",
+&"value": "default"
+}, {
+&"i": 60,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "54",
+&"type": "mutation"
+},
+"54": {
+&"character": "Alric",
+&"id": "54",
+&"next_id": "56",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "54",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "55",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "Alright, thanks! That's all I needed.",
+&"type": "dialogue"
+},
+"55": {
+&"character": "Alric",
+&"id": "55",
+&"next_id": "56",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "54",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "55",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "Glad we could reach an agreement. Appreciated!",
+&"type": "dialogue"
+},
+"56": {
+&"id": "56",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"57": {
+&"id": "57",
+&"next_id": "58",
+&"type": "cue"
+},
+"58": {
+&"id": "58",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "charbody"
+}, {
+&"i": 11,
+&"type": "dot"
+}, {
+&"function": "expression",
+&"i": 12,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 23,
+&"type": "string",
+&"value": "frown"
+}]), Array[Dictionary]([{
+&"i": 31,
+&"type": "string",
+&"value": "default"
+}]), Array[Dictionary]([{
+&"i": 41,
+&"type": "string",
+&"value": "raised"
+}]), Array[Dictionary]([{
+&"i": 50,
+&"type": "string",
+&"value": "default"
+}, {
+&"i": 59,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "59",
+&"type": "mutation"
+},
+"59": {
+&"character": "Alric",
+&"id": "59",
+&"next_id": "61",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "59",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "60",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "That's the nature of adventuring: sometimes you don't get what you want.",
+&"type": "dialogue"
+},
+"60": {
+&"character": "%% Alric",
+&"id": "60",
+&"next_id": "61",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "59",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "60",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "Eh, it's fine. I'll find what I need somewhere.",
+&"type": "dialogue"
+},
+"61": {
+&"id": "61",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"62": {
+&"id": "62",
+&"next_id": "63",
+&"type": "cue"
+},
+"63": {
+&"id": "63",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -523,57 +783,57 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "50",
+&"next_id": "64",
 &"type": "mutation"
 },
-"50": {
+"64": {
 &"character": "Alric",
-&"id": "50",
-&"next_id": "52",
+&"id": "64",
+&"next_id": "66",
 &"siblings": Array[Dictionary]([{
 &"condition": {},
-&"id": "50",
+&"id": "64",
 &"weight": 1.0
 }, {
 &"condition": {},
-&"id": "51",
+&"id": "65",
 &"weight": 1.0
 }]),
 &"static_id": "",
 &"text": "Oh, do you not have what I need?",
 &"type": "dialogue"
 },
-"51": {
+"65": {
 &"character": "Alric",
-&"id": "51",
-&"next_id": "52",
+&"id": "65",
+&"next_id": "66",
 &"siblings": Array[Dictionary]([{
 &"condition": {},
-&"id": "50",
+&"id": "64",
 &"weight": 1.0
 }, {
 &"condition": {},
-&"id": "51",
+&"id": "65",
 &"weight": 1.0
 }]),
 &"static_id": "",
 &"text": "I had something specific in mind. Do you have any?",
 &"type": "dialogue"
 },
-"52": {
-&"id": "52",
+"66": {
+&"id": "66",
 &"is_snippet": false,
 &"next_id": "end",
 &"next_id_after": "",
 &"type": "goto"
 },
-"53": {
-&"id": "53",
-&"next_id": "54",
+"67": {
+&"id": "67",
+&"next_id": "68",
 &"type": "cue"
 },
-"54": {
-&"id": "54",
+"68": {
+&"id": "68",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -609,57 +869,57 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "55",
+&"next_id": "69",
 &"type": "mutation"
 },
-"55": {
+"69": {
 &"character": "Alric",
-&"id": "55",
-&"next_id": "57",
+&"id": "69",
+&"next_id": "71",
 &"siblings": Array[Dictionary]([{
 &"condition": {},
-&"id": "55",
+&"id": "69",
 &"weight": 1.0
 }, {
 &"condition": {},
-&"id": "56",
+&"id": "70",
 &"weight": 1.0
 }]),
 &"static_id": "",
 &"text": "I only have enough for some of this.",
 &"type": "dialogue"
 },
-"56": {
+"70": {
 &"character": "Alric",
-&"id": "56",
-&"next_id": "57",
+&"id": "70",
+&"next_id": "71",
 &"siblings": Array[Dictionary]([{
 &"condition": {},
-&"id": "55",
+&"id": "69",
 &"weight": 1.0
 }, {
 &"condition": {},
-&"id": "56",
+&"id": "70",
 &"weight": 1.0
 }]),
 &"static_id": "",
 &"text": "I'm gonna prioritize what I need.",
 &"type": "dialogue"
 },
-"57": {
-&"id": "57",
+"71": {
+&"id": "71",
 &"is_snippet": false,
 &"next_id": "end",
 &"next_id_after": "",
 &"type": "goto"
 },
-"58": {
-&"id": "58",
-&"next_id": "59",
+"72": {
+&"id": "72",
+&"next_id": "73",
 &"type": "cue"
 },
-"59": {
-&"id": "59",
+"73": {
+&"id": "73",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -695,57 +955,57 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "60",
+&"next_id": "74",
 &"type": "mutation"
 },
-"60": {
+"74": {
 &"character": "Alric",
-&"id": "60",
-&"next_id": "62",
+&"id": "74",
+&"next_id": "76",
 &"siblings": Array[Dictionary]([{
 &"condition": {},
-&"id": "60",
+&"id": "74",
 &"weight": 1.0
 }, {
 &"condition": {},
-&"id": "61",
+&"id": "75",
 &"weight": 1.0
 }]),
 &"static_id": "",
 &"text": "You drive a hard bargain, but this is where I'm gonna have to draw the line.",
 &"type": "dialogue"
 },
-"61": {
+"75": {
 &"character": "Alric",
-&"id": "61",
-&"next_id": "62",
+&"id": "75",
+&"next_id": "76",
 &"siblings": Array[Dictionary]([{
 &"condition": {},
-&"id": "60",
+&"id": "74",
 &"weight": 1.0
 }, {
 &"condition": {},
-&"id": "61",
+&"id": "75",
 &"weight": 1.0
 }]),
 &"static_id": "",
 &"text": "Final offer! Take it or leave it.",
 &"type": "dialogue"
 },
-"62": {
-&"id": "62",
+"76": {
+&"id": "76",
 &"is_snippet": false,
 &"next_id": "end",
 &"next_id_after": "",
 &"type": "goto"
 },
-"63": {
-&"id": "63",
-&"next_id": "64",
+"77": {
+&"id": "77",
+&"next_id": "78",
 &"type": "cue"
 },
-"64": {
-&"id": "64",
+"78": {
+&"id": "78",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -781,52 +1041,52 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "65",
+&"next_id": "79",
 &"type": "mutation"
 },
-"65": {
+"79": {
 &"character": "Alric",
-&"id": "65",
-&"next_id": "67",
+&"id": "79",
+&"next_id": "81",
 &"siblings": Array[Dictionary]([{
 &"condition": {},
-&"id": "65",
+&"id": "79",
 &"weight": 1.0
 }, {
 &"condition": {},
-&"id": "66",
+&"id": "80",
 &"weight": 1.0
 }]),
 &"static_id": "",
 &"text": "Uhh nah.",
 &"type": "dialogue"
 },
-"66": {
+"80": {
 &"character": "Alric",
-&"id": "66",
-&"next_id": "67",
+&"id": "80",
+&"next_id": "81",
 &"siblings": Array[Dictionary]([{
 &"condition": {},
-&"id": "65",
+&"id": "79",
 &"weight": 1.0
 }, {
 &"condition": {},
-&"id": "66",
+&"id": "80",
 &"weight": 1.0
 }]),
 &"static_id": "",
 &"text": "That doesn't really work for me.",
 &"type": "dialogue"
 },
-"67": {
-&"id": "67",
+"81": {
+&"id": "81",
 &"is_snippet": false,
 &"next_id": "end",
 &"next_id_after": "",
 &"type": "goto"
 },
-"68": {
-&"id": "68",
+"82": {
+&"id": "82",
 &"is_snippet": false,
 &"next_id": "end",
 &"next_id_after": "",

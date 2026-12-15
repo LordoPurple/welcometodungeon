@@ -21,6 +21,8 @@ const SHELF_L = preload("uid://bd16y8uael5fd")
 const SHELF_DOUBLE_MEDIUM = preload("uid://cabf5ruchcswn")
 const TABLE_LARGE = preload("uid://de3eymhp4oppg")
 
+
+## ----------- Money Handling
 func convert_to_copper(moneyvalue:Vector3)->int:
 	var final_copper_value:int
 	final_copper_value = (moneyvalue.x * 100) + (moneyvalue.y * 10) + (moneyvalue.z)
@@ -33,27 +35,24 @@ func convert_to_gold(total_copper:int)->Vector3:
 	silver = (total_copper % 100) / 10
 	copper = total_copper % 10
 	return Vector3(gold,silver,copper)
-func convert_to_string(total_copper:int) -> String:
-	var gold : int
-	var silver : int
-	var copper : int
-	gold = total_copper / 100
-	silver = (total_copper % 100) / 10
-	copper = total_copper % 10
-	var moneystring : String = ""
+func convert_to_string(total_copper: int) -> String:
+	var gold: int = total_copper / 100
+	var silver: int = (total_copper % 100) / 10
+	var copper: int = total_copper % 10
+
+	var money_parts: Array[String] = []
+
 	if gold > 0:
-		moneystring += str(gold) + "g"
+		money_parts.append(str(gold) + "g")
 	if silver > 0:
-		if gold > 0:
-			moneystring += ","
-		moneystring += str(silver) + "s"
+		money_parts.append(str(silver) + "s")
 	if copper > 0:
-		if gold > 0 or silver > 0:
-			moneystring += ","
-		moneystring += str(copper) + "c"
-	if gold == 0 and silver == 0 and copper == 0:
-		moneystring = "0c"
-	return moneystring
+		money_parts.append(str(copper) + "c")
+
+	if money_parts.is_empty():
+		return "0c"
+
+	return ",".join(money_parts)
 func get_item(itemname:String)->Resource:
 	return get(itemname)
 	#match itemname:

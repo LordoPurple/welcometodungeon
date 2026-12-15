@@ -156,9 +156,12 @@ func haggle_roll()->void:
 func _on_texture_button_pressed() -> void:
 	if within_budget():
 		if !NPC_offer:
-			for listing in %ItemsSelling.get_children():
-				listing.set_original_asking_price()
-			make_offer.emit()
+			if Store.requests_satisfied():
+				for listing in %ItemsSelling.get_children():
+					listing.set_original_asking_price()
+				make_offer.emit()
+			else:
+				Store.NPC_speak("shopping","missingitem")
 		elif rolling_for_haggle:
 			haggle_roll()
 		else:

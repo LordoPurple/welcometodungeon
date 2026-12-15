@@ -33,6 +33,7 @@ body_type = 3
 character_class = "warrior"
 species = "human"
 preferred_weapons = Array[String](["sword", "axe"])
+preferred_handling = 1
 preferred_armor = Array[String](["medium", "shield"])
 abilities = Array[String](["leadership"])
 likes = Array[String](["green", "yellow", "heroic", "practical"])
@@ -40,8 +41,8 @@ dislikes = Array[String](["risque", "natural", "dainty", "modern"])
 needs = Dictionary[String, float]({
 "chest_armor": 1.0,
 "feet_armor": 0.0,
-"head_armor": 0.0,
-"legs_armor": 1.0,
+"head_armor": 1.0,
+"legs_armor": 0.0,
 "weapon": 1.0
 })
 stats = Dictionary[String, int]({
@@ -57,6 +58,7 @@ stats = Dictionary[String, int]({
 "Wisdom": 2
 })
 equipped_offhand = ExtResource("4_b1ppc")
+money_on_hand = Vector3i(1, 0, 0)
 scheduling = Array[ExtResource("14_r70vr")]([SubResource("Resource_qbdsp")])
 dialog = SubResource("Resource_v35u5")
 hat_resource = ExtResource("7_6egwu")

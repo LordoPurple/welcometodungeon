@@ -20,9 +20,19 @@
 
 import "res://Characters/_Player/dialogues/PlayerDialog.dialogue" as player
 ~ greeting
+if has_request("weapon") and has_request("armor")
+	$> locals.needboth = true
+else
+	$> locals.needboth = false
 Alric: Hey! Looking to buy, today.
-if game.has_request("weapon")
-	Alric: I specifically need a weapon, mine isn't in great shape.
+Alric: I specifically need [if has_request("weapon")]a weapon[/if][if locals.needboth] and [/if][if game.has_request("armor")]some armor[/if]. Mine isn't in great shape.
+if has_request("weapon")
+	Alric: A {{get_request_text("weapon")}}, ideally. 
+if has_request("armor")
+	Alric: For armor I'll need {{get_request_text("armor")}}.
+if has_request("tags")
+	Alric: I'd like for something to be {{get_request_text("tags")}}.
+
 $> game.start_sale()
 => END
 ~ counteroffer
@@ -36,10 +46,14 @@ $> charbody.expression("frown","angry","raised","default")
 % Alric: Not the biggest fan of that.
 %% Alric: That's not my style.
 => END
+~ missingitem
+% Alric: Oh, do you not have what I need?
+% Alric: Um, I'd really prefer at least some of what I asked for.
+=> END
 ~ completepurchase
 $> charbody.expression("smile","default","default","default")
 % Alric: Alright, thanks! That's all I needed.
-%% Alric: Glad we could reach an agreement. Appreciated!
+% Alric: Glad we could reach an agreement. Appreciated!
 => END
 ~ incompletepurchase
 $> charbody.expression("frown","default","raised","default")
