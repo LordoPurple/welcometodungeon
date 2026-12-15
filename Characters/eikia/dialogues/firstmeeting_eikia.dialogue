@@ -56,6 +56,9 @@ Eikia: Do you have any weapons for a paladin of the Great Mycellium?
 	Eikia: That is unfortunate. I will have to peruse elsewhere.
 	$> charbody.expression("frown","default","default","raised")
 	Eikia: I wish you a safe evening. May the Great Mycellium watch over us.
+	$> NPC_leave()
+	=> END
+	
 - Address the Mushrooms [if not locals.asked_about_mushrooms /]
 	$> locals.asked_about_mushrooms = true
 	$> bubble.change_speaker("player")

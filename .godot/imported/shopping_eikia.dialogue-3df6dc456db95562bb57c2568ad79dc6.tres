@@ -9,17 +9,20 @@ cues = {
 "completepurchase": "24",
 "counteroffer": "9",
 "dislike": "17",
-"finaloffer": "46",
+"finaloffer": "53",
 "greeting": "4",
 "incompletepurchase": "30",
 "missingrequest": "36",
-"partialacceptance": "41",
+"partialacceptance": "48",
 "player/accepthelp": "d1rh48gyghvo8@8",
 "player/back_to_NPC": "d1rh48gyghvo8@30",
 "player/generalaffirmative": "d1rh48gyghvo8@23",
 "player/refusehelp": "d1rh48gyghvo8@17",
 "player/test": "d1rh48gyghvo8@14",
-"refusal": "51"
+"refusal": "58",
+"toobig": "43",
+"toosmall": "40",
+"wrongclass": "46"
 }
 character_names = PackedStringArray("Eikia", "%% Eikia")
 first_cue = "3"
@@ -531,7 +534,7 @@ lines = {
 "39": {
 &"id": "39",
 &"next_id": "40",
-&"type": ""
+&"type": "cue"
 },
 "4": {
 &"character": "Eikia",
@@ -542,70 +545,31 @@ lines = {
 &"type": "dialogue"
 },
 "40": {
+&"character": "Eikia",
 &"id": "40",
 &"next_id": "41",
-&"type": "cue"
+&"static_id": "",
+&"text": "That is far too small for me.",
+&"type": "dialogue"
 },
 "41": {
 &"id": "41",
-&"mutation": {
-&"expression": Array[Dictionary]([{
-&"i": 3,
-&"type": "variable",
-&"value": "game"
-}, {
-&"i": 7,
-&"type": "dot"
-}, {
-&"function": "await_player_input",
-&"i": 8,
-&"type": &"function",
-&"value": Array[Array]([Array[Dictionary]([{
-&"i": 27,
-&"type": "variable",
-&"value": "true"
-}, {
-&"i": 31,
-&"type": "parens_close"
-}])])
-}]),
-&"is_blocking": true
-},
-&"next_id": "42",
-&"type": "mutation"
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
 },
 "42": {
-&"character": "Eikia",
 &"id": "42",
-&"next_id": "44",
-&"siblings": Array[Dictionary]([{
-&"condition": {},
-&"id": "42",
-&"weight": 1.0
-}, {
-&"condition": {},
-&"id": "43",
-&"weight": 1.0
-}]),
-&"static_id": "",
-&"text": "I just need this, really.",
-&"type": "dialogue"
+&"next_id": "43",
+&"type": "cue"
 },
 "43": {
 &"character": "Eikia",
 &"id": "43",
 &"next_id": "44",
-&"siblings": Array[Dictionary]([{
-&"condition": {},
-&"id": "42",
-&"weight": 1.0
-}, {
-&"condition": {},
-&"id": "43",
-&"weight": 1.0
-}]),
 &"static_id": "",
-&"text": "The Great Mycellium just needs me to have this. You can keep the rest.",
+&"text": "That's... somehow too big for me.",
 &"type": "dialogue"
 },
 "44": {
@@ -621,7 +585,20 @@ lines = {
 &"type": "cue"
 },
 "46": {
+&"character": "Eikia",
 &"id": "46",
+&"next_id": "47",
+&"static_id": "",
+&"text": "I am a paladin, and require the appropriate equipment.",
+&"type": "dialogue"
+},
+"47": {
+&"id": "47",
+&"next_id": "48",
+&"type": "cue"
+},
+"48": {
+&"id": "48",
 &"mutation": {
 &"expression": Array[Dictionary]([{
 &"i": 3,
@@ -645,49 +622,25 @@ lines = {
 }]),
 &"is_blocking": true
 },
-&"next_id": "47",
+&"next_id": "49",
 &"type": "mutation"
 },
-"47": {
-&"character": "Eikia",
-&"id": "47",
-&"next_id": "49",
-&"siblings": Array[Dictionary]([{
-&"condition": {},
-&"id": "47",
-&"weight": 1.0
-}, {
-&"condition": {},
-&"id": "48",
-&"weight": 1.0
-}]),
-&"static_id": "",
-&"text": "I tire of this. This is my final offer.",
-&"type": "dialogue"
-},
-"48": {
-&"character": "Eikia",
-&"id": "48",
-&"next_id": "49",
-&"siblings": Array[Dictionary]([{
-&"condition": {},
-&"id": "47",
-&"weight": 1.0
-}, {
-&"condition": {},
-&"id": "48",
-&"weight": 1.0
-}]),
-&"static_id": "",
-&"text": "I'm being more than generous. This is my final offer.",
-&"type": "dialogue"
-},
 "49": {
+&"character": "Eikia",
 &"id": "49",
-&"is_snippet": false,
-&"next_id": "end",
-&"next_id_after": "",
-&"type": "goto"
+&"next_id": "51",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "49",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "50",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "I just need this, really.",
+&"type": "dialogue"
 },
 "5": {
 &"character": "Eikia",
@@ -698,27 +651,118 @@ lines = {
 &"type": "dialogue"
 },
 "50": {
+&"character": "Eikia",
 &"id": "50",
 &"next_id": "51",
-&"type": "cue"
-},
-"51": {
-&"character": "Eikia",
-&"id": "51",
-&"next_id": "52",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "49",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "50",
+&"weight": 1.0
+}]),
 &"static_id": "",
-&"text": "No.",
+&"text": "The Great Mycellium just needs me to have this. You can keep the rest.",
 &"type": "dialogue"
 },
-"52": {
-&"id": "52",
+"51": {
+&"id": "51",
 &"is_snippet": false,
 &"next_id": "end",
 &"next_id_after": "",
 &"type": "goto"
 },
+"52": {
+&"id": "52",
+&"next_id": "53",
+&"type": "cue"
+},
 "53": {
 &"id": "53",
+&"mutation": {
+&"expression": Array[Dictionary]([{
+&"i": 3,
+&"type": "variable",
+&"value": "game"
+}, {
+&"i": 7,
+&"type": "dot"
+}, {
+&"function": "await_player_input",
+&"i": 8,
+&"type": &"function",
+&"value": Array[Array]([Array[Dictionary]([{
+&"i": 27,
+&"type": "variable",
+&"value": "true"
+}, {
+&"i": 31,
+&"type": "parens_close"
+}])])
+}]),
+&"is_blocking": true
+},
+&"next_id": "54",
+&"type": "mutation"
+},
+"54": {
+&"character": "Eikia",
+&"id": "54",
+&"next_id": "56",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "54",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "55",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "I tire of this. This is my final offer.",
+&"type": "dialogue"
+},
+"55": {
+&"character": "Eikia",
+&"id": "55",
+&"next_id": "56",
+&"siblings": Array[Dictionary]([{
+&"condition": {},
+&"id": "54",
+&"weight": 1.0
+}, {
+&"condition": {},
+&"id": "55",
+&"weight": 1.0
+}]),
+&"static_id": "",
+&"text": "I'm being more than generous. This is my final offer.",
+&"type": "dialogue"
+},
+"56": {
+&"id": "56",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"57": {
+&"id": "57",
+&"next_id": "58",
+&"type": "cue"
+},
+"58": {
+&"character": "Eikia",
+&"id": "58",
+&"next_id": "59",
+&"static_id": "",
+&"text": "No.",
+&"type": "dialogue"
+},
+"59": {
+&"id": "59",
 &"is_snippet": false,
 &"next_id": "end",
 &"next_id_after": "",
@@ -731,6 +775,13 @@ lines = {
 &"static_id": "",
 &"text": "Anything you can supply.",
 &"type": "dialogue"
+},
+"60": {
+&"id": "60",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
 },
 "7": {
 &"id": "7",

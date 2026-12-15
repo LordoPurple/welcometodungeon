@@ -20,3 +20,5 @@ res://Items/item_node_2d.gd
 res://Scenes/StoreScenes/stock_menu.tscn
 res://Scenes/UI/item_stock.gd
 res://Scenes/item_drag_preview.gd
+res://Scripts/GOD SCRIPTS/AudioManager.gd
+res://Items/item_node_2d.tscn

@@ -167,6 +167,9 @@ fov = 70.0
 [node name="Furniture" type="Node3D" parent="." unique_id=603251061]
 unique_name_in_owner = true
 
+[node name="SFXPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1067134602]
+unique_name_in_owner = true
+
 [connection signal="pressed" from="CanvasLayer/PanelContainer/Counter/MarginContainer/ledgerbutton" to="." method="_on_ledgerbutton_pressed"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/Counter/MarginContainer2/ShopperInfoButton" to="." method="_on_shopper_info_button_pressed"]
 [connection signal="timeout" from="CanvasLayer/PriceTag/PriceTagTimer" to="." method="_on_price_tag_timer_timeout"]

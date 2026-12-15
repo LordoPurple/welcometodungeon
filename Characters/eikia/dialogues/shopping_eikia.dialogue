@@ -37,7 +37,14 @@ $> charbody.expression("frown","default","raised","default")
 $> charbody.expression("frown","default","raised","default")
 %% Eikia: Are you unable to fulfill my request?
 => END
-
+~ toosmall
+Eikia: That is far too small for me.
+=> END
+~ toobig
+Eikia: That's... somehow too big for me.
+=> END
+~ wrongclass
+Eikia: I am a paladin, and require the appropriate equipment.
 ~ partialacceptance
 $> game.await_player_input(true)
 % Eikia: I just need this, really.

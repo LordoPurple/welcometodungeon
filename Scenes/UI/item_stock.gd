@@ -132,12 +132,14 @@ func activate_menu() -> void:
 	opening_menu.emit()
 	show()
 	menu_tween = create_tween()
-	menu_tween.tween_property(self, "position:y", 206,0.6)
+	menu_tween.tween_property(self, "position:y", 206,0.3)
+	AudioManager.play_sfx(AudioManager.BOOK_OPEN)
 func deactivate_menu() -> void:
 	closing_menu.emit()
 	menu_tween = create_tween()
-	menu_tween.tween_property(self, "position:y", 455,0.6)
+	menu_tween.tween_property(self, "position:y", 455,0.3)
 	await menu_tween.finished
+	AudioManager.play_sfx(AudioManager.BOOK_CLOSE)
 	hide()
 
 

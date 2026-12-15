@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://j78ig60lbmml" path="res://Items/Weapons/Longswords/longsword_iron_2D.png" id="1_844ja"]
 [ext_resource type="Script" uid="uid://cmgbw5e7f2cuf" path="res://Scripts/Resources/Weapon.gd" id="1_idbf5"]
+[ext_resource type="AudioStream" uid="uid://c0y7s8li4rwgf" path="res://Sound/items/hardobjectdrop.mp3" id="1_ybw22"]
 
 [resource]
 script = ExtResource("1_idbf5")
@@ -15,5 +16,6 @@ classes = Array[int]([3, 6, 1])
 est_value = Vector3i(0, 2, 0)
 true_value = Vector3i(0, 2, 0)
 tags = Array[String](["practical", "traditional", "modest", "heroic"])
+item_drop_sound = ExtResource("1_ybw22")
 item_image = ExtResource("1_844ja")
 item_ID = "longsword_iron"

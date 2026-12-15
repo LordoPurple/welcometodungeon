@@ -22,6 +22,7 @@ enum itemType {furniture, weapon, armor}
 @export var tags : Array[String]
 @export var grid_size : Vector2i = Vector2i(1,1)
 @export var occupied_cells: Array[Vector2i] = [Vector2i(0, 0)]
+@export var item_drop_sound: AudioStream
 @export var item_image : Texture2D
 @export var item_ID : String
 @export var item_3D_model : PackedScene
@@ -48,6 +49,8 @@ func get_true_value()->Vector3i:
 	return true_value
 func get_body_size()->String:
 	return bodySize.keys()[body_size]
+func drop_sound()->AudioStream:
+	return item_drop_sound
 func classes_that_use() -> Array[String]:
 	var usable_classes_list: Array[String] = []
 	for usable_class in classes:

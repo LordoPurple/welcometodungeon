@@ -42,7 +42,9 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 			mouse_offset = position - get_global_mouse_position()
 			dragging = true
 			dragging_item.emit(true)
+			
 		else:
+			AudioManager.play_sfx(item_representing.drop_sound())
 			dragging = false
-			dragging_item.emit(false)
+			dragging_item.emit(false,item_representing)
 	

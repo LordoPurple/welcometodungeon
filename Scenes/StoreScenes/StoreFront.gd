@@ -38,6 +38,7 @@ var requested_tags : Array[String] = []
 var unusable_items : Dictionary[Item,String]
 
 func _ready() -> void:
+	AudioManager.play_music(AudioManager.PLACEHOLDER_PLAYERSHOP_2)
 	%StockMenuContainer.stock_dragging.connect(drag_item)
 	purchase_receipt.make_offer.connect(sales_attempt)
 	purchase_receipt.finalize_purchase.connect(finalize_purchase)
@@ -59,6 +60,11 @@ func _ready() -> void:
 	dialog_bubble.dialogue_label.started_typing.connect(talkinganimate.bind(true))
 	dialog_bubble.dialogue_label.finished_typing.connect(talkinganimate.bind(false))
 	dialog_bubble.dialogue_label.skipped_typing.connect(talkinganimate.bind(false))
+	
+	dialog_bubble.dialogue_label.spoke.connect(AudioManager.play_text_blip)
+	#dialog_bubble.dialogue_label.started_typing.connect(AudioManager.play_typing.bind(true))
+	dialog_bubble.dialogue_label.finished_typing.connect(AudioManager.play_typing.bind(false))
+	dialog_bubble.dialogue_label.skipped_typing.connect(AudioManager.play_typing.bind(false))
 func _process(delta: float) -> void:
 	if adding_item:
 		price_tag.hide()
@@ -93,13 +99,14 @@ func set_furniture()->void:
 			furniture_added.global_position = Vector3(placement.x*.5,0.25,placement.y*.5)
 			furniture_added.rotation_degrees.y = -rotation_set
 			%Furniture.add_child(furniture_added)
-func dragging_item_active(on:bool)->void:
+func dragging_item_active(on:bool,item:Item = null)->void:
 	if on:
 		print("draggin true")
 		dragging_item = true
 	else:
 		print("draggin false")
 		dragging_item = false
+		AudioManager.play_sfx(item.drop_sound())
 		if price_tag_allowed:
 			show_item_pricetag(price_tag.item)
 
@@ -136,6 +143,7 @@ func NPC_leave()->void:
 	tween.tween_property(shopper_1, "modulate:a", 0.0,0.5)
 	await tween.finished
 	shopper_1.clear_NPC_model()
+	clean_up_purchase()	
 func queue_dialogue(dialog:String)->void:
 	queued_dialogue = dialog
 	print("Queued dialogue: ", dialog)
@@ -540,6 +548,7 @@ func finalize_purchase(success:bool=true)->void:
 	print("Finalized purchase?")
 	await_player_input(false)
 	purchase_receipt.hide()
+	
 	if queued_dialogue == "":
 		if success:
 			NPC_speak("shopping","completepurchase")
@@ -549,34 +558,48 @@ func finalize_purchase(success:bool=true)->void:
 		NPC_speak(queued_dialogue)
 	await DialogueManager.dialogue_ended
 	print("dialogue ended")
+	
+	
+	var items_to_NPC:Array
+	var items_returned:Array
 	for item in haggling_items.keys():
 		accepted_items[item] = haggling_items[item]
 	haggling_items.clear()
+	
 	for item in accepted_items.keys():
 		PlayerManager.highest_sold_value(item,accepted_items[item])
 		print(PlayerManager.highest_sold_value(item))
 		current_NPC.add_to_inventory(item)
-
 		if item.get_item_type() == "armor":
 			var equipped_item: Item = current_NPC.get_equipped_armor(item.slot_worn())
 			if equipped_item == null or item.get_durability() > equipped_item.get_durability():
 				current_NPC.equip_item(item)
-		
-		for node in %CounterItemHolder.get_children():
-			if node.get_item() == item:
-				var tween: Tween = create_tween()
-				tween.set_parallel(true)
-				tween.tween_property(node, "position:y", node.position.y - 130, 0.8)
-				tween.tween_property(node, "modulate:a", 0.0, 0.6)
-				tween.chain().tween_callback(node.queue_free)
+	
+	#cleans up counter and plays SFX
+	for node in %CounterItemHolder.get_children():
+		if accepted_items.keys().has(node.get_item()):
+			items_to_NPC.append(node)
+		else:
+			items_returned.append(node)
+	if !items_to_NPC.is_empty():
+		for node in items_to_NPC:
+			var tween: Tween = create_tween()
+			tween.set_parallel(true)
+			tween.tween_property(node, "position:y", node.position.y - 130, 0.8)
+			tween.tween_property(node, "modulate:a", 0.0, 0.6)
+			tween.chain().tween_callback(node.queue_free)
+		AudioManager.play_sfx(AudioManager.ITEM_PICKUP)
 		await get_tree().create_timer(0.7).timeout
-		for node in %CounterItemHolder.get_children():
+	if !items_returned.is_empty():
+		for node in items_returned:
 			%StockMenuContainer.add_item_to_inventory(node.get_item())
 			var tween: Tween = create_tween()
 			tween.set_parallel(true)
 			tween.tween_property(node, "position:y", node.position.y + 130, 0.8)
 			tween.tween_property(node, "modulate:a", 0.0, 0.6)
 			tween.chain().tween_callback(node.queue_free)
+		AudioManager.play_sfx(AudioManager.ITEM_PICKUP)
+			
 	StoreInfo.add_money(purchase_receipt.get_total())
 	print("The store not has ", StoreInfo.money_in_chest.x, "g,", StoreInfo.money_in_chest.y, "s, ", StoreInfo.money_in_chest.z, "c")
 
@@ -598,9 +621,8 @@ func place_item_on_counter(item:Item)->void:
 		#place in preselected spot (gonna be used when NPCs place items)
 		return
 	items_on_counter.append(item)
+	#AudioManager.play_sfx(item.drop_sound())
 	if (item.get_body_size() != current_NPC.get_body_size()) and item.get_body_size() != "any":
-		print("Item size: ",item.get_body_size())
-		print("NPC body size: ")
 		NPC_speak("shopping",current_NPC.body_size_compare(item.get_body_size()))
 	elif item.get_item_type() == "weapon" or item.get_item_type() == "armor":
 		if !item.classes_that_use().has(current_NPC.char_class()):
@@ -641,9 +663,11 @@ func _on_ledgerbutton_pressed() -> void:
 func _on_shopper_info_button_pressed() -> void:
 	if shopper_info_showing:
 		shopper_info_showing = false
+		AudioManager.play_sfx(AudioManager.PAPER_MENU_CLOSE)
 		shopper_info.hide()
 	else:
 		shopper_info_showing = true
+		AudioManager.play_sfx(AudioManager.PAPER_MENU_OPEN)
 		shopper_info.show()
 func inventory_menu_is_open(on:bool)->void:
 	if on:
