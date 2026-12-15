@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://dcq6xrna3iyqn" path="res://Scenes/StoreScenes/price_tag_popup.gd" id="2_ktoam"]
 [ext_resource type="FontFile" uid="uid://l6s5gcxt3q72" path="res://Fonts/alagard.ttf" id="2_ncmi6"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cfhek"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nbfj1"]
 texture = ExtResource("1_jypnr")
 texture_margin_left = 17.669525
@@ -50,20 +52,21 @@ _data = {
 &"hovering": SubResource("Animation_ncmi6")
 }
 
-[node name="PriceTag" type="Control" unique_id=429080202]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 190.0
-offset_bottom = 150.0
+[node name="PriceTag" type="PanelContainer" unique_id=380885546]
+offset_right = 205.0
+offset_bottom = 197.0
 size_flags_horizontal = 0
 size_flags_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_cfhek")
 script = ExtResource("2_ktoam")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1188394402]
 custom_minimum_size = Vector2(150, 0)
-layout_mode = 0
-offset_right = 208.66953
-offset_bottom = 161.0
+custom_maximum_size = Vector2(205, -1)
+propagate_maximum_size = false
+layout_mode = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_nbfj1")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=2030569374]
@@ -88,6 +91,24 @@ theme_override_fonts/font = ExtResource("2_ncmi6")
 theme_override_font_sizes/font_size = 17
 text = "Cat. Weapon"
 
+[node name="UsableContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=2113068391]
+layout_mode = 2
+
+[node name="UsableLabel" type="Label" parent="PanelContainer/VBoxContainer/UsableContainer" unique_id=1882288119]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5034891, 0.32069993, 0.073178716, 1)
+theme_override_fonts/font = ExtResource("2_ncmi6")
+theme_override_font_sizes/font_size = 14
+text = "Usable by: "
+
+[node name="UsableClasses" type="Label" parent="PanelContainer/VBoxContainer/UsableContainer" unique_id=2122211999]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5034891, 0.32069993, 0.073178716, 1)
+theme_override_fonts/font = ExtResource("2_ncmi6")
+theme_override_font_sizes/font_size = 12
+text = "warrior, cleric, bard, paladin"
+
 [node name="EstValue" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1689623492]
 unique_name_in_owner = true
 layout_mode = 2
@@ -110,7 +131,7 @@ custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5034891, 0.32069993, 0.073178716, 1)
 theme_override_fonts/font = ExtResource("2_ncmi6")
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 13
 text = "practical, traditional, modest, heroic"
 autowrap_mode = 2
 

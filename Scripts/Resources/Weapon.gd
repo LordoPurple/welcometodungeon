@@ -4,10 +4,10 @@ class_name Weapon
 
 @export var durability : int
 @export var max_durability : int
-@export var classes : Array[usable_classes]
+
 @export var weapon_type : weaponTypes
 enum weaponTypes {sword,hammer,axe,bow,crossbow,gun,}
-enum usable_classes {bard,cleric,paladin,ranger,rogue,warrior,warlock,wizard}
+
 @export var handling: handsNeeded
 enum handsNeeded {one_handed,two_handed}
 @export var damage : int
@@ -20,11 +20,7 @@ var blunt : String = "comfortable"
 @export var rarity : float
 
 
-func classes_that_use() -> Array[String]:
-	var usable_classes_list: Array[String] = []
-	for usable_class in classes:
-		usable_classes_list.append(usable_classes.keys()[usable_class])
-	return usable_classes_list
+
 
 func damage_types()->Array[String]:
 	var damage_types : Array[String]

@@ -7,14 +7,14 @@
 script = ExtResource("2_2as51")
 durability = 2
 max_durability = 2
-classes = Array[int]([2, 5, 1])
 resistances = Array[String](["piercing", "bludgeoning", "slashing"])
 move_freedom = 1
 body_location = 1
 color = "white"
-armor_body_size = 2
 item_name = "Gambeson"
 item_type = 2
+body_size = 4
+classes = Array[int]([3, 2, 6])
 est_value = Vector3i(0, 2, 0)
 true_value = Vector3i(0, 2, 0)
 tags = Array[String](["modern"])

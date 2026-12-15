@@ -7,7 +7,7 @@ var mouse_offset = Vector2.ZERO
 var mouse_inside : bool = false
 signal mouse_hovered(item: Node2D)
 signal mouse_unhovered(item: Node2D)
-
+signal dragging_item(on:bool)
 func _process(delta: float) -> void:
 	if dragging and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		dragging = false
@@ -41,6 +41,8 @@ func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 			print("clicked")
 			mouse_offset = position - get_global_mouse_position()
 			dragging = true
+			dragging_item.emit(true)
 		else:
 			dragging = false
+			dragging_item.emit(false)
 	

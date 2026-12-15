@@ -11,6 +11,11 @@ var requests : Array[String]
 
 
 func assign_shopper(_npc : NPC, requestedItems:Array, requestedTags:Array)->void:
+	#Remove old values
+	likes.clear()
+	dislikes.clear()
+	requests.clear()
+
 	npc = _npc
 	charname = npc.char_name()
 	race = npc.get_race()
@@ -19,6 +24,8 @@ func assign_shopper(_npc : NPC, requestedItems:Array, requestedTags:Array)->void
 
 	if npc.get_likes("revealed").size() <= 0:
 		likes.append("Unknown")
+		print("unknown added")
+		print(likes)
 	else:
 		for like in npc.get_likes("revealed"):
 			likes.append(like)
@@ -57,6 +64,13 @@ func assign_shopper(_npc : NPC, requestedItems:Array, requestedTags:Array)->void
 	var requests_string: String = ", ".join(requests)
 	assign_menus()
 func assign_menus()->void:
+	#Clear old values
+	%InfoLikesH.text = ""
+	%InfoLikesV.text = ""
+	%InfoDislikesH.text = ""
+	%InfoDislikesV.text = ""
+	
+	
 	%InfoCharNameH.text = charname
 	%InfoCharNameV.text = charname
 	%RaceH.text = race.capitalize()

@@ -6,9 +6,12 @@ func show_item(item_selecting:Item)->void:
 	%EstValue.text = "Est. Val. "
 	%HighestSold.text = "Highest Sold "
 	%tags.text = ""
-	%ItemName.text = item.get_item_name()
+	var itemsize:String = ""
+	if item.get_body_size() != "medium" and item.get_body_size() != "any":
+		itemsize = " (" + item.get_body_size() + ")"
+	%ItemName.text = item.get_item_name() + itemsize
 	%Category.text = str(item.get_item_type()).capitalize()
-
+	%UsableClasses.text = ", ".join(item.classes_that_use()).capitalize()
 	if item.get_item_type() == "weapon":
 		%Category.text += str(" (" + item.get_weapon_type().capitalize() + ")")
 		if item.weapon_handling() == "two_handed":
@@ -25,3 +28,4 @@ func show_item(item_selecting:Item)->void:
 	for tag in item.get_item_tags():
 		%tags.text += tag + "  "
 	show()
+	reset_size()

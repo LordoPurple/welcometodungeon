@@ -61,6 +61,7 @@ func _on_item_clicked(icon) -> void:
 	if %InventoryPopupSelection.get_child_count() > 0:
 		for child in %InventoryPopupSelection.get_children():
 			child.queue_free()
+	
 	var itemType : String = icon.get_item_type()
 	if icon.is_stack():
 		print("Showing a stack of ", itemType)
@@ -83,6 +84,9 @@ func _on_item_clicked(icon) -> void:
 		if currently_explored_stack:
 			currently_explored_stack.change_count(-1)
 		%PopupWindow.visible = false
+func cancel_clicked()->void:
+	if currently_explored_stack:
+		currently_explored_stack.change_count(1)
 func remove_item_from_menu(item:Item)->void:
 	var item_type: String = item.get_item_type()
 	item_inventory[item_type].erase(item)
@@ -100,6 +104,13 @@ func remove_item_from_menu(item:Item)->void:
 		
 	currently_explored_stack = null
 	currently_dragging = false
+func add_item_to_inventory(item:Item)->void:
+	var item_type: String = item.get_item_type()
+	item_inventory[item_type].append(item)
+	StoreInfo.itemInventory[item_type].append(item)
+	item_inventory.clear()
+	populate_inventory()
+	populate_inventory_menu()
 func cancel_drag()->void:
 	currently_dragging = false
 	if currently_explored_stack:

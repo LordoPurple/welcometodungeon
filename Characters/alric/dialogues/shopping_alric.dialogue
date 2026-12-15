@@ -46,9 +46,7 @@ $> charbody.expression("frown","angry","raised","default")
 % Alric: Not the biggest fan of that.
 %% Alric: That's not my style.
 => END
-~ missingitem
-% Alric: Oh, do you not have what I need?
-% Alric: Um, I'd really prefer at least some of what I asked for.
+
 => END
 ~ completepurchase
 $> charbody.expression("smile","default","default","default")
@@ -67,7 +65,7 @@ $> charbody.expression("frown","default","raised","default")
 ~ missingrequest
 $> charbody.expression("frown","sarcastic","default","raised")
 % Alric: Oh, do you not have what I need?
-% Alric: I had something specific in mind. Do you have any?
+% Alric: Um, I'd really prefer at least some of what I asked for.
 => END
 ~ partialacceptance
 $> charbody.expression("smile","sad","default","raised")
@@ -84,3 +82,15 @@ $> charbody.expression("frown","sarcastic_side","default","default")
 % Alric: Uhh nah.
 % Alric: That doesn't really work for me.
 => END
+
+~ toosmall
+Alric: Oh that's way too small for me.
+=> END
+~ toobig
+Alric: That's a little large on me.
+=> END
+~ wrongclass
+Alric: Uhh, I can't use that. I'm a Warrior.
+=> END
+~ fitting
+Alric: WARNING: THIS DIALOGUE SHOULD NOT BE PLAYING

@@ -15,11 +15,15 @@ const SPOTFINDER = preload("uid://bp2yl5wed2yj7")
 var remaining_patience: int = 10
 ## UI
 @onready var price_tag: Control = %PriceTag
-var hovered_item: Node2D = null
+@onready var price_tag_allowed : bool = false
+@onready var shopper_info: Control = %ShopperInfo
+
 @onready var inventory_menu_open : bool = false
 @onready var inventory_menu_locked : bool = false
+@onready var shopper_info_showing : bool = false
 ## Item Dragging
 @onready var dragging_item : bool = false
+@onready var adding_item : bool = false
 @onready var drag_preview : Sprite2D
 @onready var allow_dropping : bool = false
 @onready var items_on_counter: Array[Item]
@@ -31,7 +35,7 @@ var haggling_items: Dictionary[Item, int] = {}
 var refused_items: Array[Item] = []
 var requested_items : Array[Dictionary] = []
 var requested_tags : Array[String] = []
-
+var unusable_items : Dictionary[Item,String]
 
 func _ready() -> void:
 	%StockMenuContainer.stock_dragging.connect(drag_item)
@@ -56,15 +60,18 @@ func _ready() -> void:
 	dialog_bubble.dialogue_label.finished_typing.connect(talkinganimate.bind(false))
 	dialog_bubble.dialogue_label.skipped_typing.connect(talkinganimate.bind(false))
 func _process(delta: float) -> void:
-	if dragging_item:
+	if adding_item:
 		price_tag.hide()
 		drag_preview.global_position = get_viewport().get_mouse_position()
 		if %CounterItemHolder.get_global_rect().has_point(get_viewport().get_mouse_position()):
 			allow_dropping = true
 		else:
 			allow_dropping = false
-	if price_tag.visible:
-		price_tag.global_position = get_viewport().get_mouse_position()- price_tag.size / 2 + Vector2(0,-120)
+	if dragging_item:
+		price_tag.hide()
+		
+	price_tag.global_position = get_viewport().get_mouse_position()- price_tag.size / 2 + Vector2(0,-120)
+	#price_tag.global_position = Vector2(50,0)
 		
 func set_counter()->void:
 	var spot_finder : Node3D = SPOTFINDER.instantiate()
@@ -86,27 +93,21 @@ func set_furniture()->void:
 			furniture_added.global_position = Vector3(placement.x*.5,0.25,placement.y*.5)
 			furniture_added.rotation_degrees.y = -rotation_set
 			%Furniture.add_child(furniture_added)
-func inventory_menu_is_open(on:bool)->void:
+func dragging_item_active(on:bool)->void:
 	if on:
-		inventory_menu_open = true
-		%ShopperInfo.swap("horizontal")
+		print("draggin true")
+		dragging_item = true
 	else:
-		%ShopperInfo.swap("vertical")
-		inventory_menu_open = false
-func await_player_input(on:bool)->void:
-	dialog_bubble.await_player_input(on)
-func drag_item(item:PanelContainer)->void:
-	print("receiving signal")
-	drag_preview = ScenePaths.ITEM_DRAG_PREVIEW.instantiate()
-	%CounterItemHolder.add_child(drag_preview)
-	drag_preview.begin_dragging(item.item_reference())
-	dragging_item = true
-	inventory_menu_open = false
-	%StockMenuContainer.deactivate_menu()
+		print("draggin false")
+		dragging_item = false
+		if price_tag_allowed:
+			show_item_pricetag(price_tag.item)
+
 ## ------------ NPC CONTROLS
 func NPC_arrival()->void:
 	return
 func NPC_speak(dialogueChoice:String,cueSelect:String = "NA")->void:
+	price_tag.hide()
 	var dialog : Dictionary = DialogueChooser.get_dialogue(current_NPC.get_ID(),dialogueChoice)
 	var cue : String
 	if cueSelect == "NA":
@@ -117,7 +118,8 @@ func NPC_speak(dialogueChoice:String,cueSelect:String = "NA")->void:
 	DialogueManager.show_dialogue_balloon_scene(dialog_bubble,dialog["resource"],cue,[{"bubble" = dialog_bubble}])
 	#DialogueManager.show_dialogue_balloon_scene(dialog_bubble,char_dialog,"test",[{"bubble" = dialog_bubble}])
 	await DialogueManager.dialogue_ended
-	%ShopperInfo.show()
+	if shopper_info_showing:
+		%ShopperInfo.show()
 	
 func animate_NPC(bodypart:String,anim:String)->void:
 	shopper_1.body_anim(bodypart,anim)
@@ -126,10 +128,7 @@ func talkinganimate(on:bool)->void:
 		animate_NPC("head","talking")
 	else:
 		animate_NPC("head","default")
-func _on_ledgerbutton_pressed() -> void:
-	if !inventory_menu_open and !inventory_menu_locked:
-		inventory_menu_open = true
-		%StockMenuContainer.activate_menu()
+
 
 
 func NPC_leave()->void:
@@ -189,7 +188,7 @@ func end_conversation()->void:
 ##---- Sales Management
 func start_sale()->void:
 	%ShopperInfo.swap("vertical")
-	%ShopperInfo.show()
+	#%ShopperInfo.show()
 	purchase_receipt.show()
 func fill_requests() -> void:
 	#Add specific tag requests
@@ -244,20 +243,31 @@ func set_request(requestType: String, request: String) -> void:
 		print("Wrong request type")
 		return
 	requested_items.append(new_request)
-
 func requests_satisfied() -> bool:
 	var requested_item_found: bool = false
-	var items_on_counter: Array = %CounterItemHolder.get_children()
+
 	for request in requested_items:
 		for counteritem in items_on_counter:
-			var item: Item = counteritem.get_item()
+			var item: Item = counteritem
 			var item_matches: bool = false
+
+			# Check body size
+			if item.get_body_size() != "any" and item.get_body_size() != current_NPC.get_body_size():
+				continue
+
+			# Check class compatibility
+			if item.get_item_type() == "weapon" or item.get_item_type() == "armor":
+				if not item.classes_that_use().has(current_NPC.char_class()):
+					continue
+
 			if request["type"] == "weapon" and item.get_item_type() == "weapon":
-				var weapon_type_matches: bool = request["weapon_type"].is_empty() or request["weapon_type"].has(counteritem.get_item().get_weapon_type())
-				var handling_matches: bool = request["handling"] == "either" or request["handling"] == counteritem.get_item().weapon_handling()
+				var weapon_type_matches: bool = request["weapon_type"].is_empty() or request["weapon_type"].has(item.get_weapon_type())
+				var handling_matches: bool = request["handling"] == "either" or request["handling"] == item.weapon_handling()
 				item_matches = weapon_type_matches and handling_matches
+
 			elif request["type"] == "armor" and item.get_item_type() == "armor":
-				item_matches = request["subtype"] == "" or request["subtype"] == counteritem.get_item().slot_worn() + "_armor"
+				item_matches = request["subtype"] == "" or request["subtype"] == item.slot_worn() + "_armor"
+
 			if item_matches:
 				requested_item_found = true
 
@@ -267,10 +277,9 @@ func requests_satisfied() -> bool:
 	return true
 func tags_satisfied() -> int:
 	var satisfied_tags: Array[String] = []
-	var items_on_counter: Array = %CounterItemHolder.get_children()
 	for request in requested_items:
 		for counteritem in items_on_counter:
-			var item: Item = counteritem.get_item()
+			var item: Item = counteritem
 			var item_matches: bool = false
 			if request["type"] == "weapon" and item.get_item_type() == "weapon":
 				var weapon_type_matches: bool = request["weapon_type"].is_empty() or request["weapon_type"].has(item.get_weapon_type())
@@ -286,8 +295,11 @@ func tags_satisfied() -> int:
 						satisfied_tags.append(tag)
 
 	return satisfied_tags.size()
-
-	
+func deny_purchase(reason:String)->void:
+	if reason == "missingrequest":
+		NPC_speak("shopping","missingrequest")
+	if reason == "unusable":
+		NPC_speak("shopping","missingrequest")
 func sales_attempt()->void:
 	inventory_menu_locked = true
 	var items_and_prices : Dictionary[Item, Vector3] = purchase_receipt.get_items_and_prices()
@@ -442,11 +454,11 @@ func evaluate_price(item: Item, asking_price: int, remaining_money:int,budget_ra
 	var personal_value: float = willingness_to_buy[item]
 	var item_need : float = get_item_need(item)
 	var price_ratio: float = float(asking_price) / personal_value
-
-	print("Available money: ", remaining_money)
-	print("Personal value: ", personal_value)
-	print("Asking price: ", asking_price)
-	print("Price ratio: ", price_ratio)
+#
+	#print("Available money: ", remaining_money)
+	#print("Personal value: ", personal_value)
+	#print("Asking price: ", asking_price)
+	#print("Price ratio: ", price_ratio)
 	
 	if asking_price > remaining_money:
 		print("NPC will refuse this item (not enough money)")
@@ -525,6 +537,7 @@ func check_item_preferences(item: Item) -> String:
 
 	return "accepted"
 func finalize_purchase(success:bool=true)->void:
+	print("Finalized purchase?")
 	await_player_input(false)
 	purchase_receipt.hide()
 	if queued_dialogue == "":
@@ -543,26 +556,27 @@ func finalize_purchase(success:bool=true)->void:
 		PlayerManager.highest_sold_value(item,accepted_items[item])
 		print(PlayerManager.highest_sold_value(item))
 		current_NPC.add_to_inventory(item)
-		
-		#Add to relationship with player if items have "Likes" tag matches
-		#var has_like: bool = false
-		#for tag in item.get_item_tags():
-			#if current_NPC.get_likes().has(tag): 
-				#has_like = true
-				#break
-		#if has_like:
-			#current_NPC.change_relationship("player",1)
-			
-		#Equip the item if it's better than what they're wearing
+
 		if item.get_item_type() == "armor":
 			var equipped_item: Item = current_NPC.get_equipped_armor(item.slot_worn())
 			if equipped_item == null or item.get_durability() > equipped_item.get_durability():
 				current_NPC.equip_item(item)
 		
-		
 		for node in %CounterItemHolder.get_children():
 			if node.get_item() == item:
-				node.queue_free()
+				var tween: Tween = create_tween()
+				tween.set_parallel(true)
+				tween.tween_property(node, "position:y", node.position.y - 130, 0.8)
+				tween.tween_property(node, "modulate:a", 0.0, 0.6)
+				tween.chain().tween_callback(node.queue_free)
+		await get_tree().create_timer(0.7).timeout
+		for node in %CounterItemHolder.get_children():
+			%StockMenuContainer.add_item_to_inventory(node.get_item())
+			var tween: Tween = create_tween()
+			tween.set_parallel(true)
+			tween.tween_property(node, "position:y", node.position.y + 130, 0.8)
+			tween.tween_property(node, "modulate:a", 0.0, 0.6)
+			tween.chain().tween_callback(node.queue_free)
 	StoreInfo.add_money(purchase_receipt.get_total())
 	print("The store not has ", StoreInfo.money_in_chest.x, "g,", StoreInfo.money_in_chest.y, "s, ", StoreInfo.money_in_chest.z, "c")
 
@@ -574,18 +588,30 @@ func place_item_on_counter(item:Item)->void:
 	new_node.assign_item(item)
 	new_node.mouse_hovered.connect(show_item_pricetag)
 	new_node.mouse_unhovered.connect(hide_item_pricetag)
+	new_node.dragging_item.connect(dragging_item_active)
 	%CounterItemHolder.add_child(new_node)
-	if dragging_item:
+	if adding_item:
 		new_node.global_position = %CounterItemHolder.get_global_mouse_position()
 		purchase_receipt.add_to_sale(item)
 		%StockMenuContainer.remove_item_from_menu(item)
 	else:
-		#place in preselected spot
+		#place in preselected spot (gonna be used when NPCs place items)
 		return
 	items_on_counter.append(item)
+	if (item.get_body_size() != current_NPC.get_body_size()) and item.get_body_size() != "any":
+		print("Item size: ",item.get_body_size())
+		print("NPC body size: ")
+		NPC_speak("shopping",current_NPC.body_size_compare(item.get_body_size()))
+	elif item.get_item_type() == "weapon" or item.get_item_type() == "armor":
+		if !item.classes_that_use().has(current_NPC.char_class()):
+			NPC_speak("shopping","wrongclass")
+			pass
+	
 	return
 func clean_up_purchase()->void:
-	
+	items_on_counter.clear()
+	requested_items.clear()
+	requested_tags.clear()
 	purchase_receipt.toss_receipt()
 	accepted_items.clear()
 	haggling_items.clear()
@@ -594,25 +620,67 @@ func clean_up_purchase()->void:
 	inventory_menu_locked = false
 ##---------- Inputs
 func _input(event):
+	if Input.is_action_just_pressed("cancel"):
+		if adding_item:
+			%CounterItemHolder.add_child(drag_preview)
+			drag_preview.queue_free()
+			adding_item = false
+			$%StockMenuContainer.cancel_clicked()
+			return
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and (event.pressed or event.is_released()):
-			if dragging_item and allow_dropping:
+			if adding_item and allow_dropping:
 				var item_being_dragged : Item = drag_preview.get_dragged_item()
 				place_item_on_counter(item_being_dragged)
-				dragging_item = false
+				adding_item = false
 				drag_preview.queue_free()
-
-func hide_item_pricetag(item: Item) -> void:
-	if price_tag.item == item:
-		price_tag.hide()
-
+func _on_ledgerbutton_pressed() -> void:
+	if !inventory_menu_open and !inventory_menu_locked:
+		inventory_menu_open = true
+		%StockMenuContainer.activate_menu()
+func _on_shopper_info_button_pressed() -> void:
+	if shopper_info_showing:
+		shopper_info_showing = false
+		shopper_info.hide()
+	else:
+		shopper_info_showing = true
+		shopper_info.show()
+func inventory_menu_is_open(on:bool)->void:
+	if on:
+		inventory_menu_open = true
+		shopper_info.swap("horizontal")
+	else:
+		shopper_info.swap("vertical")
+		inventory_menu_open = false
 func swap_shopper_info(vertorhor:String)->void:
 	if vertorhor == "vertical":
-		%ShopperInfo.swap("vertical")
+		shopper_info.swap("vertical")
 	if vertorhor == "horizontal":
-		%ShopperInfo.swap("horizontal")
+		shopper_info.swap("horizontal")
+func hide_item_pricetag(item: Item) -> void:
+	%PriceTagTimer.stop()
+	price_tag_allowed = false
+	if price_tag.item == item:
+		price_tag.hide()
+	else:
+		price_tag.show_item(price_tag.item)
 func show_item_pricetag(item: Item) -> void:
-	price_tag.show_item(item)
+	%PriceTagTimer.stop()
+	price_tag_allowed = true
+	price_tag.item = item
+	if !dragging_item:
+		%PriceTagTimer.start()
+func await_player_input(on:bool)->void:
+	dialog_bubble.await_player_input(on)
+func drag_item(item:PanelContainer)->void:
+	print("receiving signal")
+	drag_preview = ScenePaths.ITEM_DRAG_PREVIEW.instantiate()
+	%CounterItemHolder.add_child(drag_preview)
+	drag_preview.begin_dragging(item.item_reference())
+	adding_item = true
+	inventory_menu_open = false
+	%StockMenuContainer.deactivate_menu()
+		
 ## --------- Dialogue Helpers
 func prefs(character:String, typeofpref:String, numberofprefs:int = 0, in_dialogue:bool = true)->String:
 	var sentence : String = ""
@@ -690,3 +758,5 @@ func get_request_text(item_type: String) -> String:
 		return sentence
 
 	return ""
+func _on_price_tag_timer_timeout() -> void:
+	price_tag.show_item(price_tag.item)

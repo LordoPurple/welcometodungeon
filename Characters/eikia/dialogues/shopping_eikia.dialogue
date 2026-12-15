@@ -34,7 +34,8 @@ $> charbody.expression("frown","default","raised","default")
 => END
 
 ~ missingrequest
-%% Eikia: Are you unable to fulfil my request?
+$> charbody.expression("frown","default","raised","default")
+%% Eikia: Are you unable to fulfill my request?
 => END
 
 ~ partialacceptance

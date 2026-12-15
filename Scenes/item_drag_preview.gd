@@ -6,6 +6,7 @@ func begin_dragging(item:Item)->void:
 	item_being_dragged = item
 	texture = item.item_image
 func clear_preview()->void:
+	texture = null
 	item_being_dragged = null
 func get_dragged_item()->Item:
 	return item_being_dragged

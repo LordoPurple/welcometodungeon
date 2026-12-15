@@ -26,13 +26,21 @@ metadata/_custom_type_script = "uid://bnael3r43unfc"
 script = ExtResource("15_p0eu0")
 character_name = "Eikia"
 character_ID = "eikia"
-body_type = 4
+body_size = 3
 character_class = "paladin"
 species = "faun"
-preferred_weapons = Array[String](["greataxe", "longsword"])
+preferred_weapons = Array[String](["axe", "sword"])
+preferred_handling = 2
 preferred_armor = Array[String](["heavy"])
 likes = Array[String](["green", "natural", "risque", "metal", "drug", "holy"])
 dislikes = Array[String](["black", "modern", "heretical"])
+needs = Dictionary[String, float]({
+"chest_armor": 0.0,
+"feet_armor": 0.0,
+"head_armor": 0.0,
+"legs_armor": 0.0,
+"weapon": 1.0
+})
 frugality = 40
 stats = Dictionary[String, int]({
 "Damage": 0,

@@ -3,6 +3,10 @@ class_name Item
 
 @export var item_name : String
 @export var item_type : itemType
+@export var body_size : bodySize
+enum bodySize {any,tiny,small,medium,large}
+@export var classes : Array[usable_classes]
+enum usable_classes {any,bard,cleric,paladin,ranger,rogue,warrior,warlock,wizard}
 @export var storage_location: storageLocation
 enum storageLocation {storage,back_of_store,front_of_store}
 var back_of_store:String = "back_of_store"
@@ -42,6 +46,13 @@ func get_est_value()->Vector3i:
 	return est_value
 func get_true_value()->Vector3i:
 	return true_value
+func get_body_size()->String:
+	return bodySize.keys()[body_size]
+func classes_that_use() -> Array[String]:
+	var usable_classes_list: Array[String] = []
+	for usable_class in classes:
+		usable_classes_list.append(usable_classes.keys()[usable_class])
+	return usable_classes_list
 ## Set Values
 func assign_name(newname : String)->void:
 	item_name = newname

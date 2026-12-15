@@ -8,13 +8,8 @@ const UNEQUIPPED = preload("uid://cpa3m3c7cw8ff")
 @export_group("Narrative Info")
 @export var character_name:String
 @export var character_ID:String
-@export var body_type: bodyType
-var all : String = "all"
-var tiny : String = "tiny"
-var small : String = "small"
-var mmedium : String = "medium"
-var large : String = "large"
-enum bodyType {all,tiny,small,medium,large}
+@export var body_size: bodySize
+enum bodySize {tiny,small,medium,large}
 @export var character_class : String
 @export var species : String
 #endregion
@@ -115,6 +110,39 @@ func get_money_held()->Vector3i:
 	return money_on_hand
 func get_race()->String:
 	return species
+func get_body_size()->String:
+	return bodySize.keys()[body_size]
+func body_size_compare(bodysizecomparing:String)->String:
+	match get_body_size():
+		"tiny":
+			if bodysizecomparing == "tiny":
+				return "fitting"
+			else:
+				return "toobig"
+		"small":
+			match bodysizecomparing:
+				"tiny":
+					return "toosmall"
+				"small":
+					return "fitting"
+			return "toobig"
+		"medium":
+			match bodysizecomparing:
+				"tiny":
+					return "toosmall"
+				"small":
+					return "toosmall"
+				"medium":
+					return "fitting"
+			
+			return "toobig"
+		"large":
+			if bodysizecomparing == "large":
+				return "fitting"
+			else:
+				return "toosmall"
+			
+	return "fitting"
 func get_stat(stat_name: String) -> int:
 	return stats.get(stat_name, 0)
 func get_needs()->Dictionary:

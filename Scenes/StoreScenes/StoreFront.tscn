@@ -9,8 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://ikpbqew6x737" path="res://Dialogues/Bubbles/default_balloon.tscn" id="4_olyi8"]
 [ext_resource type="Texture2D" uid="uid://dse3wsuthi2r5" path="res://Art/catalog_book_default.png" id="7_07n8g"]
 [ext_resource type="Texture2D" uid="uid://dessbqkqats4d" path="res://Art/catalog_book_default_hovered.png" id="8_5f51a"]
+[ext_resource type="Texture2D" uid="uid://dj6cxtc43qvo0" path="res://Art/Menus/shopperinfoButton.png" id="9_ir1k3"]
 [ext_resource type="PackedScene" uid="uid://cuwnrbod4msxw" path="res://Scenes/StoreScenes/purchase_receipt.tscn" id="10_hsu7a"]
 [ext_resource type="PackedScene" uid="uid://csq1e3upasfvn" path="res://Scenes/StoreScenes/stock_menu.tscn" id="10_m1lmt"]
+[ext_resource type="Texture2D" uid="uid://ew457vk0eoko" path="res://Art/Menus/shopperinfoButton_hovered.png" id="10_wynxe"]
 [ext_resource type="PackedScene" uid="uid://cghtd20i7v0pm" path="res://Scenes/StoreScenes/shopper_info.tscn" id="13_i5dpp"]
 [ext_resource type="PackedScene" uid="uid://bacew46r0yjfs" path="res://Scenes/StoreScenes/price_tag_popup.tscn" id="15_wynxe"]
 
@@ -18,7 +20,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ypttd"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xfv8g"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ir1k3"]
 
 [node name="StoreFront" type="Node3D" unique_id=115642855 node_paths=PackedStringArray("dialog_bubble", "store_room")]
 script = ExtResource("1_shqr8")
@@ -74,20 +76,28 @@ size_flags_vertical = 8
 mouse_filter = 2
 texture = ExtResource("2_0713y")
 
-[node name="CounterItemHolder" type="PanelContainer" parent="CanvasLayer/PanelContainer/Counter" unique_id=1488259833]
+[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/PanelContainer/Counter" unique_id=1720431007]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 78
+theme_override_constants/margin_bottom = 73
+
+[node name="CounterItemHolder" type="PanelContainer" parent="CanvasLayer/PanelContainer/Counter/MarginContainer3" unique_id=1488259833]
 unique_name_in_owner = true
 z_index = 10
 y_sort_enabled = true
-custom_minimum_size = Vector2(375, 45)
+custom_minimum_size = Vector2(341.505, 45)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxEmpty_xfv8g")
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ir1k3")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer/Counter" unique_id=1986798598]
 layout_mode = 2
 mouse_filter = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 74
 theme_override_constants/margin_right = 287
 theme_override_constants/margin_bottom = 11
 
@@ -99,6 +109,20 @@ size_flags_horizontal = 4
 size_flags_vertical = 8
 texture_normal = ExtResource("7_07n8g")
 texture_hover = ExtResource("8_5f51a")
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/PanelContainer/Counter" unique_id=1668315614]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 43
+theme_override_constants/margin_right = 428
+theme_override_constants/margin_bottom = 85
+
+[node name="ShopperInfoButton" type="TextureButton" parent="CanvasLayer/PanelContainer/Counter/MarginContainer2" unique_id=1959192850]
+unique_name_in_owner = true
+z_index = 5
+layout_mode = 2
+texture_normal = ExtResource("9_ir1k3")
+texture_hover = ExtResource("10_wynxe")
 
 [node name="PurchaseReceipt" parent="CanvasLayer" unique_id=531972534 node_paths=PackedStringArray("Store") instance=ExtResource("10_hsu7a")]
 unique_name_in_owner = true
@@ -121,9 +145,16 @@ mouse_filter = 0
 unique_name_in_owner = true
 visible = false
 z_index = 20
+offset_right = 218.66953
+
+[node name="PriceTagTimer" type="Timer" parent="CanvasLayer/PriceTag" unique_id=679936440]
+unique_name_in_owner = true
+wait_time = 0.5
+one_shot = true
 
 [node name="ShopperInfo" parent="CanvasLayer" unique_id=1808925742 instance=ExtResource("13_i5dpp")]
 unique_name_in_owner = true
+visible = false
 z_index = 9
 
 [node name="PlayerView" type="Camera3D" parent="." unique_id=1277284288]
@@ -137,3 +168,5 @@ fov = 70.0
 unique_name_in_owner = true
 
 [connection signal="pressed" from="CanvasLayer/PanelContainer/Counter/MarginContainer/ledgerbutton" to="." method="_on_ledgerbutton_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/Counter/MarginContainer2/ShopperInfoButton" to="." method="_on_shopper_info_button_pressed"]
+[connection signal="timeout" from="CanvasLayer/PriceTag/PriceTagTimer" to="." method="_on_price_tag_timer_timeout"]

@@ -7,11 +7,11 @@
 script = ExtResource("1_idbf5")
 durability = 2
 max_durability = 2
-classes = Array[int]([2, 5, 0])
 damage = 2
 weap_damage_type = Array[int]([0, 1])
 item_name = "Iron Long Sword"
 item_type = 1
+classes = Array[int]([3, 6, 1])
 est_value = Vector3i(0, 2, 0)
 true_value = Vector3i(0, 2, 0)
 tags = Array[String](["practical", "traditional", "modest", "heroic"])
