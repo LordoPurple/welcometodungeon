@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MonsterAttack" format=3 uid="uid://ccpo26oxlklep"]
+
+[ext_resource type="Script" uid="uid://cgmkfvq4eugua" path="res://Dungeon/DungeonResources/MonsterAttack.gd" id="1_133qo"]
+
+[resource]
+script = ExtResource("1_133qo")
+damage_die = 6
+number_of_dice = 1
+attack_type = 3
+metadata/_custom_type_script = "uid://cgmkfvq4eugua"

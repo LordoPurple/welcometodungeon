@@ -10,6 +10,7 @@ durability = 2
 max_durability = 2
 damage = 2
 weap_damage_type = Array[int]([0, 1])
+die_used = 1
 item_name = "Iron Long Sword"
 item_type = 1
 classes = Array[int]([3, 6, 1])

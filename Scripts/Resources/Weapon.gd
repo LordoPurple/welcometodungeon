@@ -13,9 +13,11 @@ enum handsNeeded {one_handed,two_handed}
 @export var damage : int
 @export var weap_damage_type : Array[damageType]
 enum damageType {slashing,piercing,blunt}
-var slashing : String = "restrictive"
-var piercing : String = "fitting"
-var blunt : String = "comfortable"
+@export var stat_used : statsUsed
+@export var die_used: damageDice
+@export var number_of_die: int
+enum damageDice {d6,d8,d10,d12,d20}
+enum statsUsed {strength,dexterity,intelligence}
 @export var magic : Array[String]
 @export var rarity : float
 

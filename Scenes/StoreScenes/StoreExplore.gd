@@ -69,8 +69,7 @@ func set_floor_size() -> void:
 	wall_tilemap.set_cell(Vector2i(floor_x, floor_y), 0, Vector2i(2, 0), 2)
 	# Bottom-left: 270°
 	wall_tilemap.set_cell(Vector2i(-1, floor_y), 0, Vector2i(2, 0), 3)
-	walls_layer.size = Vector2((floor_x * tile_size + walls_margin * 2), (floor_y * tile_size + walls_margin * 2))
-	walls_layer.position = Vector2(-walls_margin,-walls_margin)
+
 
 
 func _input(event):

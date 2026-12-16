@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Monster" format=3 uid="uid://c5rwoojwt8pvl"]
+
+[ext_resource type="Script" uid="uid://cqpvmq3003alj" path="res://Dungeon/Monster.gd" id="1_jjxjg"]
+[ext_resource type="Script" uid="uid://cgmkfvq4eugua" path="res://Dungeon/DungeonResources/MonsterAttack.gd" id="1_l3k1y"]
+[ext_resource type="Resource" uid="uid://ccpo26oxlklep" path="res://Dungeon/Monsters/Level1/goo_boy/attacks/splash.tres" id="2_mvmcw"]
+
+[resource]
+script = ExtResource("1_jjxjg")
+health = 5
+attacks = Array[ExtResource("1_l3k1y")]([ExtResource("2_mvmcw")])
+metadata/_custom_type_script = "uid://cqpvmq3003alj"

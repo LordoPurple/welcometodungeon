@@ -114,6 +114,7 @@ enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 
 folder_colors={
 "res://Characters/": "orange",
+"res://Dungeon/": "red",
 "res://Items/": "green",
 "res://Scenes/": "yellow",
 "res://Scripts/": "red",

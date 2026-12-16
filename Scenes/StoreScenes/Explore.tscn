@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://p0k43bacaw6f"]
 
 [ext_resource type="Script" uid="uid://ygpwdieg57nj" path="res://Scenes/StoreScenes/StoreExplore.gd" id="1_k2rkg"]
-[ext_resource type="PackedScene" uid="uid://c6gkrxoq1rnfl" path="res://Scenes/Walls.tscn" id="2_6skgb"]
 [ext_resource type="Script" uid="uid://dshqr4vicq7i8" path="res://Scenes/StoreScenes/camera_2d.gd" id="2_28q53"]
 [ext_resource type="TileSet" uid="uid://dq082g0ro2cln" path="res://floor_tile_set.tres" id="3_28q53"]
 [ext_resource type="Texture2D" uid="uid://b0rkmx5nk3qi6" path="res://Art/Tiles/woodtile.png" id="4_28q53"]
@@ -22,14 +21,13 @@ sources/0 = SubResource("TileSetAtlasSource_b34jx")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7tt32"]
 
-[node name="Store" type="Node2D" unique_id=1329496175 node_paths=PackedStringArray("floor_tilemap", "wall_tilemap", "furniture_inventory_menu", "select_indicator", "stand_indicator", "walls_layer")]
+[node name="Store" type="Node2D" unique_id=1329496175 node_paths=PackedStringArray("floor_tilemap", "wall_tilemap", "furniture_inventory_menu", "select_indicator", "stand_indicator")]
 script = ExtResource("1_k2rkg")
 floor_tilemap = NodePath("FloorLayer")
 wall_tilemap = NodePath("WallLayer")
 furniture_inventory_menu = NodePath("CanvasLayer/PanelContainer/FurnitureInventory")
 select_indicator = NodePath("SelectIndicator")
 stand_indicator = NodePath("RefNodes/StandingIndicator")
-walls_layer = NodePath("TextureRect")
 floor_size = Vector2i(5, 5)
 counter_startpoint = Vector2i(1, 1)
 
@@ -37,8 +35,6 @@ counter_startpoint = Vector2i(1, 1)
 position = Vector2(147, 105)
 zoom = Vector2(0.82, 0.82)
 script = ExtResource("2_28q53")
-
-[node name="TextureRect" parent="." unique_id=873673850 instance=ExtResource("2_6skgb")]
 
 [node name="FloorLayer" type="TileMapLayer" parent="." unique_id=171698960]
 texture_filter = 1
