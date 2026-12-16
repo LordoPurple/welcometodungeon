@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Monster" format=3 uid="uid://cqaggiadx7u26"]
+
+[ext_resource type="Script" uid="uid://cgmkfvq4eugua" path="res://Dungeon/DungeonResources/MonsterAttack.gd" id="1_v4u8o"]
+[ext_resource type="Script" uid="uid://cqpvmq3003alj" path="res://Dungeon/Monster.gd" id="2_l3yxv"]
+
+[resource]
+script = ExtResource("2_l3yxv")
+metadata/_custom_type_script = "uid://cqpvmq3003alj"

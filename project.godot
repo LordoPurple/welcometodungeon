@@ -28,6 +28,7 @@ StateManager="*uid://df3jvaqg3eder"
 PlayerManager="*uid://rsqfbmdb5um2"
 DialogueChooser="*uid://blvq3vgg0sr4"
 AudioManager="*uid://lmfsf0ch0q51"
+DungeonManager="*uid://cbioogsyjyvfx"
 
 [dialogue_manager]
 
