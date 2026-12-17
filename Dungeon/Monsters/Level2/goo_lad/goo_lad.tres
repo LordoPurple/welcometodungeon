@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Monster" format=3 uid="uid://dwvaav1xnt8b5"]
+
+[ext_resource type="Script" uid="uid://cgmkfvq4eugua" path="res://Dungeon/DungeonResources/MonsterAttack.gd" id="1_3niaa"]
+[ext_resource type="Resource" uid="uid://qm3r0legy8hh" path="res://Dungeon/Monsters/Level2/goo_lad/attacks/splash.tres" id="2_ijs2h"]
+[ext_resource type="Script" uid="uid://cqpvmq3003alj" path="res://Dungeon/Monster.gd" id="3_abluo"]
+
+[resource]
+script = ExtResource("3_abluo")
+level = 2
+monster_name = "Goo Lad"
+monster_ID = "goo_lad"
+health = 6
+evasion = 4
+attacks = Array[ExtResource("1_3niaa")]([ExtResource("2_ijs2h")])
+metadata/_custom_type_script = "uid://cqpvmq3003alj"

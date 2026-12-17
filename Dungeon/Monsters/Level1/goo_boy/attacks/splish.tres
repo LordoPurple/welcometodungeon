@@ -4,7 +4,9 @@
 
 [resource]
 script = ExtResource("1_133qo")
-damage_die = 6
+attack_name = "Splish"
+damage_die = 4
 number_of_dice = 1
+number_of_attacks = 1
 attack_type = 3
 metadata/_custom_type_script = "uid://cgmkfvq4eugua"

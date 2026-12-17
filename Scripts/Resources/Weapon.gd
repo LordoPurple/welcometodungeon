@@ -16,7 +16,7 @@ enum damageType {slashing,piercing,blunt}
 @export var stat_used : statsUsed
 @export var die_used: damageDice
 @export var number_of_die: int
-enum damageDice {d6,d8,d10,d12,d20}
+enum damageDice {d4 = 4, d6 =6,d8=8,d10 = 10,d12 = 12,d20 = 20}
 enum statsUsed {strength,dexterity,intelligence}
 @export var magic : Array[String]
 @export var rarity : float

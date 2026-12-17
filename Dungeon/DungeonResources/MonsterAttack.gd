@@ -1,7 +1,8 @@
 extends Resource
 class_name MonsterAttack
+@export var attack_name:String
 @export var damage_die:damageDice
-enum damageDice {D6 = 6, D8 = 8, D10 = 10, D12 = 12, D20 = 20}
+enum damageDice {d4 = 4, d6 = 6, d8 = 8, d10 = 10, d12 = 12, d20 = 20}
 @export var number_of_dice:int
 @export var number_of_attacks:int
 @export var attack_type:attackTypes

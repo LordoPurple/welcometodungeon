@@ -3,11 +3,11 @@ res://Characters/alric/AlricInfo.tres
 res://Characters/beatrice/BeatriceInfo.tres
 res://Characters/eikia/EikiaInfo.tres
 res://floor_tile_set.tres
-res://Dungeon/Monster.gd
-res://Dungeon/Monsters/Level1/goo_boy/goo_boy.tres
-res://Dungeon/DungeonResources/dungeon_room.gd
 res://Dungeon/DungeonResources/MonsterAttack.gd
+res://Scripts/Resources/Weapon.gd
+res://Dungeon/DungeonResources/dungeon_room.gd
 res://Dungeon/DungeonCrawl.gd
 res://Scripts/GOD SCRIPTS/DungeonManager.gd
-res://Dungeon/Monsters/Level1/regular_rat/attacks/scritch.tres
-res://Dungeon/DungeonResources/Trap.gd
+res://Dungeon/Monsters/Level1/goo_boy/attacks/splash.tres
+res://Dungeon/Monsters/Level2/goo_lad/attacks/splash.tres
+res://Dungeon/Monsters/Level2/goo_lad/goo_lad.tres
