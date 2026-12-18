@@ -29,6 +29,7 @@ func add_room() -> void:
 		if room_counter < rooms_at_depth:
 			var room : Dungeon_Room = generate_room(depth, difficulty)
 			rooms[rooms.size()] = room
+			rooms[rooms.size()].connect_room(rooms[rooms.size()-1])
 			return
 		room_counter -= rooms_at_depth
 

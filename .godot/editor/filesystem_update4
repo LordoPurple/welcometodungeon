@@ -1,0 +1,6 @@
+res://Scenes/StoreScenes/StoreFront.tscn
+res://Characters/alric/AlricInfo.tres
+res://Characters/beatrice/BeatriceInfo.tres
+res://Characters/eikia/EikiaInfo.tres
+res://floor_tile_set.tres
+res://Party.gd

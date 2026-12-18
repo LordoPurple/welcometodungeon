@@ -27,3 +27,9 @@ func player_shop_visitors()->Array[NPC]:
 		if NPC.get_schedule().visiting_player():
 			visiting_NPCs.append(NPC)
 	return visiting_NPCs
+func dungeon_divers()->Array[NPC]:
+	var diving_NPCs: Array[NPC]
+	for NPC in NPCManager.all_NPCs().values():
+		if NPC.get_schedule().dungeon_diving():
+			diving_NPCs.append(NPC)
+	return diving_NPCs

@@ -1,9 +1,6 @@
 extends Node
+var participants : Array[NPC]
 
-#func refresh_rooms()->void:
-	#for roomNo in rooms.keys():
-		#rooms
-		#room_counter += 1
-		#if room_counter == depth_roomsamount[depth_setting]:
-			#depth_setting += 1
-			#room_counter = 0
+func _ready() -> void:
+	for npc in ScheduleManager.dungeon_diving():
+		participants.append(npc)

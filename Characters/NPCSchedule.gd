@@ -2,6 +2,7 @@ extends Resource
 class_name NPCSchedule
 
 @export var visitingplayershop: bool = false
+@export var going_to_dungeon: bool = false
 @export var playvisitpurpose: String
 @export var weekday : int
 @export var dayactivity : String
@@ -21,3 +22,5 @@ func planned_activity(nightorday:String)->String:
 		return nightactivity
 func visiting_player()->bool:
 	return visitingplayershop
+func dungeon_diving()->bool:
+	return going_to_dungeon
