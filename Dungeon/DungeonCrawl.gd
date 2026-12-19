@@ -8,9 +8,6 @@ func _ready() -> void:
 	for npc in ScheduleManager.dungeon_diving():
 		all_participants.append(npc)
 	load_crawlers()
-	#set up first group
-		#set participants current room
-		#advance to next room
 		#see what traps/monsters they face
 		#resolve encounter
 		#repeat until either end is reached or they die
@@ -28,3 +25,7 @@ func load_crawlers()->void:
 		
 func start_crawl(participating:Array[NPC])->void:
 	current_room = DungeonManager.get_room(1)
+func encounter()->void:
+	var enemies : Array[Monster]
+	current_room.get_encounter(current_crawlers.size())
+	

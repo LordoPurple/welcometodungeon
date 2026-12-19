@@ -11,3 +11,7 @@ res://Scripts/Resources/NPC.gd
 res://Scenes/StoreScenes/shopper_info.gd
 res://Dungeon/DungeonResources/dungeon_room.gd
 res://Scenes/StoreScenes/StoreFront.gd
+res://Dungeon/DungeonResources/encounter.gd
+res://Dungeon/Monster.gd
+res://Scripts/Resources/Armor.gd
+res://Dungeon/DungeonResources/MonsterAttack.gd

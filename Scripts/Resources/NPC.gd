@@ -37,15 +37,15 @@ enum weaponhandling {either,one_handed,two_handed}
 @export_group("Stats")
 @export var stats : Dictionary[String,int] = {
 	"HP" : 5,
-	"Evasion" : 0,
-	"Damage" : 0,
-	"Defense" : 0,
-	"Patience" : 0,
-	"Relationship" : 0,
-	"Strength" : 0,
-	"Dexterity" : 0,
-	"Wisdom" : 0,
-	"Intelligence" : 0
+	"evasion" : 0,
+	"damage" : 0,
+	"defense" : 0,
+	"patience" : 0,
+	"relationship" : 0,
+	"strength" : 0,
+	"dexterity" : 0,
+	"wisdom" : 0,
+	"intelligence" : 0
 }
 @export var relationships : Dictionary[String,int] = {
 	"player" : 0
@@ -234,6 +234,16 @@ func change_relationship(charName: String, amount:int)->void:
 	relationships[charName] += amount
 func add_to_inventory(item:Item)->void:
 	inventory.append(item)
+func set_stats(stat_set:String)->void:
+	if stat_set == "defense":
+		var newdefensescore : int = 0
+		var newevasionscore : int = 0
+		for armorpiece in equipped_armor.keys():
+			newdefensescore += equipped_armor[armorpiece].durability
+			newevasionscore += equipped_armor[armorpiece].movement_freedom_bonus()
+		stats["defense"] = newdefensescore
+		stats["evasion"] = newevasionscore
+		
 
 
 func dialogue_progress(dialog:String)->int:
@@ -277,6 +287,7 @@ func equip_item(item:Item)->void:
 			file_name = directory.get_next()
 
 		directory.list_dir_end()	
+		set_stats("defense")
 ## ------------ Scheduling
 func get_schedule()->NPCSchedule:
 	return scheduling[ScheduleManager.get_current_date() - 1]

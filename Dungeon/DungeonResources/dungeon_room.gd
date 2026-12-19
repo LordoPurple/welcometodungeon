@@ -8,7 +8,7 @@ var number_of_monsters : Dictionary[Monster,int]
 var number_of_traps : Dictionary[Trap,int]
 var monster_multiplyer : float = 0.1
 var connected_to : Array[Dungeon_Room]
-
+var adventurers : Array[NPC]
 #region pseudocode
 #Set number of monsters or traps present
 #	Number of encounters based on growth rate, level of encounters based on difficulty
@@ -25,3 +25,21 @@ func connect_room(room:Dungeon_Room)->void:
 		connected_to.append(room)
 	if !room.connected_to.has(self):
 		room.connect_room(self)
+func get_encounter(numberOfCrawlers:int)->Array[Monster]:
+	var monster_cost_pool : int = numberOfCrawlers * difficulty
+	var monsters_encountering : Array[Monster]
+
+	while monster_cost_pool > 0:
+		var available_monsters : Array[Monster] = []
+		for monster in number_of_monsters:
+			if number_of_monsters[monster] > 0 and monster.level <= monster_cost_pool:
+				available_monsters.append(monster)
+		if available_monsters.is_empty():
+			break
+
+		var selected_monster : Monster = available_monsters.pick_random()
+		monsters_encountering.append(selected_monster)
+		monster_cost_pool -= selected_monster.level
+
+	return monsters_encountering
+	

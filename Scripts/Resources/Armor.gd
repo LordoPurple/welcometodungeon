@@ -35,6 +35,15 @@ func slot_worn()->String:
 
 func movement_freedom()->String:
 	return movementFreedom.keys()[move_freedom]
+func movement_freedom_bonus()->int:
+	match movementFreedom.keys()[move_freedom]:
+		"comfortable":
+			return 1
+		"fitting":
+			return 0
+		"restrictive":
+			return -1
+	return 0
 func get_durability()->int:
 	return durability
 func get_color()-> String:

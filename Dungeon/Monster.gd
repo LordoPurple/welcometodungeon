@@ -6,4 +6,6 @@ class_name Monster
 @export var monster_ID:String
 @export var health : int
 @export var evasion : int
+@export var initiative_bonus : int = 0
+@export var attack_bonus : int = 0
 @export var attacks:Array[MonsterAttack]
