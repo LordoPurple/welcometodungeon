@@ -66,6 +66,8 @@ enum weaponhandling {either,one_handed,two_handed}
 #endregion
 #region Roleplay
 @export_group("Roleplay")
+@export var in_party : bool
+@export var party_name: String = ""
 @export var scheduling : Array[NPCSchedule]
 @export var dialog : DialogueResource
 @export var dialogue_progression: Dictionary[String, int] = {}
@@ -102,14 +104,6 @@ enum weaponhandling {either,one_handed,two_handed}
 @export var held_scale : Vector2
 #endregion
 #region Getters
-func char_class()->String:
-	return character_class
-func char_name()->String:
-	return character_name
-func get_money_held()->Vector3i:
-	return money_on_hand
-func get_race()->String:
-	return species
 func get_body_size()->String:
 	return bodySize.keys()[body_size]
 func body_size_compare(bodysizecomparing:String)->String:
@@ -145,8 +139,7 @@ func body_size_compare(bodysizecomparing:String)->String:
 	return "fitting"
 func get_stat(stat_name: String) -> int:
 	return stats.get(stat_name, 0)
-func get_needs()->Dictionary:
-	return needs
+
 func get_preference_tags(type:String)->Array:
 	var preferred_things: Array = []
 	if type == "weapon":
@@ -158,8 +151,6 @@ func get_preference_tags(type:String)->Array:
 	elif type == "dislikes":
 		preferred_things = dislikes
 	return preferred_things
-func get_dialogue()->DialogueResource:
-	return dialog
 func get_preferred_handling()->String:
 	return weaponhandling.keys()[preferred_handling]
 func get_position(bodypart:String)->Vector2:
@@ -187,8 +178,7 @@ func get_held_scale()->Vector2:
 	return held_scale
 func get_held_rotation()->float:
 	return held_rotation
-func get_ID()->String:
-	return character_ID
+
 func get_texture(bodypart:String)->Texture2D:
 	match bodypart:
 		"hat":
@@ -224,6 +214,7 @@ func get_dislikes(revealed : String = "")->Array[String]:
 		return revealed_dislikes
 	else:
 		return dislikes
+
 #endregion
 func check_needs()->void:
 	#Item need = percentage they need it (scale of 0 to 1)

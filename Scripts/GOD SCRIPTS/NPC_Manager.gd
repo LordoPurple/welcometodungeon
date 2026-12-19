@@ -1,6 +1,7 @@
 extends Node
 
 
+var all_parties: Array[Party]
 ##ALL NPC RESOURCE REFS
 const ALRIC_INFO = preload("uid://pm6xwvm0vuog")
 const BEATRICE_INFO = preload("uid://c5b2vjxj15ijl")
@@ -18,3 +19,5 @@ func get_NPC(char_ID: String)->NPC:
 	var char_resource : NPC
 	char_resource = _all_NPCs[char_ID]
 	return char_resource
+func add_party(party:Party)->void:
+	all_parties.append(party)

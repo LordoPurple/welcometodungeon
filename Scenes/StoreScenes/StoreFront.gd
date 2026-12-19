@@ -115,7 +115,7 @@ func NPC_arrival()->void:
 	return
 func NPC_speak(dialogueChoice:String,cueSelect:String = "NA")->void:
 	price_tag.hide()
-	var dialog : Dictionary = DialogueChooser.get_dialogue(current_NPC.get_ID(),dialogueChoice)
+	var dialog : Dictionary = DialogueChooser.get_dialogue(current_NPC.character_ID,dialogueChoice)
 	var cue : String
 	if cueSelect == "NA":
 		cue = dialog["cue"]
@@ -155,7 +155,7 @@ func fill_NPC_queue()->void:
 		set_queue()
 	print("No visitors!")
 	#for visitor in NPC_queue:
-		#print("AITE LEGGO: ",visitor.get_ID())
+		#print("AITE LEGGO: ",visitor.character_ID)
 func set_queue()->void:
 	set_NPC(NPC_queue[current_queue_number])
 	#set_NPC(NPCManager.get_NPC("eikia"))
@@ -167,21 +167,18 @@ func continue_queue()->void:
 	else:
 		print("ALL DONE HERE")
 func set_NPC(npc:NPC,shopperNO:int = 1)->void:
-	var npcname = npc.get_ID()
+	var npcname = npc.character_ID
 	if shopperNO == 1:
 		shopper_1.set_NPC_to_model(npcname)
 	var tween : Tween = create_tween()
 	tween.tween_property(shopper_1, "modulate:a", 1.0,0.5)
 	await tween.finished
-	#char_dialog = npc.get_dialogue()
-	#print("NPC: ", npc.get_ID())
-	#print("Dialogue: ", char_dialog)
 	current_NPC = npc
 	fill_requests()
 	remaining_patience = current_NPC.get_stat("Patience")
-	purchase_receipt.set_NPC_budget(current_NPC.get_money_held())
+	purchase_receipt.set_NPC_budget(current_NPC.money_on_hand)
 	%ShopperInfo.assign_shopper(current_NPC,requested_items,requested_tags)
-	if StateManager.has_met(current_NPC.get_ID()):
+	if StateManager.has_met(current_NPC.character_ID):
 		NPC_speak("shopping","greeting")
 	else:
 		NPC_speak("firstmeeting")
@@ -214,7 +211,7 @@ func fill_requests() -> void:
 	for i in range(mini(tag_count, liked_tags.size())):
 		requested_tags.append(liked_tags[i])
 	#Add specific items and armro from needs
-	var npc_needs: Dictionary = current_NPC.get_needs()
+	var npc_needs: Dictionary = current_NPC.needs
 	for need in npc_needs.keys():
 		if npc_needs[need] >= 0.9:
 			if need == "weapon":
@@ -265,7 +262,7 @@ func requests_satisfied() -> bool:
 
 			# Check class compatibility
 			if item.get_item_type() == "weapon" or item.get_item_type() == "armor":
-				if not item.classes_that_use().has(current_NPC.char_class()):
+				if not item.classes_that_use().has(current_NPC.character_class):
 					continue
 
 			if request["type"] == "weapon" and item.get_item_type() == "weapon":
@@ -311,7 +308,7 @@ func deny_purchase(reason:String)->void:
 func sales_attempt()->void:
 	inventory_menu_locked = true
 	var items_and_prices : Dictionary[Item, Vector3] = purchase_receipt.get_items_and_prices()
-	var remaining_money: int = ItemRegistry.convert_to_copper(current_NPC.get_money_held())
+	var remaining_money: int = ItemRegistry.convert_to_copper(current_NPC.money_on_hand)
 	var items_by_need : Array[Dictionary] = []
 	var disliked_item : bool = false
 	#Checks how much we're breaking NPCs budget
@@ -408,7 +405,7 @@ func sales_attempt()->void:
 		finalize_purchase(false)
 func calculate_cost_willingness(item:Item):
 	var true_value: int = ItemRegistry.convert_to_copper(item.get_true_value())
-	var NPC_wealth : float = float(ItemRegistry.convert_to_copper(current_NPC.get_money_held())) / true_value
+	var NPC_wealth : float = float(ItemRegistry.convert_to_copper(current_NPC.money_on_hand)) / true_value
 	var wealth_modifier : float = clampf(NPC_wealth / 10.0, 0.9, 1.1)
 	var item_need: float = get_item_need(item)
 
@@ -510,9 +507,9 @@ func evaluate_price(item: Item, asking_price: int, remaining_money:int,budget_ra
 		return item_decision
 func get_item_need(item: Item) -> float:
 	if item.get_item_type() == "armor":
-		return current_NPC.get_needs()[str(item.slot_worn() + "_armor")]
+		return current_NPC.needs[str(item.slot_worn() + "_armor")]
 	else:
-		return current_NPC.get_needs()[item.get_item_type()]
+		return current_NPC.needs[item.get_item_type()]
 func NPC_haggle(final_offer:bool = false)->void:
 	print("CALLED HAGGLE NPC")
 	if remaining_patience <= 0 or final_offer:
@@ -525,7 +522,7 @@ func NPC_haggle(final_offer:bool = false)->void:
 func check_item_preferences(item: Item) -> String:
 	#Refuse if it's meant for a class besides theirs
 	if item.get_item_type() == "armor" or item.get_item_type() == "weapon":
-		if not item.classes_that_use().has(current_NPC.char_class()):
+		if not item.classes_that_use().has(current_NPC.character_class):
 			return "refused"
 			
 	#Check number of like and dislikes tags that match
@@ -625,7 +622,7 @@ func place_item_on_counter(item:Item)->void:
 	if (item.get_body_size() != current_NPC.get_body_size()) and item.get_body_size() != "any":
 		NPC_speak("shopping",current_NPC.body_size_compare(item.get_body_size()))
 	elif item.get_item_type() == "weapon" or item.get_item_type() == "armor":
-		if !item.classes_that_use().has(current_NPC.char_class()):
+		if !item.classes_that_use().has(current_NPC.character_class):
 			NPC_speak("shopping","wrongclass")
 			pass
 	

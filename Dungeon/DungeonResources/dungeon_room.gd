@@ -14,6 +14,7 @@ var connected_to : Array[Dungeon_Room]
 #	Number of encounters based on growth rate, level of encounters based on difficulty
 func set_room(r_depth:int,r_difficulty:int)->void:
 	var level : int = round((r_depth + r_difficulty)/2)
+	print("level is: ", level)
 	monster_pool = DungeonManager.get_monsters(level)
 	if level != 1:
 		monster_pool += DungeonManager.get_monsters(level-1)

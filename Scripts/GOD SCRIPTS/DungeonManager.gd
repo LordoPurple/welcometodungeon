@@ -5,10 +5,12 @@ extends Node
 @onready var growth_rate : float = 0.1
 @onready var rooms_unlocked : int = 1
 @onready var depth_roomsamount : Dictionary [int,int]
-#room and the dept it's at
-@onready var rooms:Dictionary[int,Dungeon_Room]
+@onready var rooms:Dictionary[int,Dungeon_Room]#room and the dept it's at
+
+var participants : Array[NPC]
 
 func _ready() -> void:
+	##This should only run once
 	# Set how many rooms the depths will have
 	var depth_counter : int = 5
 	while depth_counter > 0:
@@ -16,24 +18,34 @@ func _ready() -> void:
 		depth_counter -= 1
 	# set first room
 	if rooms.is_empty():
-		depth_roomsamount[1] = 1
-		rooms[1] = generate_room(1,1)
+		depth_roomsamount[1] = 3
+		add_room(3)
+## ----------------- Room Creation
 func generate_room(depth:int,dif:int,)->Dungeon_Room:
 	var room : Dungeon_Room = Dungeon_Room.new()
 	room.set_room(depth,dif)
 	return room
-func add_room() -> void:
-	var room_counter : int = rooms.size()
-	for depth in depth_roomsamount.keys():
-		var rooms_at_depth : int = depth_roomsamount[depth]
-		if room_counter < rooms_at_depth:
-			var room : Dungeon_Room = generate_room(depth, difficulty)
-			rooms[rooms.size()] = room
-			rooms[rooms.size()].connect_room(rooms[rooms.size()-1])
-			return
-		room_counter -= rooms_at_depth
+func add_room(numberOfRooms:int) -> void:
+	for counter in numberOfRooms:
+		var room_counter : int = rooms.size()
 
+		var depth_keys : Array = depth_roomsamount.keys()
+		depth_keys.sort()
 
+		for depth in depth_keys:
+			var rooms_at_depth : int = depth_roomsamount[depth]
+
+			if room_counter < rooms_at_depth:
+				var room : Dungeon_Room = generate_room(depth, difficulty)
+				rooms[rooms.size()] = room
+				rooms[rooms.size()-1].connect_room(rooms[rooms.size()-2]) if rooms.size() > 1 else null
+				break
+
+			room_counter -= rooms_at_depth
+func get_room(roomNo:int)->Dungeon_Room:
+	return rooms[roomNo]
+
+## ---------------- Start Crawl
 
 #Level1Refs
 const GOO_BOY = preload("uid://c5rwoojwt8pvl")
