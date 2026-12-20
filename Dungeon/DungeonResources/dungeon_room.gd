@@ -14,10 +14,15 @@ var adventurers : Array[NPC]
 #	Number of encounters based on growth rate, level of encounters based on difficulty
 func set_room(r_depth:int,r_difficulty:int)->void:
 	var level : int = round((r_depth + r_difficulty)/2)
-	print("level is: ", level)
+	print("Room depth: ", r_depth)
+	print("Room difficulty: ", r_difficulty)
+	print("Calculated level: ", level)
+	print("Monsters returned: ", DungeonManager.get_monsters(level))
 	monster_pool = DungeonManager.get_monsters(level)
 	if level != 1:
 		monster_pool += DungeonManager.get_monsters(level-1)
+	for monster in monster_pool:
+		number_of_monsters[monster] = randi_range(16,20)
 func select_monster()->Monster:
 	return monster_pool[randi_range(0,monster_pool.size()-1)]
 func connect_room(room:Dungeon_Room)->void:
@@ -28,7 +33,8 @@ func connect_room(room:Dungeon_Room)->void:
 func get_encounter(numberOfCrawlers:int)->Array[Monster]:
 	var monster_cost_pool : int = numberOfCrawlers * difficulty
 	var monsters_encountering : Array[Monster]
-
+	print("Monster pool: ", number_of_monsters)
+	print("Encounter budget: ", monster_cost_pool)
 	while monster_cost_pool > 0:
 		var available_monsters : Array[Monster] = []
 		for monster in number_of_monsters:

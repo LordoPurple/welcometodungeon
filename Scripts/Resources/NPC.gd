@@ -1,6 +1,5 @@
 extends Resource
 class_name NPC
-const UNEQUIPPED = preload("uid://cpa3m3c7cw8ff")
 
 
 @export var NPC_Active : bool
@@ -56,11 +55,10 @@ enum weaponhandling {either,one_handed,two_handed}
 @export var equipped_weapon : Weapon
 @export var equipped_offhand : Item
 @export var equipped_armor : Dictionary[String,Armor] = {
-	"head" : UNEQUIPPED,
-	"chest" : UNEQUIPPED,
-	"arms" : UNEQUIPPED,
-	"legs" : UNEQUIPPED,
-	"feet" : UNEQUIPPED,
+	"head" : ItemRegistry.UNEQUIPPED_HELM,
+	"chest" : ItemRegistry.UNEQUIPPED_CHEST,
+	"legs" : ItemRegistry.UNEQUIPPED_LEGS,
+	"feet" : ItemRegistry.UNEQUIPPED_FEET,
 }
 @export var inventory : Array[Item]
 @export var money_on_hand : Vector3i

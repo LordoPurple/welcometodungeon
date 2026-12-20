@@ -2,7 +2,15 @@
 
 [ext_resource type="Script" uid="uid://cgmkfvq4eugua" path="res://Dungeon/DungeonResources/MonsterAttack.gd" id="1_v4u8o"]
 [ext_resource type="Script" uid="uid://cqpvmq3003alj" path="res://Dungeon/Monster.gd" id="2_l3yxv"]
+[ext_resource type="Resource" uid="uid://30bgia6why68" path="res://Dungeon/Monsters/Level1/regular_rat/attacks/scritch.tres" id="2_nnhw6"]
 
 [resource]
 script = ExtResource("2_l3yxv")
+monster_name = "Regular Rat"
+monster_ID = "regular_rat"
+HP = 4
+evasion = 5
+initiative_bonus = 2
+attack_bonus = 1
+attacks = Array[ExtResource("1_v4u8o")]([ExtResource("2_nnhw6")])
 metadata/_custom_type_script = "uid://cqpvmq3003alj"

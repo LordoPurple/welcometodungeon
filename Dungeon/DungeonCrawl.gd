@@ -3,14 +3,19 @@ var all_participants : Array[NPC]
 var all_parties : Array[Party]
 var current_crawlers : Array[NPC]
 var current_room : Dungeon_Room
+var traveled_rooms : Array[Dungeon_Room]
 func _ready() -> void:
 		#add NPCs for today's crawl
-	for npc in ScheduleManager.dungeon_diving():
-		all_participants.append(npc)
-	load_crawlers()
-		#see what traps/monsters they face
-		#resolve encounter
-		#repeat until either end is reached or they die
+	if ScheduleManager.dungeon_divers().size() > 0:
+		for npc in ScheduleManager.dungeon_divers():
+			all_participants.append(npc)
+		print("Participants this crawl: ", all_participants)
+		load_crawlers()
+	else:
+		print("NO DIVERS TODAY")
+			#see what traps/monsters they face
+			#resolve encounter
+			#repeat until either end is reached or they die
 func load_crawlers()->void:
 	if NPCManager.all_parties.size() > 0:
 		for participant in all_participants:
@@ -22,10 +27,34 @@ func load_crawlers()->void:
 						break
 	if NPCManager.all_parties.size() <= 0 or current_crawlers.is_empty():
 		current_crawlers.append(all_participants[0])
-		
+	print("Crawlers Loaded: ", current_crawlers)
+	start_crawl(current_crawlers)
 func start_crawl(participating:Array[NPC])->void:
 	current_room = DungeonManager.get_room(1)
+	traveled_rooms.append(current_room)
+	encounter()
 func encounter()->void:
-	var enemies : Array[Monster]
-	current_room.get_encounter(current_crawlers.size())
-	
+	var enemies : Array[Monster] = current_room.get_encounter(current_crawlers.size())
+
+	var room_encounter : Encounter = Encounter.new()
+	room_encounter.encounter_done.connect(continue_crawl)
+	room_encounter.start_battle(current_crawlers, enemies)
+func continue_crawl(continuing:bool)->void:
+	if continuing:
+		var more_to_travel : bool = false
+		var current_position : int = DungeonManager.rooms.values().find(current_room)
+
+		for room in current_room.connected_to:
+			if DungeonManager.rooms.values().find(room) > current_position:
+				more_to_travel = true
+		if !more_to_travel:
+			end_crawl("victory")
+	else:
+		end_crawl("failure")
+func next_room()->void:
+	return
+func end_crawl(condition:String)->void:
+	if condition == "victory":
+		print("gj you won the crawl")
+	else:
+		print("CRAWL FAILURE")

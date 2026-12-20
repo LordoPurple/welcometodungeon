@@ -1,3 +1,4 @@
+Armor
 Monster
 MonsterAttack
 DialogueResource

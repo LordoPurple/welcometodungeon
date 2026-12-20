@@ -76,6 +76,8 @@ func _input(event):
 	if event is InputEventKey and event.pressed:
 		if event.keycode == KEY_T:
 			debug_tools("STOREFRONT")
+		if event.keycode == KEY_Y:
+			debug_tools("DUNGEON")
 		if event.is_action("rotate_left"):
 			select_indicator.rotation_degrees -= 90
 			if roundi(select_indicator.rotation_degrees) == -90:
@@ -109,6 +111,8 @@ func _input(event):
 func debug_tools(inputRequest : String)->void:
 	if inputRequest == "STOREFRONT":
 		GameManager.change_scene("STOREFRONT")
+	if inputRequest == "DUNGEON":
+		GameManager.change_scene("DUNGEON")
 	return
 func show_stand_icons(on:bool)->void:
 	if on:

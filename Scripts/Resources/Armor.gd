@@ -19,7 +19,7 @@ var fitting : String = "fitting"
 var comfortable : String = "comfortable"
 
 @export var body_location : armor_slot_used
-enum armor_slot_used {head,chest,legs,feet,accessory,naked}
+enum armor_slot_used {head,chest,legs,feet,accessory}
 
 @export var magic : Array[String]
 @export var rarity : float

@@ -8,9 +8,11 @@ var turn_order : Array # stores the initivative roll
 var taken_turn : Array[Resource] # whos had a turn already
 var current_turn: int = 0
 var current_combatant : Resource
+signal encounter_done(continuecrawl:bool)
 func start_battle(crawlers:Array[NPC], baddies:Array[Monster])->void:
 	adventurers = crawlers
 	monsters = baddies
+	print("Battle Begun")
 	roll_initiative()
 	next_turn()
 	return
@@ -19,13 +21,13 @@ func next_turn()->void:
 	for turn_holder in initiative.keys():
 		if !taken_turn.has(turn_holder) and initiative[turn_holder] == turn_order[current_turn]:
 				current_combatant = turn_holder
-
-			
+				print("TURN: ", current_combatant)
+	take_turn()
 
 func take_turn()->void:
 	var target : Resource
 	if current_combatant is Monster:
-		if !amount_alive("adventurer") <= 0:
+		if amount_alive("adventurer") <= 0:
 			end_encounter("lose")
 			return
 		else:
@@ -36,25 +38,26 @@ func take_turn()->void:
 				if attacks_used >= amount_alive("adventurer"):
 					break
 				target = adventurers[randi_range(0,adventurers.size()-1)]
+				print(current_combatant.monster_name," attacking ", target.character_name)
 				while already_targeted.has(target):
 					target = adventurers[randi_range(0,adventurers.size()-1)]
 				already_targeted.append(target)
 				for number in attack.number_of_attacks:
 					var damage : int = 0
 					var roll : int = current_combatant.attack_bonus + randi_range(1,20)
+					print("Attack roll: ", roll)
 					for attacks in attack.number_of_dice:
 						damage += randi_range(1,attack.damage_die)
 					var targeted_body_armor: Armor
-					match randi_range(1,5):
+					match randi_range(1,4):
 							1:
 								targeted_body_armor = target.equipped_armor["head"]
 							2:
 								targeted_body_armor = target.equipped_armor["chest"]
+
 							3:
-								targeted_body_armor = target.equipped_armor["arms"]
-							4:
 								targeted_body_armor = target.equipped_armor["legs"]
-							5:
+							4:
 								targeted_body_armor = target.equipped_armor["feet"]
 					if roll >= target.stats["evasion"]:
 						if targeted_body_armor.resistances.has(attack.attack_type):
@@ -64,8 +67,10 @@ func take_turn()->void:
 							damage = 0
 						if randi_range(1,4) == 1 and damage > 0:
 							targeted_body_armor.durability -= 1
+						print("Damage to ",targeted_body_armor.slot_worn(), " " ,targeted_body_armor.item_name," : ", damage)
 						target.stats["HP"] -= damage
-						if target.stats["HP"] <= 0:
+						print("Target HP: ", target.stats["HP"])
+						if target.stats["HP"] <= 0 and initiative.has(target):
 							var dead_position : int = turn_order.find(initiative[target])
 							turn_order.remove_at(dead_position)
 							initiative.erase(target)
@@ -75,7 +80,7 @@ func take_turn()->void:
 	if current_combatant is NPC:
 		var crawler : NPC = current_combatant
 		var weapon : Weapon = crawler.equipped_weapon
-		if !amount_alive("monster") <= 0:
+		if amount_alive("monster") <= 0:
 			end_encounter("win")
 			return
 		else:
@@ -93,8 +98,8 @@ func take_turn()->void:
 						damage = 0
 					if randi_range(1,6) == 1 and damage > 0:
 						weapon.durability -= 1
-					target.stats["HP"] -= damage
-					if target.stats["HP"] <= 0:
+					target.HP -= damage
+					if target.HP <= 0 and initiative.has(target):
 						var dead_position : int = turn_order.find(initiative[target])
 						turn_order.remove_at(dead_position)
 						initiative.erase(target)
@@ -104,6 +109,7 @@ func take_turn()->void:
 		current_turn += 1
 	else:
 		current_turn = 0
+	next_turn()
 func end_encounter(winorlose:String)->void:
 	if winorlose == "win":
 		print("Good fight! Encounter won")
@@ -120,8 +126,14 @@ func roll_initiative()->void:
 	for baddie in monsters:
 		roll = baddie.initiative_bonus + randi_range(1,20)
 		initiative[baddie] = roll
+		print("MONSTER ADDED: ", baddie)
 		turn_order.append(roll)
+	turn_order.sort()
 	turn_order.reverse()
+	print("Initiative dictionary: ", initiative)
+	print("Turn order: ", turn_order)
+	print("------------------------------")
+
 	
 func amount_alive(adventurerormonster:String)->int:
 	var amountalive : int = 0

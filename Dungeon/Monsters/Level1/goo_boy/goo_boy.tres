@@ -8,7 +8,8 @@
 script = ExtResource("1_jjxjg")
 monster_name = "Goo Boy"
 monster_ID = "goo_boy"
-health = 5
 evasion = 4
+initiative_bonus = 1
+attack_bonus = 1
 attacks = Array[ExtResource("1_l3k1y")]([ExtResource("2_mvmcw")])
 metadata/_custom_type_script = "uid://cqpvmq3003alj"

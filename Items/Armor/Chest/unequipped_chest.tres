@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Armor" format=3 uid="uid://blb5nj4lnc43l"]
+
+[ext_resource type="Script" uid="uid://cysqsj5xlbm1e" path="res://Scripts/Resources/Armor.gd" id="1_j5tu5"]
+
+[resource]
+script = ExtResource("1_j5tu5")
+body_location = 1
+item_name = "Unequipped"
+item_type = 2
+classes = Array[int]([0])
+item_ID = "unequipped_chest"
+metadata/_custom_type_script = "uid://cysqsj5xlbm1e"

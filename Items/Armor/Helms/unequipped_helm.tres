@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Armor" format=3 uid="uid://dm58oce31qh48"]
+
+[ext_resource type="Script" uid="uid://cysqsj5xlbm1e" path="res://Scripts/Resources/Armor.gd" id="1_0qpqr"]
+
+[resource]
+script = ExtResource("1_0qpqr")
+item_name = "Unequipped"
+item_type = 2
+classes = Array[int]([0])
+item_ID = "unequipped_helm"
+metadata/_custom_type_script = "uid://cysqsj5xlbm1e"

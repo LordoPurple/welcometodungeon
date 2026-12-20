@@ -1,6 +1,7 @@
 extends Node
 
 const STOREFRONT = "uid://v316p22qiy3v"
+const DUNGEON = "uid://djgkiva57fxqk"
 
 ##UI
 const FURNITURE_DRAG_PREVIEW = "res://Scenes/furniture_drag_preview.tscn"
@@ -22,6 +23,8 @@ func Scene(path:String) -> String:
 	match path:
 		"STOREFRONT":
 			return STOREFRONT
+		"DUNGEON":
+			return DUNGEON
 		"FURNITURE_DRAG_PREVIEW":
 			return FURNITURE_DRAG_PREVIEW
 	return "no path found"

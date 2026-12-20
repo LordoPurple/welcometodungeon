@@ -10,6 +10,12 @@ const FURNITURE = preload("uid://kbrs7go78wjn")
 const LONGSWORD_IRON = preload("uid://c1ww60hewwhuw")
 
 ## Armor Resources
+#Unequipped
+const UNEQUIPPED_CHEST = preload("uid://blb5nj4lnc43l")
+const UNEQUIPPED_FEET = preload("uid://slrba2mr5rld")
+const UNEQUIPPED_HELM = preload("uid://dm58oce31qh48")
+const UNEQUIPPED_LEGS = preload("uid://hnxdy26a2trd")
+
 const GAMBESON = preload("uid://dsv1jwmovk282")
 
 ## Furniture Resources
