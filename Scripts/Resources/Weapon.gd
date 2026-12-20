@@ -11,18 +11,21 @@ enum weaponTypes {sword,hammer,axe,bow,crossbow,gun,}
 @export var handling: handsNeeded
 enum handsNeeded {one_handed,two_handed}
 @export var damage : int
-@export var weap_damage_type : Array[damageType]
+@export var weap_damage_type : damageType
 enum damageType {slashing,piercing,blunt}
-@export var stat_used : statsUsed
-@export var die_used: damageDice
+@export var statused : statsUsed
+@export var damage_die: damageDice
 @export var number_of_die: int
 enum damageDice {d4 = 4, d6 =6,d8=8,d10 = 10,d12 = 12,d20 = 20}
 enum statsUsed {strength,dexterity,intelligence}
 @export var magic : Array[String]
 @export var rarity : float
 
+func stat_used()->String:
+	return statsUsed.keys()[statused]
 
-
+func attack_type()->String:
+	return damageType.keys()[weap_damage_type]
 
 func damage_types()->Array[String]:
 	var damage_types : Array[String]

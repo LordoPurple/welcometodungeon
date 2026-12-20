@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://cpa3m3c7cw8ff" path="res://Items/Armor/naked.tres" id="4_ry44q"]
 [ext_resource type="Resource" uid="uid://hdwdxvelq0rl" path="res://Items/Weapons/unarmed.tres" id="5_1sjoa"]
 [ext_resource type="Texture2D" uid="uid://bebjxo3ahu33i" path="res://Characters/eikia/clothing/chest/BaseBody/ikea_eyes.png" id="6_5mf0q"]
+[ext_resource type="Resource" uid="uid://c1ww60hewwhuw" path="res://Items/Weapons/Longswords/longsword_iron.tres" id="6_auhqm"]
 [ext_resource type="Texture2D" uid="uid://c1wqbf3xhn7rc" path="res://Characters/eikia/clothing/chest/BaseBody/ikea_feet.png" id="7_46qvd"]
 [ext_resource type="Texture2D" uid="uid://c1jjlnonpx0e7" path="res://Characters/eikia/clothing/chest/BaseBody/ikea_head.png" id="8_vbart"]
 [ext_resource type="Texture2D" uid="uid://j78ig60lbmml" path="res://Items/Weapons/Longswords/longsword_iron_2D.png" id="9_3ewuq"]
@@ -43,18 +44,19 @@ needs = Dictionary[String, float]({
 })
 frugality = 40
 stats = Dictionary[String, int]({
-"Damage": 0,
-"Defense": 0,
-"Dexterity": 2,
-"Evasion": 0,
 "HP": 5,
-"Intelligence": 0,
-"Patience": 10,
-"Relationship": 0,
-"Strength": 3,
-"Wisdom": 2
+"damage": 0,
+"defense": 0,
+"dexterity": 1,
+"evasion": 0,
+"intelligence": 0,
+"number_of_attacks": 1,
+"patience": 0,
+"relationship": 0,
+"strength": 2,
+"wisdom": 0
 })
-equipped_weapon = ExtResource("5_1sjoa")
+equipped_weapon = ExtResource("6_auhqm")
 equipped_offhand = ExtResource("5_1sjoa")
 money_on_hand = Vector3i(0, 20, 0)
 scheduling = Array[ExtResource("14_3sjhr")]([SubResource("Resource_mtyq6")])

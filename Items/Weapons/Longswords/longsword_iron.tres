@@ -8,6 +8,7 @@
 script = ExtResource("1_idbf5")
 durability = 2
 max_durability = 2
+handling = 1
 damage = 2
 weap_damage_type = Array[int]([0, 1])
 die_used = 1

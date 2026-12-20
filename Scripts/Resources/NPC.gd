@@ -39,6 +39,7 @@ enum weaponhandling {either,one_handed,two_handed}
 	"HP" : 5,
 	"evasion" : 0,
 	"damage" : 0,
+	"number_of_attacks" : 1,
 	"defense" : 0,
 	"patience" : 0,
 	"relationship" : 0,

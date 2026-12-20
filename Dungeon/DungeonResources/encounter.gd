@@ -25,13 +25,20 @@ func next_turn()->void:
 func take_turn()->void:
 	var target : Resource
 	if current_combatant is Monster:
-		if !any_alive("adventurer"):
+		if !amount_alive("adventurer") <= 0:
 			end_encounter("lose")
 			return
 		else:
 			var attack : MonsterAttack = current_combatant.attacks[randi_range(0,current_combatant.attacks.size()-1)]
+			var already_targeted : Array[NPC]
+			var attacks_used : int = 0
 			for targetno in attack.number_of_targets:
-				target = adventurers[randi_range(0,adventurers.size()-1)]	
+				if attacks_used >= amount_alive("adventurer"):
+					break
+				target = adventurers[randi_range(0,adventurers.size()-1)]
+				while already_targeted.has(target):
+					target = adventurers[randi_range(0,adventurers.size()-1)]
+				already_targeted.append(target)
 				for number in attack.number_of_attacks:
 					var damage : int = 0
 					var roll : int = current_combatant.attack_bonus + randi_range(1,20)
@@ -64,12 +71,35 @@ func take_turn()->void:
 							initiative.erase(target)
 							if dead_position < current_turn:
 								current_turn -= 1
+					attacks_used += 1
 	if current_combatant is NPC:
-		if !any_alive("monster"):
-			end_encounter("lose")
+		var crawler : NPC = current_combatant
+		var weapon : Weapon = crawler.equipped_weapon
+		if !amount_alive("monster") <= 0:
+			end_encounter("win")
 			return
 		else:
-			target = monsters[randi_range(0,monsters.size()-1)]	
+			target = monsters[randi_range(0,monsters.size()-1)]
+			for attackno in crawler.stats["number_of_attacks"]:
+				var damage : int = 0
+				var roll : int = crawler.stats[weapon.stat_used()] + randi_range(1,20)
+				for attacks in weapon.number_of_dice:
+					damage += randi_range(1,weapon.damage_die) + crawler.stats[weapon.stat_used()]
+				if roll >= target.evasion:
+					if target.resistances.has(weapon.attack_type()):
+						damage = int(damage/2)
+					damage -= target.armor
+					if damage <= 0:
+						damage = 0
+					if randi_range(1,6) == 1 and damage > 0:
+						weapon.durability -= 1
+					target.stats["HP"] -= damage
+					if target.stats["HP"] <= 0:
+						var dead_position : int = turn_order.find(initiative[target])
+						turn_order.remove_at(dead_position)
+						initiative.erase(target)
+						if dead_position < current_turn:
+							current_turn -= 1
 	if current_turn < turn_order.size()-1:
 		current_turn += 1
 	else:
@@ -93,14 +123,14 @@ func roll_initiative()->void:
 		turn_order.append(roll)
 	turn_order.reverse()
 	
-func any_alive(adventurerormonster:String)->bool:
-	var somealive : bool = false
+func amount_alive(adventurerormonster:String)->int:
+	var amountalive : int = 0
 	if adventurerormonster == "adventurer":
 		for crawler in adventurers:
 			if crawler.stats["HP"] > 0:
-				somealive = true
+				amountalive += 1
 	elif adventurerormonster == "monster":
 		for baddie in monsters:
 			if baddie.HP > 0:
-				somealive = true
-	return somealive
+				amountalive += 1
+	return amountalive
