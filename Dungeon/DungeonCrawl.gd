@@ -30,7 +30,7 @@ func load_crawlers()->void:
 	print("Crawlers Loaded: ", current_crawlers)
 	start_crawl(current_crawlers)
 func start_crawl(participating:Array[NPC])->void:
-	current_room = DungeonManager.get_room(1)
+	current_room = DungeonManager.get_room(0)
 	traveled_rooms.append(current_room)
 	encounter()
 func encounter()->void:
@@ -49,10 +49,18 @@ func continue_crawl(continuing:bool)->void:
 				more_to_travel = true
 		if !more_to_travel:
 			end_crawl("victory")
+		else:
+			next_room()
 	else:
 		end_crawl("failure")
 func next_room()->void:
-	return
+	var current_position : int = DungeonManager.rooms.values().find(current_room)
+	for room in current_room.connected_to:
+		if DungeonManager.rooms.values().find(room) > current_position:
+			current_room = room
+			break
+	traveled_rooms.append(current_room)
+	encounter()
 func end_crawl(condition:String)->void:
 	if condition == "victory":
 		print("gj you won the crawl")

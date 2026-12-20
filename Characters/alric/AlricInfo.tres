@@ -2,9 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://c57l5mcp7avb3" path="res://Characters/alric/clothing/chest/alricbody_regularshirt.png" id="1_2vypj"]
 [ext_resource type="Script" uid="uid://cysqsj5xlbm1e" path="res://Scripts/Resources/Armor.gd" id="2_jbufp"]
-[ext_resource type="Resource" uid="uid://cpa3m3c7cw8ff" path="res://Items/Armor/naked.tres" id="3_thivj"]
+[ext_resource type="Resource" uid="uid://dm58oce31qh48" path="res://Items/Armor/Helms/unequipped_helm.tres" id="3_b1ppc"]
 [ext_resource type="Resource" uid="uid://hdwdxvelq0rl" path="res://Items/Weapons/unarmed.tres" id="4_b1ppc"]
+[ext_resource type="Resource" uid="uid://blb5nj4lnc43l" path="res://Items/Armor/Chest/unequipped_chest.tres" id="4_vqim6"]
+[ext_resource type="Resource" uid="uid://hnxdy26a2trd" path="res://Items/Armor/Legs/unequipped_legs.tres" id="5_hpwvi"]
 [ext_resource type="Texture2D" uid="uid://c78hmu6ajedcq" path="res://Characters/alric/clothing/chest/alric_eyes.png" id="5_vqim6"]
+[ext_resource type="Resource" uid="uid://slrba2mr5rld" path="res://Items/Armor/Feet/unequipped_feet.tres" id="6_6egwu"]
 [ext_resource type="Texture2D" uid="uid://ckvfncxtvyjp4" path="res://Characters/alric/clothing/chest/alric_feet.png" id="6_hpwvi"]
 [ext_resource type="Texture2D" uid="uid://o06x5e68yawe" path="res://Characters/alric/clothing/chest/alric_helm.png" id="7_6egwu"]
 [ext_resource type="Texture2D" uid="uid://dhjranacbj5h" path="res://Characters/alric/clothing/chest/alric_head.png" id="8_fwjci"]

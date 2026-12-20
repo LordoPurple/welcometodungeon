@@ -20,6 +20,7 @@ func _ready() -> void:
 	if rooms.is_empty():
 		depth_roomsamount[1] = 3
 		add_room(3)
+		rooms_unlocked =  3
 ## ----------------- Room Creation
 func generate_room(depth:int,dif:int,)->Dungeon_Room:
 	var room : Dungeon_Room = Dungeon_Room.new()

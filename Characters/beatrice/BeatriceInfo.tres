@@ -2,9 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://carhm2g2nwxxf" path="res://Characters/beatrice/clothing/chest/BaseBody/beatrice_regularshirt.png" id="1_2rb5j"]
 [ext_resource type="Script" uid="uid://cysqsj5xlbm1e" path="res://Scripts/Resources/Armor.gd" id="2_5tb8f"]
-[ext_resource type="Resource" uid="uid://cpa3m3c7cw8ff" path="res://Items/Armor/naked.tres" id="3_ne2qb"]
+[ext_resource type="Resource" uid="uid://dm58oce31qh48" path="res://Items/Armor/Helms/unequipped_helm.tres" id="3_u1jma"]
 [ext_resource type="Resource" uid="uid://hdwdxvelq0rl" path="res://Items/Weapons/unarmed.tres" id="4_5tb8f"]
+[ext_resource type="Resource" uid="uid://blb5nj4lnc43l" path="res://Items/Armor/Chest/unequipped_chest.tres" id="4_7grx0"]
 [ext_resource type="Texture2D" uid="uid://8x4agrpwj5kl" path="res://Characters/beatrice/clothing/chest/BaseBody/beatrice_eyes.png" id="5_ne2qb"]
+[ext_resource type="Resource" uid="uid://hnxdy26a2trd" path="res://Items/Armor/Legs/unequipped_legs.tres" id="5_t56ap"]
+[ext_resource type="Resource" uid="uid://slrba2mr5rld" path="res://Items/Armor/Feet/unequipped_feet.tres" id="6_2b2pb"]
 [ext_resource type="Texture2D" uid="uid://gv1iwjx0pc5b" path="res://Characters/beatrice/clothing/chest/BaseBody/beatrice_feet.png" id="6_eoc08"]
 [ext_resource type="Texture2D" uid="uid://cudnjqvxsiubm" path="res://Characters/no_hat.png" id="7_bxlrq"]
 [ext_resource type="Texture2D" uid="uid://4astyf6i2g6p" path="res://Characters/beatrice/clothing/chest/BaseBody/beatrice_head.png" id="8_qe7w5"]

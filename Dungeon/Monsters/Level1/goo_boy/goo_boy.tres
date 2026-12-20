@@ -8,6 +8,7 @@
 script = ExtResource("1_jjxjg")
 monster_name = "Goo Boy"
 monster_ID = "goo_boy"
+HP = 5
 evasion = 4
 initiative_bonus = 1
 attack_bonus = 1

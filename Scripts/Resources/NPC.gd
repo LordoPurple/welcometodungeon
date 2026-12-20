@@ -138,7 +138,8 @@ func body_size_compare(bodysizecomparing:String)->String:
 	return "fitting"
 func get_stat(stat_name: String) -> int:
 	return stats.get(stat_name, 0)
-
+func get_NPC_name()->String:
+	return character_name
 func get_preference_tags(type:String)->Array:
 	var preferred_things: Array = []
 	if type == "weapon":

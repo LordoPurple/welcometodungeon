@@ -12,7 +12,7 @@ signal encounter_done(continuecrawl:bool)
 func start_battle(crawlers:Array[NPC], baddies:Array[Monster])->void:
 	adventurers = crawlers
 	monsters = baddies
-	print("Battle Begun")
+	print("-----Battle BEGIN-----")
 	roll_initiative()
 	next_turn()
 	return
@@ -21,13 +21,14 @@ func next_turn()->void:
 	for turn_holder in initiative.keys():
 		if !taken_turn.has(turn_holder) and initiative[turn_holder] == turn_order[current_turn]:
 				current_combatant = turn_holder
-				print("TURN: ", current_combatant)
+				print("TURN: ", current_combatant.get_NPC_name())
 	take_turn()
 
 func take_turn()->void:
 	var target : Resource
 	if current_combatant is Monster:
 		if amount_alive("adventurer") <= 0:
+			print("ADVENTURERS DEAD")
 			end_encounter("lose")
 			return
 		else:
@@ -70,6 +71,7 @@ func take_turn()->void:
 						print("Damage to ",targeted_body_armor.slot_worn(), " " ,targeted_body_armor.item_name," : ", damage)
 						target.stats["HP"] -= damage
 						print("Target HP: ", target.stats["HP"])
+						print("---")
 						if target.stats["HP"] <= 0 and initiative.has(target):
 							var dead_position : int = turn_order.find(initiative[target])
 							turn_order.remove_at(dead_position)
@@ -81,10 +83,12 @@ func take_turn()->void:
 		var crawler : NPC = current_combatant
 		var weapon : Weapon = crawler.equipped_weapon
 		if amount_alive("monster") <= 0:
+			print("MONSTERS DEAD")
 			end_encounter("win")
 			return
 		else:
 			target = monsters[randi_range(0,monsters.size()-1)]
+			print(crawler.character_name, " is attacking ", target.monster_name, " for ",crawler.stats["number_of_attacks"]," attacks")
 			for attackno in crawler.stats["number_of_attacks"]:
 				var damage : int = 0
 				var roll : int = crawler.stats[weapon.stat_used()] + randi_range(1,20)
@@ -99,6 +103,9 @@ func take_turn()->void:
 					if randi_range(1,6) == 1 and damage > 0:
 						weapon.durability -= 1
 					target.HP -= damage
+					print("Damage: ", damage)
+					print(target.monster_name, " HP: ", target.HP)
+					print("---")
 					if target.HP <= 0 and initiative.has(target):
 						var dead_position : int = turn_order.find(initiative[target])
 						turn_order.remove_at(dead_position)
@@ -112,9 +119,11 @@ func take_turn()->void:
 	next_turn()
 func end_encounter(winorlose:String)->void:
 	if winorlose == "win":
-		print("Good fight! Encounter won")
+		print("----- ENCOUNTER VICTORY -------")
+		encounter_done.emit(true)
 	else:
-		print("BAD fight! Encounter LOST!")
+		encounter_done.emit(false)
+		print("----- ENCOUNTER DEFEAT -------")
 
 func roll_initiative()->void:
 	var roll:int = 0
@@ -126,11 +135,17 @@ func roll_initiative()->void:
 	for baddie in monsters:
 		roll = baddie.initiative_bonus + randi_range(1,20)
 		initiative[baddie] = roll
-		print("MONSTER ADDED: ", baddie)
+		print("MONSTER ADDED: ", baddie.get_NPC_name())
 		turn_order.append(roll)
 	turn_order.sort()
 	turn_order.reverse()
-	print("Initiative dictionary: ", initiative)
+	
+	##DEBUGGING TOOL
+	var initiative_print:Array[String] = []
+	for char in initiative.keys():
+		initiative_print.append(str(char.get_NPC_name(), " : ", initiative[char]))
+		#print(char)
+	print("Initiative dictionary: ", initiative_print)
 	print("Turn order: ", turn_order)
 	print("------------------------------")
 
