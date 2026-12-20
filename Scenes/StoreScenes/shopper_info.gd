@@ -19,7 +19,7 @@ func assign_shopper(_npc : NPC, requestedItems:Array, requestedTags:Array)->void
 	npc = _npc
 	charname = npc.character_name
 	race = npc.species
-	charclass = npc.char_class()
+	charclass = npc.character_class
 	budget = ItemRegistry.convert_to_string(ItemRegistry.convert_to_copper(npc.money_on_hand))
 
 	if npc.get_likes("revealed").size() <= 0:
