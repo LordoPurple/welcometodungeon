@@ -243,7 +243,7 @@ func set_stats(stat_set:String)->void:
 			newevasionscore += equipped_armor[armorpiece].movement_freedom_bonus()
 		stats["defense"] = newdefensescore
 		stats["evasion"] = newevasionscore
-		
+
 
 
 func dialogue_progress(dialog:String)->int:

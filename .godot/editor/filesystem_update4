@@ -9,3 +9,7 @@ res://Scripts/GOD SCRIPTS/DungeonManager.gd
 res://Dungeon/Monster.gd
 res://Scripts/Resources/NPC.gd
 res://Dungeon/Monsters/Level1/goo_boy/goo_boy.tres
+res://Scripts/GOD SCRIPTS/NPC_Manager.gd
+res://Party.gd
+res://Dungeon/DungeonResources/dungeon_room.gd
+res://Items/Weapons/unarmed.tres

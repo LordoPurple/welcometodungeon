@@ -44,7 +44,7 @@ func get_encounter(numberOfCrawlers:int)->Array[Monster]:
 			break
 
 		var selected_monster : Monster = available_monsters.pick_random()
-		monsters_encountering.append(selected_monster)
+		monsters_encountering.append(selected_monster.duplicate(true))
 		monster_cost_pool -= selected_monster.level
 
 	return monsters_encountering

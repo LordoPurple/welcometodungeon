@@ -4,9 +4,8 @@
 
 [resource]
 script = ExtResource("1_pt224")
-classes = Array[int]([0, 1, 2, 3, 4, 5, 6, 7])
-weap_damage_type = Array[int]([2])
-style = Array[String](["practical"])
+damage_die = 4
 item_name = "Unarmed"
 item_type = 1
+classes = Array[int]([0, 1, 2, 3, 4, 5, 6, 7])
 item_ID = "unarmed"

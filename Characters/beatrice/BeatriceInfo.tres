@@ -23,6 +23,7 @@ metadata/__load_path__ = "res://Characters/Beatrice/BeatriceDialog.dialogue"
 
 [sub_resource type="Resource" id="Resource_gwtx1"]
 script = ExtResource("10_sjx7t")
+going_to_dungeon = true
 metadata/_custom_type_script = "uid://bnael3r43unfc"
 
 [resource]
@@ -37,16 +38,17 @@ preferred_armor = Array[String](["light", "leather"])
 likes = Array[String](["pink", "black", "natural"])
 dislikes = Array[String](["modern", "metal", "blue"])
 stats = Dictionary[String, int]({
-"Damage": 0,
-"Defense": 0,
-"Dexterity": 4,
-"Evasion": 0,
 "HP": 5,
-"Intelligence": 1,
-"Patience": 0,
-"Relationship": 0,
-"Strength": 1,
-"Wisdom": 3
+"damage": 0,
+"defense": 0,
+"dexterity": 2,
+"evasion": 0,
+"intelligence": 0,
+"number_of_attacks": 1,
+"patience": 0,
+"relationship": 0,
+"strength": 1,
+"wisdom": 0
 })
 equipped_weapon = ExtResource("4_5tb8f")
 equipped_offhand = ExtResource("4_5tb8f")

@@ -10,8 +10,8 @@ var current_turn: int = 0
 var current_combatant : Resource
 signal encounter_done(continuecrawl:bool)
 func start_battle(crawlers:Array[NPC], baddies:Array[Monster])->void:
-	adventurers = crawlers
-	monsters = baddies
+	adventurers = crawlers.duplicate()
+	monsters = baddies.duplicate(true)
 	print("-----Battle BEGIN-----")
 	roll_initiative()
 	next_turn()
@@ -22,6 +22,8 @@ func next_turn()->void:
 		if !taken_turn.has(turn_holder) and initiative[turn_holder] == turn_order[current_turn]:
 				current_combatant = turn_holder
 				print("TURN: ", current_combatant.get_NPC_name())
+				taken_turn.append(turn_holder)
+				break
 	take_turn()
 
 func take_turn()->void:
@@ -76,6 +78,7 @@ func take_turn()->void:
 							var dead_position : int = turn_order.find(initiative[target])
 							turn_order.remove_at(dead_position)
 							initiative.erase(target)
+							adventurers.erase(target)
 							if dead_position < current_turn:
 								current_turn -= 1
 					attacks_used += 1
@@ -87,11 +90,13 @@ func take_turn()->void:
 			end_encounter("win")
 			return
 		else:
+			print("taking turn")
 			target = monsters[randi_range(0,monsters.size()-1)]
 			print(crawler.character_name, " is attacking ", target.monster_name, " for ",crawler.stats["number_of_attacks"]," attacks")
 			for attackno in crawler.stats["number_of_attacks"]:
 				var damage : int = 0
 				var roll : int = crawler.stats[weapon.stat_used()] + randi_range(1,20)
+				print("Attack Roll: ", roll)
 				for attacks in weapon.number_of_dice:
 					damage += randi_range(1,weapon.damage_die) + crawler.stats[weapon.stat_used()]
 				if roll >= target.evasion:
@@ -110,20 +115,22 @@ func take_turn()->void:
 						var dead_position : int = turn_order.find(initiative[target])
 						turn_order.remove_at(dead_position)
 						initiative.erase(target)
+						monsters.erase(target)
 						if dead_position < current_turn:
 							current_turn -= 1
 	if current_turn < turn_order.size()-1:
 		current_turn += 1
 	else:
 		current_turn = 0
+		taken_turn.clear()
 	next_turn()
 func end_encounter(winorlose:String)->void:
 	if winorlose == "win":
 		print("----- ENCOUNTER VICTORY -------")
 		encounter_done.emit(true)
 	else:
-		encounter_done.emit(false)
 		print("----- ENCOUNTER DEFEAT -------")
+		encounter_done.emit(false)
 
 func roll_initiative()->void:
 	var roll:int = 0
