@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d27uhjwjdan8w"]
+
+[node name="DungeonResults" type="Control" unique_id=972153333]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
