@@ -8,6 +8,7 @@ var turn_order : Array # stores the initivative roll
 var taken_turn : Array[Resource] # whos had a turn already
 var current_turn: int = 0
 var current_combatant : Resource
+signal kill_monster(monster:String,change:int)
 signal encounter_done(continuecrawl:bool)
 func start_battle(crawlers:Array[NPC], baddies:Array[Monster])->void:
 	adventurers = crawlers.duplicate()
@@ -116,6 +117,7 @@ func take_turn()->void:
 						turn_order.remove_at(dead_position)
 						initiative.erase(target)
 						monsters.erase(target)
+						kill_monster.emit(target.monster_ID,-1)
 						if dead_position < current_turn:
 							current_turn -= 1
 	if current_turn < turn_order.size()-1:

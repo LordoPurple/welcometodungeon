@@ -6,12 +6,16 @@ var crawlers_finished : Array[NPC]
 var current_room : Dungeon_Room
 var traveled_rooms : Array[Dungeon_Room]
 func _ready() -> void:
-	debug_tools()
+	#debug_tools()
 		#add NPCs for today's crawl
 	if ScheduleManager.dungeon_divers().size() > 0:
 		for npc in ScheduleManager.dungeon_divers():
 			remaining_participants.append(npc)
-		print("Participants this crawl: ", remaining_participants)
+		var allparticipants : Array[String]
+		for participant in remaining_participants:
+			allparticipants.append(participant.get_NPC_name())
+		print("Participants this crawl: ", allparticipants)
+		print(" ")
 		load_crawlers()
 	else:
 		print("NO DIVERS TODAY")
@@ -43,6 +47,7 @@ func encounter()->void:
 
 	var room_encounter : Encounter = Encounter.new()
 	room_encounter.encounter_done.connect(continue_crawl)
+	room_encounter.kill_monster.connect(current_room.change_monster_count)
 	room_encounter.start_battle(current_crawlers, enemies)
 func continue_crawl(continuing:bool)->void:
 	if continuing:

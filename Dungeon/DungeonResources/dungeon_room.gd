@@ -4,7 +4,7 @@ var depth : int = 1
 var difficulty : int = 1
 var monster_pool : Array[Monster]
 var trap_pool : Array[Trap]
-var number_of_monsters : Dictionary[Monster,int]
+var number_of_monsters : Dictionary[String,int]
 var number_of_traps : Dictionary[Trap,int]
 var monster_multiplyer : float = 0.1
 var connected_to : Array[Dungeon_Room]
@@ -22,7 +22,7 @@ func set_room(r_depth:int,r_difficulty:int)->void:
 	if level != 1:
 		monster_pool += DungeonManager.get_monsters(level-1)
 	for monster in monster_pool:
-		number_of_monsters[monster] = randi_range(16,20)
+		number_of_monsters[monster.monster_ID] = randi_range(16,20)
 func select_monster()->Monster:
 	return monster_pool[randi_range(0,monster_pool.size()-1)]
 func connect_room(room:Dungeon_Room)->void:
@@ -38,8 +38,8 @@ func get_encounter(numberOfCrawlers:int)->Array[Monster]:
 	while monster_cost_pool > 0:
 		var available_monsters : Array[Monster] = []
 		for monster in number_of_monsters:
-			if number_of_monsters[monster] > 0 and monster.level <= monster_cost_pool:
-				available_monsters.append(monster)
+			if number_of_monsters[monster] > 0 and DungeonManager.monster(monster).level <= monster_cost_pool:
+				available_monsters.append(DungeonManager.monster(monster))
 		if available_monsters.is_empty():
 			break
 
@@ -49,3 +49,5 @@ func get_encounter(numberOfCrawlers:int)->Array[Monster]:
 
 	return monsters_encountering
 	
+func change_monster_count(monster:String,change:int)->void:
+	number_of_monsters[monster] += change

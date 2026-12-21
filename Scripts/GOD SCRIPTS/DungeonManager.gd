@@ -51,10 +51,22 @@ func get_room(roomNo:int)->Dungeon_Room:
 #Level1Refs
 const GOO_BOY = preload("uid://c5rwoojwt8pvl")
 const REGULAR_RAT = preload("uid://cqaggiadx7u26")
+#Level2Refs
+const GOO_LAD = preload("uid://dwvaav1xnt8b5")
+
+
 
 @onready var monsters_by_level:Dictionary[int,Array] = {
-	1 : [GOO_BOY,REGULAR_RAT]
+	1 : [GOO_BOY,REGULAR_RAT],
+	2 : [GOO_LAD]
 }
+func monster(monsterID:String)->Monster:
+	match monsterID:
+		"goo_boy":
+			return GOO_BOY
+		"regular_rat":
+			return REGULAR_RAT
+	return null
 func get_monsters(level:int) -> Array[Monster]:
 	var monsterarray : Array[Monster] = []
 	monsterarray.assign(monsters_by_level[level])
