@@ -8,6 +8,8 @@ var turn_order : Array # stores the initivative roll
 var taken_turn : Array[Resource] # whos had a turn already
 var current_turn: int = 0
 var current_combatant : Resource
+
+var encounter_log : Array[Dictionary] = []
 signal kill_monster(monster:String,change:int)
 signal encounter_done(continuecrawl:bool)
 func start_battle(crawlers:Array[NPC], baddies:Array[Monster])->void:
@@ -91,7 +93,6 @@ func take_turn()->void:
 			end_encounter("win")
 			return
 		else:
-			print("taking turn")
 			target = monsters[randi_range(0,monsters.size()-1)]
 			print(crawler.character_name, " is attacking ", target.monster_name, " for ",crawler.stats["number_of_attacks"]," attacks")
 			for attackno in crawler.stats["number_of_attacks"]:
@@ -170,3 +171,19 @@ func amount_alive(adventurerormonster:String)->int:
 			if baddie.HP > 0:
 				amountalive += 1
 	return amountalive
+
+func encounter_event(type:String,entity1:Resource,entity2:Resource = null,damage:int = 0,hp_after:int = 0)->void:
+	match type:
+		"damage_attack":
+			encounter_log.append({
+				"type" : type,
+				"attacker" : entity1,
+				"target" : entity2,
+				"damage" : damage,
+				"hp_after" : hp_after
+			})
+		"death":
+			encounter_log.append({
+				"type" : type,
+				"entity" : entity1
+			})

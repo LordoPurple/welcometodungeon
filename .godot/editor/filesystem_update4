@@ -1,10 +1,10 @@
-res://Dungeon/DungeonCrawl.gd
-res://Scenes/StoreScenes/Explore.tscn
+res://Scenes/DungeonScenes/Dungeon Results/dungeon_results.tscn
 res://Characters/alric/AlricInfo.tres
 res://Characters/beatrice/BeatriceInfo.tres
 res://Characters/eikia/EikiaInfo.tres
 res://floor_tile_set.tres
-res://Dungeon/DungeonResources/dungeon_room.gd
 res://Dungeon/DungeonResources/encounter.gd
-res://Scripts/GOD SCRIPTS/DungeonManager.gd
-res://Scripts/GOD SCRIPTS/MonsterRegistry.gd
+res://Dungeon/DungeonCrawl.gd
+res://Scenes/DungeonScenes/Dungeon Results/DungeonResultsListing.tscn
+res://Scenes/DungeonScenes/Dungeon Results/dungeon_results_listing.gd
+res://Scenes/StoreScenes/StoreFront.tscn

@@ -5,8 +5,11 @@ var current_crawlers : Array[NPC]
 var crawlers_finished : Array[NPC]
 var current_room : Dungeon_Room
 var traveled_rooms : Array[Dungeon_Room]
+
+
+
 func _ready() -> void:
-	#debug_tools()
+	debug_tools()
 		#add NPCs for today's crawl
 	if ScheduleManager.dungeon_divers().size() > 0:
 		for npc in ScheduleManager.dungeon_divers():
@@ -101,3 +104,11 @@ func debug_tools()->void:
 	newparty.add_member(NPCManager.get_NPC("alric"))
 	newparty.add_member(NPCManager.get_NPC("beatrice"))
 	NPCManager.add_party(newparty)
+
+
+# store movement events (between rooms)
+# store encounter
+
+#	enemies involved
+#	stats of all involved
+#	rolls and stat changes
