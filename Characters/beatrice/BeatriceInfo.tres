@@ -17,6 +17,8 @@
 [ext_resource type="Script" uid="uid://bnael3r43unfc" path="res://Characters/NPCSchedule.gd" id="10_sjx7t"]
 [ext_resource type="Texture2D" uid="uid://dwmjxrvwjp2eu" path="res://Characters/beatrice/clothing/chest/BaseBody/beatrice_legs.png" id="10_tm0r3"]
 [ext_resource type="Texture2D" uid="uid://dg4pa4qa82usw" path="res://Characters/beatrice/clothing/chest/BaseBody/beatrice_rightarm.png" id="11_e5c6t"]
+[ext_resource type="Texture2D" uid="uid://bdp6va6k48bme" path="res://Art/Dungeon/sprites/beatrice/beatriceicon.png" id="18_t56ap"]
+[ext_resource type="Texture2D" uid="uid://dvgifg2a57dv2" path="res://Art/Dungeon/sprites/beatrice/beatrice_spritesheet.png" id="19_2b2pb"]
 
 [sub_resource type="Resource" id="Resource_5tb8f"]
 metadata/__load_path__ = "res://Characters/Beatrice/BeatriceDialog.dialogue"
@@ -28,7 +30,7 @@ metadata/_custom_type_script = "uid://bnael3r43unfc"
 
 [resource]
 script = ExtResource("10_cfjbl")
-character_name = "Beatrice"
+character_name = "Bold Beatrice"
 character_ID = "beatrice"
 body_size = 2
 character_class = "ranger"
@@ -71,4 +73,6 @@ legs_position = Vector2(-2, 149.5)
 feet_resource = ExtResource("6_eoc08")
 feet_position = Vector2(-11.5, 243)
 held_resource = ExtResource("7_bxlrq")
+sprite_icon = ExtResource("18_t56ap")
+spritesheet = ExtResource("19_2b2pb")
 metadata/_custom_type_script = "uid://dci0p6dpcb8ph"

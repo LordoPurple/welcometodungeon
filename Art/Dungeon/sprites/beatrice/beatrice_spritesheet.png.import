@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ybe786vw5aq3"
-path="res://.godot/imported/ikeastanding.png-7b4b514c9d89e1ccdd64d8f1bf3860c2.ctex"
+uid="uid://dvgifg2a57dv2"
+path="res://.godot/imported/beatrice_spritesheet.png-14f240c3789674a900afdbf3f0b9e982.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Dungeon/sprites/ikeastanding.png"
-dest_files=["res://.godot/imported/ikeastanding.png-7b4b514c9d89e1ccdd64d8f1bf3860c2.ctex"]
+source_file="res://Art/Dungeon/sprites/beatrice/beatrice_spritesheet.png"
+dest_files=["res://.godot/imported/beatrice_spritesheet.png-14f240c3789674a900afdbf3f0b9e982.ctex"]
 
 [params]
 

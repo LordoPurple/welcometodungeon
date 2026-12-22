@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://deru2qw1jpipm"
-path="res://.godot/imported/ikeaidle.png-845d5175a3cf22401b1e451498231d8f.ctex"
+uid="uid://bkl8elxmphu04"
+path="res://.godot/imported/eikia_spritesheet.png-9865fdc55c7df0a2ac3cc797f7ea4507.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Dungeon/sprites/ikeaidle.png"
-dest_files=["res://.godot/imported/ikeaidle.png-845d5175a3cf22401b1e451498231d8f.ctex"]
+source_file="res://Art/Dungeon/sprites/eikia/eikia_spritesheet.png"
+dest_files=["res://.godot/imported/eikia_spritesheet.png-9865fdc55c7df0a2ac3cc797f7ea4507.ctex"]
 
 [params]
 

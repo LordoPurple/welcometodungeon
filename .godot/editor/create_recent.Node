@@ -1,6 +1,6 @@
 MarginContainer
-PanelContainer
 TextureRect
+PanelContainer
 Label
 HBoxContainer
 VBoxContainer

@@ -5,11 +5,12 @@ var current_crawlers : Array[NPC]
 var crawlers_finished : Array[NPC]
 var current_room : Dungeon_Room
 var traveled_rooms : Array[Dungeon_Room]
-
+var current_encounter : Encounter
+var crawl_log : Array[Dictionary] = []
 
 
 func _ready() -> void:
-	debug_tools()
+	#debug_add_party()
 		#add NPCs for today's crawl
 	if ScheduleManager.dungeon_divers().size() > 0:
 		for npc in ScheduleManager.dungeon_divers():
@@ -43,16 +44,18 @@ func load_crawlers()->void:
 	start_crawl(current_crawlers)
 func start_crawl(participating:Array[NPC])->void:
 	current_room = DungeonManager.get_room(0)
+	crawl_event("room", current_room) 	# --- Replay Storage
 	traveled_rooms.append(current_room)
 	encounter()
 func encounter()->void:
 	var enemies : Array[Monster] = current_room.get_encounter(current_crawlers.size())
 
-	var room_encounter : Encounter = Encounter.new()
-	room_encounter.encounter_done.connect(continue_crawl)
-	room_encounter.kill_monster.connect(current_room.change_monster_count)
-	room_encounter.start_battle(current_crawlers, enemies)
+	current_encounter = Encounter.new()
+	current_encounter.encounter_done.connect(continue_crawl)
+	current_encounter.kill_monster.connect(current_room.change_monster_count)
+	current_encounter.start_battle(current_crawlers, enemies)
 func continue_crawl(continuing:bool)->void:
+	crawl_event("encounter", current_room, current_encounter.encounter_log) 	# --- Replay Storage
 	if continuing:
 		var more_to_travel : bool = false
 		var current_position : int = DungeonManager.rooms.values().find(current_room)
@@ -72,20 +75,24 @@ func next_room()->void:
 		if DungeonManager.rooms.values().find(room) > current_position:
 			current_room = room
 			break
+	crawl_event("room", current_room) 	# --- Replay Storage
 	traveled_rooms.append(current_room)
 	encounter()
 func end_crawl(condition:String)->void:
+	crawl_event("result", null, [], condition) 	# --- Replay Storage
+	add_dungeon_listing(crawl_log.duplicate(),current_crawlers.duplicate())
+
 	if condition == "victory":
 		for crawler in current_crawlers:
 			crawlers_finished.append(crawler)
 			remaining_participants.erase(crawler)
 		print("gj you won the crawl")
-	else:
+	elif condition == "failure":
 		for crawler in current_crawlers:
 			crawlers_finished.append(crawler)
 			remaining_participants.erase(crawler)
 		print("CRAWL FAILURE")
-
+	print_crawl_log()
 	current_crawlers.clear()
 
 	traveled_rooms.clear()
@@ -97,15 +104,55 @@ func end_crawl(condition:String)->void:
 		load_crawlers()
 	else:
 		print("-------CRAWLING IS OVER---------")
+#func append_results()->void:
+func add_dungeon_listing(log:Array[Dictionary],crawlers:Array[NPC])->void:
+	var listing : Control = ScenePaths.DUNGEON_RESULTS_LISTING.instantiate()
+	%Listings.add_child(listing)
+	listing.attach_data(log,crawlers)
 
-func debug_tools()->void:
+func crawl_event(type:String, room:Dungeon_Room = null, events:Array = [], result:String = "")->void:
+	match type:
+		"room":
+			crawl_log.append({
+				"type" : type,
+				"room" : room
+			})
+		"encounter":
+			crawl_log.append({
+				"type" : type,
+				"room" : room,
+				"events" : events.duplicate()
+			})
+		"result":
+			crawl_log.append({
+				"type" : type,
+				"result" : result
+			})
+
+## --------------- DEBUGGING
+func print_crawl_log()->void:
+	for event in crawl_log:
+		print("EVENT: ", event["type"])
+
+		if event["type"] == "room":
+			print("Room: ", event["room"])
+
+		elif event["type"] == "encounter":
+			print("Room: ", event["room"])
+			print("Encounter events: ", event["events"].size())
+			for encounter_event in event["events"]:
+				print("  ", encounter_event["type"])
+
+		elif event["type"] == "result":
+			print("Result: ", event["result"])
+
+		print("-------------------")
+func debug_add_party()->void:
 	var newparty : Party =  Party.new()
-	newparty.set_name("The Testers")
+	newparty.set_name("The Dungeon Testers")
 	newparty.add_member(NPCManager.get_NPC("alric"))
 	newparty.add_member(NPCManager.get_NPC("beatrice"))
 	NPCManager.add_party(newparty)
-
-
 # store movement events (between rooms)
 # store encounter
 

@@ -1,10 +1,12 @@
-res://Scenes/DungeonScenes/Dungeon Results/dungeon_results.tscn
+res://Scenes/StoreScenes/StoreFront.tscn
 res://Characters/alric/AlricInfo.tres
 res://Characters/beatrice/BeatriceInfo.tres
 res://Characters/eikia/EikiaInfo.tres
 res://floor_tile_set.tres
-res://Dungeon/DungeonResources/encounter.gd
 res://Dungeon/DungeonCrawl.gd
+res://Scenes/DungeonScenes/Dungeon Results/dungeon_results.tscn
+res://Scenes/DungeonScenes/Dungeon Results/dungeon_resultsbackground.gdshader
 res://Scenes/DungeonScenes/Dungeon Results/DungeonResultsListing.tscn
 res://Scenes/DungeonScenes/Dungeon Results/dungeon_results_listing.gd
-res://Scenes/StoreScenes/StoreFront.tscn
+res://Scripts/GOD SCRIPTS/ScenePaths.gd
+res://Scripts/Resources/NPC.gd

@@ -19,6 +19,8 @@
 [ext_resource type="Texture2D" uid="uid://d3wxq0opy3sxg" path="res://Characters/eikia/clothing/chest/BaseBody/ikea_rightarm.png" id="13_vngb1"]
 [ext_resource type="Script" uid="uid://bnael3r43unfc" path="res://Characters/NPCSchedule.gd" id="14_3sjhr"]
 [ext_resource type="Script" uid="uid://dci0p6dpcb8ph" path="res://Scripts/Resources/NPC.gd" id="15_p0eu0"]
+[ext_resource type="Texture2D" uid="uid://biq2iltua34ac" path="res://Art/Dungeon/sprites/eikia/eikiaicon.png" id="20_46qvd"]
+[ext_resource type="Texture2D" uid="uid://bkl8elxmphu04" path="res://Art/Dungeon/sprites/eikia/eikia_spritesheet.png" id="21_vbart"]
 
 [sub_resource type="Resource" id="Resource_mtyq6"]
 script = ExtResource("14_3sjhr")
@@ -83,4 +85,6 @@ held_resource = ExtResource("9_3ewuq")
 held_position = Vector2(57.500008, -40)
 held_rotation = 0.18675023
 held_scale = Vector2(1.32, 1.32)
+sprite_icon = ExtResource("20_46qvd")
+spritesheet = ExtResource("21_vbart")
 metadata/_custom_type_script = "uid://dci0p6dpcb8ph"

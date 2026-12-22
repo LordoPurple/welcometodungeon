@@ -72,36 +72,39 @@ enum weaponhandling {either,one_handed,two_handed}
 @export var dialogue_progression: Dictionary[String, int] = {}
 #endregion
 #region Body Assignments
-@export_group("Hat")
+@export_group("Body Resources")
 @export var hat_resource:Texture2D
 @export var hat_position:Vector2
-@export_group("Head")
+
 @export var head_resource:Texture2D
 @export var head_position:Vector2
-@export_group("Eyes")
+
 @export var eyes_resource:Texture2D
 @export var eyes_position:Vector2
-@export_group("Body")
+
 @export var body_resource:Texture2D
 @export var body_position:Vector2
-@export_group("Left Arm")
+
 @export var left_arm_resource:Texture2D
 @export var left_arm_position:Vector2
-@export_group("Right Arm")
+
 @export var right_arm_resource:Texture2D
 @export var right_arm_position:Vector2
-@export_group("Legs")
+
 @export var legs_resource:Texture2D
 @export var legs_position:Vector2
-@export_group("Feet")
+
 @export var feet_resource : Texture2D
 @export var feet_position : Vector2
-@export_group("Held Item")
+
 @export var held_resource : Texture2D
 @export var held_position : Vector2
 @export var held_rotation : float
 @export var held_scale : Vector2
 #endregion
+@export_group("Sprites")
+@export var sprite_icon : Texture2D
+@export var spritesheet : Texture2D
 #region Getters
 func get_body_size()->String:
 	return bodySize.keys()[body_size]
