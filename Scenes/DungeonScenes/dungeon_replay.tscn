@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://djgkiva57fxqk"]
+
+[ext_resource type="Script" uid="uid://b4bccw7fsotf8" path="res://Scenes/DungeonScenes/dungeon_replay.gd" id="1_w53n7"]
+[ext_resource type="Texture2D" uid="uid://luy3lul1i3ux" path="res://Art/Dungeon/rooms_tileset.png" id="2_2kh54"]
+[ext_resource type="Script" uid="uid://dshqr4vicq7i8" path="res://Scenes/StoreScenes/camera_2d.gd" id="3_s67un"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s67un"]
+texture = ExtResource("2_2kh54")
+texture_region_size = Vector2i(186, 186)
+0:0/0 = 0
+0:0/0/custom_data_0 = 1
+1:0/0 = 0
+1:0/0/custom_data_0 = 2
+
+[sub_resource type="TileSet" id="TileSet_cfhek"]
+tile_size = Vector2i(200, 200)
+custom_data_layer_0/name = "depth"
+custom_data_layer_0/type = 2
+sources/1 = SubResource("TileSetAtlasSource_s67un")
+
+[node name="DungeonReplay" type="Node2D" unique_id=643187305]
+script = ExtResource("1_w53n7")
+
+[node name="DungeonRooms" type="TileMapLayer" parent="." unique_id=1825684374]
+unique_name_in_owner = true
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)
+tile_set = SubResource("TileSet_cfhek")
+
+[node name="dungeon_camera" type="Camera2D" parent="." unique_id=1056487849]
+unique_name_in_owner = true
+position = Vector2(313, 193)
+script = ExtResource("3_s67un")
+
+[node name="sprites" type="Node2D" parent="." unique_id=1486992316]
+unique_name_in_owner = true
+y_sort_enabled = true
+
+[node name="enemysprites" type="Node2D" parent="." unique_id=1113217451]
+unique_name_in_owner = true
+
+[node name="dead_sprites" type="Node2D" parent="." unique_id=601998267]
+unique_name_in_owner = true
+
+[node name="travel_positionsH" type="Node2D" parent="." unique_id=2064979093]
+unique_name_in_owner = true
+
+[node name="position1H" type="Marker2D" parent="travel_positionsH" unique_id=1435219632]
+position = Vector2(43, -1)
+
+[node name="position2H" type="Marker2D" parent="travel_positionsH" unique_id=1336047082]
+position = Vector2(17, -1)
+
+[node name="position3H" type="Marker2D" parent="travel_positionsH" unique_id=1689349351]
+position = Vector2(-18, -1)
+
+[node name="position4H" type="Marker2D" parent="travel_positionsH" unique_id=1395500141]
+position = Vector2(-49, -1)
+
+[node name="battle_positions" type="Node2D" parent="." unique_id=802332798]
+unique_name_in_owner = true
+rotation = 3.1415927
+
+[node name="position1B" type="Marker2D" parent="battle_positions" unique_id=686947205]
+position = Vector2(15, 12)
+
+[node name="position2B" type="Marker2D" parent="battle_positions" unique_id=1059275853]
+position = Vector2(-15, 12)
+
+[node name="position3B" type="Marker2D" parent="battle_positions" unique_id=781788317]
+position = Vector2(37, 0)
+
+[node name="position4B" type="Marker2D" parent="battle_positions" unique_id=545887938]
+position = Vector2(-35, 0)
+
+[node name="travel_positionsV" type="Node2D" parent="." unique_id=1537085649]
+unique_name_in_owner = true
+
+[node name="position1V" type="Marker2D" parent="travel_positionsV" unique_id=805940180]
+position = Vector2(0, -27)
+
+[node name="position2V" type="Marker2D" parent="travel_positionsV" unique_id=940646919]
+position = Vector2(0, -9)
+
+[node name="position3V" type="Marker2D" parent="travel_positionsV" unique_id=533775140]
+position = Vector2(0, 10)
+
+[node name="position4V" type="Marker2D" parent="travel_positionsV" unique_id=1844092367]
+position = Vector2(0, 22)

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_650o2")
+attack_name = "Scritch"
 damage_die = 4
 number_of_dice = 1
 number_of_attacks = 1

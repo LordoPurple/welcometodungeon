@@ -10,7 +10,7 @@ var crawl_log : Array[Dictionary] = []
 
 
 func _ready() -> void:
-	#debug_add_party()
+	debug_add_party()
 		#add NPCs for today's crawl
 	if ScheduleManager.dungeon_divers().size() > 0:
 		for npc in ScheduleManager.dungeon_divers():
@@ -43,6 +43,7 @@ func load_crawlers()->void:
 	print("Crawlers Loaded: ", current_crawlers)
 	start_crawl(current_crawlers)
 func start_crawl(participating:Array[NPC])->void:
+	crawl_log.clear()
 	current_room = DungeonManager.get_room(0)
 	crawl_event("room", current_room) 	# --- Replay Storage
 	traveled_rooms.append(current_room)
@@ -86,12 +87,14 @@ func end_crawl(condition:String)->void:
 		for crawler in current_crawlers:
 			crawlers_finished.append(crawler)
 			remaining_participants.erase(crawler)
-		print("gj you won the crawl")
+		print("--- CRAWL SUCCESS ---")
+		print("")
 	elif condition == "failure":
 		for crawler in current_crawlers:
 			crawlers_finished.append(crawler)
 			remaining_participants.erase(crawler)
-		print("CRAWL FAILURE")
+		print("--- CRAWL FAILURE ---")
+		print("")
 	print_crawl_log()
 	current_crawlers.clear()
 
@@ -131,6 +134,7 @@ func crawl_event(type:String, room:Dungeon_Room = null, events:Array = [], resul
 
 ## --------------- DEBUGGING
 func print_crawl_log()->void:
+	print("####### CRAWL LOG ##########")
 	for event in crawl_log:
 		print("EVENT: ", event["type"])
 
@@ -147,15 +151,20 @@ func print_crawl_log()->void:
 			print("Result: ", event["result"])
 
 		print("-------------------")
+	print("####### END ##########")
 func debug_add_party()->void:
 	var newparty : Party =  Party.new()
 	newparty.set_name("The Dungeon Testers")
 	newparty.add_member(NPCManager.get_NPC("alric"))
 	newparty.add_member(NPCManager.get_NPC("beatrice"))
+	#newparty.add_member(NPCManager.get_NPC("eikia"))
 	NPCManager.add_party(newparty)
 # store movement events (between rooms)
 # store encounter
-
+func _input(event):
+	if event is InputEventKey and event.pressed:
+		if event.keycode == KEY_T:
+			GameManager.change_scene("DUNGEON_REPLAY")
 #	enemies involved
 #	stats of all involved
 #	rolls and stat changes

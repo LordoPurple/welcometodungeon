@@ -15,6 +15,10 @@ signal encounter_done(continuecrawl:bool)
 func start_battle(crawlers:Array[NPC], baddies:Array[Monster])->void:
 	adventurers = crawlers.duplicate()
 	monsters = baddies.duplicate(true)
+	encounter_log.append({
+		"type" : "start",
+		"monsters" : monsters.duplicate()
+	})
 	print("-----Battle BEGIN-----")
 	roll_initiative()
 	next_turn()
@@ -46,65 +50,82 @@ func take_turn()->void:
 			end_encounter("lose")
 			return
 		else:
-			attacker = current_combatant.duplicate(true)
+			attacker = current_combatant
 			var attack : MonsterAttack = current_combatant.attacks[randi_range(0,current_combatant.attacks.size()-1)]
-			attack_name = attack.attack_name	# --- Replay Storage
+			attack_name = attack.attack_name
 			var already_targeted : Array[NPC]
-			var attacks_used : int = 0
+
+			# select targets
 			for targetno in attack.number_of_targets:
-				if attacks_used >= amount_alive("adventurer"):
+				if already_targeted.size() >= adventurers.size():
 					break
+
 				target = adventurers[randi_range(0,adventurers.size()-1)]
-				print(current_combatant.monster_name," attacking ", target.character_name)
+
 				while already_targeted.has(target):
 					target = adventurers[randi_range(0,adventurers.size()-1)]
+
+				print(current_combatant.monster_name," attacking ", target.character_name)
 				already_targeted.append(target)
-				for number in attack.number_of_attacks:
-					target_copy = target.duplicate(true)# --- Replay Storage
-					targets.append(target_copy)	# --- Replay Storage
+				targets.append(target)
+
+			# Make attacks
+			for number in attack.number_of_attacks:
+				var roll : int = current_combatant.attack_bonus + randi_range(1,20)
+				rolls.append(roll)
+				print("Attack roll: ", roll)
+
+				for selected_target in already_targeted:
 					var damage : int = 0
-					var roll : int = current_combatant.attack_bonus + randi_range(1,20)
-					rolls.append(roll)		# --- Replay Storage
-					print("Attack roll: ", roll)
+
 					for attacks in attack.number_of_dice:
 						damage += randi_range(1,attack.damage_die)
-					var targeted_body_armor: Armor
-					match randi_range(1,4):
-							1:
-								targeted_body_armor = target.equipped_armor["head"]
-							2:
-								targeted_body_armor = target.equipped_armor["chest"]
 
-							3:
-								targeted_body_armor = target.equipped_armor["legs"]
-							4:
-								targeted_body_armor = target.equipped_armor["feet"]
-					if roll >= target.stats["evasion"]:
+					var targeted_body_armor : Armor
+					match randi_range(1,4):
+						1:
+							targeted_body_armor = selected_target.equipped_armor["head"]
+						2:
+							targeted_body_armor = selected_target.equipped_armor["chest"]
+						3:
+							targeted_body_armor = selected_target.equipped_armor["legs"]
+						4:
+							targeted_body_armor = selected_target.equipped_armor["feet"]
+
+					if roll >= selected_target.stats["evasion"]:
 						if targeted_body_armor.resistances.has(attack.attack_type):
 							damage = int(damage/2)
+
 						damage -= targeted_body_armor.durability
 						if damage <= 0:
 							damage = 0
+
 						if randi_range(1,4) == 1 and damage > 0:
 							targeted_body_armor.durability -= 1
-						print("Damage to ",targeted_body_armor.slot_worn(), " " ,targeted_body_armor.item_name," : ", damage)
-						target.stats["HP"] -= damage
-						print("Target HP: ", target.stats["HP"])
+
+						print("Damage to ",targeted_body_armor.slot_worn(), " ",targeted_body_armor.item_name," : ",damage)
+						selected_target.stats["HP"] -= damage
+						print("Target HP: ",selected_target.stats["HP"])
 						print("---")
-						damages.append(damage)	# --- Replay Storage
-						if target.stats["HP"] <= 0 and initiative.has(target):
-							var dead_position : int = turn_order.find(initiative[target])
+
+						damages.append(damage)
+
+						if selected_target.stats["HP"] <= 0 and initiative.has(selected_target):
+							var dead_position : int = turn_order.find(initiative[selected_target])
 							turn_order.remove_at(dead_position)
-							initiative.erase(target)
-							adventurers.erase(target)
+							initiative.erase(selected_target)
+							adventurers.erase(selected_target)
+
 							if dead_position < current_turn:
 								current_turn -= 1
-							deaths.append(target_copy)
+
+							deaths.append(selected_target)
 					else:
-						damages.append(0)	# --- Replay Storage
-					attacks_used += 1
-			encounter_event("attack",attacker,targets,rolls,damages,attack_name)	
-			for dead in deaths: 	# --- Replay Storage
+						damages.append(0)
+
+			encounter_event("attack",attacker,targets,rolls,damages,attack_name)
+
+			for dead in deaths:
 				encounter_event("death",dead)
 ## --------------------------------- ADVENTURER ATTACK ----------------------------------- ##
 	if current_combatant is NPC:
@@ -115,12 +136,12 @@ func take_turn()->void:
 			end_encounter("win")
 			return
 		else:
-			attacker = current_combatant.duplicate(true)	# --- Replay Storage
+			attacker = current_combatant	# --- Replay Storage
 			
 			for attackno in crawler.stats["number_of_attacks"]:
 				target = monsters[randi_range(0,monsters.size()-1)]
 				target_copy = target.duplicate(true)# --- Replay Storage
-				targets.append(target_copy)	# --- Replay Storage
+				targets.append(target)	# --- Replay Storage
 				print(crawler.character_name, " is attacking ", target.monster_name, " for ",crawler.stats["number_of_attacks"]," attacks")
 
 				var damage : int = 0
@@ -150,7 +171,7 @@ func take_turn()->void:
 						kill_monster.emit(target.monster_ID,-1)
 						if dead_position < current_turn:
 							current_turn -= 1
-						deaths.append(target_copy)
+						deaths.append(target)   # --- Replay Storage
 				else:
 					damages.append(0)	# --- Replay Storage
 			encounter_event("attack",attacker,targets,rolls,damages,attack_name)	
@@ -232,10 +253,16 @@ func print_encounter_log()->void:
 		if event["type"] == "attack":
 			print("Attacker: ", event["attacker"].get_NPC_name())
 			print("Attack: ", event["attack_name"])
-			for index in event["target"].size():
-				print("Target: ", event["target"][index].get_NPC_name())
-				print("Attack Roll: ", event["roll"][index])
-				print("Damage: ", event["damage"][index])
+
+			var target_count : int = event["target"].size()
+
+			for roll_index in event["roll"].size():
+				print("Attack Roll: ", event["roll"][roll_index])
+
+				for target_index in target_count:
+					var damage_index : int = roll_index * target_count + target_index
+					print("Target: ", event["target"][target_index].get_NPC_name())
+					print("Damage: ", event["damage"][damage_index])
 		elif event["type"] == "death":
 			print("Death: ", event["entity"].get_NPC_name())
 		print("-------------------")

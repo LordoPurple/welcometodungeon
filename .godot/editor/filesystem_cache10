@@ -1,6 +1,6 @@
 074be9f7e871dfbc28f549d432fdadac
-::res://::1797951049
-floor_tile_set.tres::TileSet::8335945224888427299::1797951049::0::1::::<><><>0<>0<><>::uid://cjvhpn3nw7mo4::::res://_Working/walltiletest.png
+::res://::1798039048
+floor_tile_set.tres::TileSet::8335945224888427299::1798038944::0::1::::<><><>0<>0<><>::uid://cjvhpn3nw7mo4::::res://_Working/walltiletest.png
 furniture_3d_node.gd::GDScript::4326557995799057375::1797018513::0::1::::<>Node3D<><>0<>0<><>::
 icon.svg::CompressedTexture2D::1016051601662472984::1797018513::1797018513::1::::<><><>0<>0<>b11eedd507f73901d23b358087a1e3d1<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 Party.gd::GDScript::8935685752258125552::1797863455::0::1::::Party<>RefCounted<><>0<>0<><>::
@@ -147,29 +147,23 @@ catalog_book_default.png::CompressedTexture2D::8432659088032858460::1797018513::
 catalog_book_default_hovered.png::CompressedTexture2D::7478271773417591741::1797018513::1797018513::1::::<><><>0<>0<>2ce43fdeed1793cc1794b0d38f3cdd68<>res://.godot/imported/catalog_book_default_hovered.png-041da82a6b2c716808d56c714479ceab.ctex::
 countertop.png::CompressedTexture2D::36732283907717675::1797018513::1797018513::1::::<><><>0<>0<>3373dfc99be3331e66c0265d07b84eb1<>res://.godot/imported/countertop.png-9e2d866d9d620b229d3d91d28005ff62.ctex::
 countertoplonger.png::CompressedTexture2D::440662388727695540::1797018513::1797018513::1::::<><><>0<>0<>91db7f8b9f927cc8e4c3c33f2c8a8577<>res://.godot/imported/countertoplonger.png-9bd767c83b617ed71e44397f596abeca.ctex::
-::res://Art/Dungeon/::1797884243
-::res://Art/Dungeon/Rooms/::1797526364
+::res://Art/Dungeon/::1798054419
+rooms_tileset.png::CompressedTexture2D::814872654343105775::1798054417::1798054419::1::::<><><>0<>0<>4c3674f94cdd6b3e16ddb304fe80b247<>res://.godot/imported/rooms_tileset.png-61a8b0d475aba5f8c14edf2f2dddadd9.ctex::
+::res://Art/Dungeon/Rooms/::1798055448
 depth1_dirt.png::CompressedTexture2D::9120711307878798515::1797526348::1797526354::1::::<><><>0<>0<>1b6b75218a1d46fbab49a41bb9809b5b<>res://.godot/imported/depth1_dirt.png-87ef731a9bff3502d57ac68b9a70d3ef.ctex::
-::res://Art/Dungeon/sprites/::1797970359
-::res://Art/Dungeon/sprites/alric/::1797974193
+::res://Art/Dungeon/sprites/::1798039141
+::res://Art/Dungeon/sprites/_monsters/::1798056524
+goo_boyspritesheet.png::CompressedTexture2D::6123375030967128481::1798056524::1798056532::1::::<><><>0<>0<>7157e64dc0ea348b0c116e44f2865819<>res://.godot/imported/goo_boyspritesheet.png-47cdcc6ec267264b1811e17348879414.ctex::
+regular_ratspritesheet.png::CompressedTexture2D::1854116203332793367::1798056483::1798056532::1::::<><><>0<>0<>4f6a53ad165d714de1fcf091daa8e828<>res://.godot/imported/regular_ratspritesheet.png-48b66b95eb81a11207f8c9d0f761e1f1.ctex::
+::res://Art/Dungeon/sprites/alric/::1798055786
 alricicon.png::CompressedTexture2D::7850513213119030180::1797974193::1797974224::1::::<><><>0<>0<>409ca080526b4eb4eee5523b8b217dbe<>res://.godot/imported/alricicon.png-bd018fb09b6001344362290e06c62c7f.ctex::
-alricidle.png::CompressedTexture2D::4713207918872089222::1797969687::1797971059::1::::<><><>0<>0<>f7ee18aad3fed6e4b99efe9ec598e13c<>res://.godot/imported/alricidle.png-be42a3a5542904093b8cd69a1bb33c71.ctex::
-alrickattack.png::CompressedTexture2D::8735721168976749987::1797969720::1797971059::1::::<><><>0<>0<>13f858c9c59c38a0b7f767cde8b655a5<>res://.godot/imported/alrickattack.png-5c4a21f98305ef02932ea88f94f82d08.ctex::
-alrick_spritesheet.png::CompressedTexture2D::6680252311820619850::1797972794::1797972827::1::::<><><>0<>0<>716f7fefa439ddc007ae5778eccb0576<>res://.godot/imported/alrick_spritesheet.png-f8176660ed6dac12629d011e842f51e9.ctex::
-alricrun.png::CompressedTexture2D::907538206847939927::1797969713::1797971059::1::::<><><>0<>0<>0015e5ae0243ef932de855b9fee42cb7<>res://.godot/imported/alricrun.png-0286c05bb25494285fa4fa8ff94e94f6.ctex::
-::res://Art/Dungeon/sprites/beatrice/::1797974146
-beatriceattack.png::CompressedTexture2D::6843681737897151578::1797967555::1797971059::1::::<><><>0<>0<>93f0dc731e4f270fe8a72d3f7547c195<>res://.godot/imported/beatriceattack.png-c40972d6b937a35336e96bf7b9f61b97.ctex::
+alrick_spritesheet.png::CompressedTexture2D::6680252311820619850::1798055786::1798056532::1::::<><><>0<>0<>716f7fefa439ddc007ae5778eccb0576<>res://.godot/imported/alrick_spritesheet.png-f8176660ed6dac12629d011e842f51e9.ctex::
+::res://Art/Dungeon/sprites/beatrice/::1798055778
 beatriceicon.png::CompressedTexture2D::2629872657749201528::1797974143::1797974146::1::::<><><>0<>0<>065aa426eea0d5af534b59651b0e6f2b<>res://.godot/imported/beatriceicon.png-da18850ffb05597af56b3471b04b416b.ctex::
-beatriceidle.png::CompressedTexture2D::136225737068994263::1797965383::1797966743::1::::<><><>0<>0<>c9a0375aa7fb029ab02ce2cdd16f8716<>res://.godot/imported/beatriceidle.png-980d3ae540566c5fefb88f3a219a2b7b.ctex::
-beatricerun.png::CompressedTexture2D::2641963192319743928::1797969960::1797971059::1::::<><><>0<>0<>8bef06c35743ee78c86caea7ec9b228f<>res://.godot/imported/beatricerun.png-eb3ea2a0b9f890071531cbddc0b8c9f9.ctex::
-beatrice_spritesheet.png::CompressedTexture2D::8646109055805170193::1797973897::1797973906::1::::<><><>0<>0<>b9a0f814a8380b24dde94e0873f47c4d<>res://.godot/imported/beatrice_spritesheet.png-14f240c3789674a900afdbf3f0b9e982.ctex::
-::res://Art/Dungeon/sprites/eikia/::1797974178
+beatrice_spritesheet.png::CompressedTexture2D::8646109055805170193::1798055778::1798056532::1::::<><><>0<>0<>b9a0f814a8380b24dde94e0873f47c4d<>res://.godot/imported/beatrice_spritesheet.png-14f240c3789674a900afdbf3f0b9e982.ctex::
+::res://Art/Dungeon/sprites/eikia/::1798056375
 eikiaicon.png::CompressedTexture2D::2982615730036228246::1797974176::1797974224::1::::<><><>0<>0<>a6a8238b89b41125a394dad99f8fbebd<>res://.godot/imported/eikiaicon.png-690e42a1348f0ed16ce4b185977c0682.ctex::
-eikia_spritesheet.png::CompressedTexture2D::3113028693157917735::1797973545::1797973906::1::::<><><>0<>0<>76a24df99da4388c0ad1efc996758b68<>res://.godot/imported/eikia_spritesheet.png-9865fdc55c7df0a2ac3cc797f7ea4507.ctex::
-ikeaattack.png::CompressedTexture2D::2983188508443073454::1797966716::1797966743::1::::<><><>0<>0<>88140aa394b99df769627599b4b8ea76<>res://.godot/imported/ikeaattack.png-03e56b3422e345d08781def2545f3595.ctex::
-ikeaidle.png::CompressedTexture2D::7385252717432166866::1797610043::1797961288::1::::<><><>0<>0<>a7d679611a5da4c316cd026fe9196ff2<>res://.godot/imported/ikeaidle.png-87992bd6b687595b8aead3f3c9d4e309.ctex::
-ikearun.png::CompressedTexture2D::4080506273662108887::1797963405::1797966743::1::::<><><>0<>0<>594b9874217fd656e5e2fcd83ec40c0b<>res://.godot/imported/ikearun.png-bce3f3d1156db7b82cf241e65ad95a56.ctex::
-ikeastanding.png::CompressedTexture2D::5488979324868869453::1797874115::1797961288::1::::<><><>0<>0<>d7820f4b2cf8c2b4bd32261b4579e3e3<>res://.godot/imported/ikeastanding.png-403718e7f0fe972306074b05b88eca9c.ctex::
+eikia_spritesheet.png::CompressedTexture2D::3113028693157917735::1798056375::1798056532::1::::<><><>0<>0<>76a24df99da4388c0ad1efc996758b68<>res://.godot/imported/eikia_spritesheet.png-9865fdc55c7df0a2ac3cc797f7ea4507.ctex::
 ::res://Art/FurnitureArt/::1797018513
 CounterFurnitureDefault.png::CompressedTexture2D::1777585761015538313::1797018513::1797018513::1::::<><><>0<>0<>d86aa1e2f3a162cef514f79c08cd86e7<>res://.godot/imported/CounterFurnitureDefault.png-385082f1afaf5d9385ec4f307e7166ad.ctex::
 ShelfDoubleMediumpng.png::CompressedTexture2D::1915799457612330190::1797018513::1797018513::1::::<><><>0<>0<>25f05a8a268fce419dc948bdd90924b4<>res://.godot/imported/ShelfDoubleMediumpng.png-388b700d1bcc0078fd1a7983af4c316b.ctex::
@@ -199,8 +193,9 @@ requestform.png::CompressedTexture2D::5308958311874333285::1797271407::179727140
 scratches.png::CompressedTexture2D::2692970497755690221::1797018513::1797018513::1::::<><><>0<>0<>155e222387a08f93c02769026f89a7de<>res://.godot/imported/scratches.png-4ec6aab7c0a2f4425ee397f7e3049f59.ctex::
 shopperinfoButton.png::CompressedTexture2D::7855120863831753129::1797353301::1797353396::1::::<><><>0<>0<>3b734ff64398f8f07971040b3d702daf<>res://.godot/imported/shopperinfoButton.png-8a02e0fd263498d9291660b24f22d1b8.ctex::
 shopperinfoButton_hovered.png::CompressedTexture2D::327987765424852682::1797353395::1797353396::1::::<><><>0<>0<>756595adc2167c906bea536d838c50ee<>res://.godot/imported/shopperinfoButton_hovered.png-3f5bbebac101244ec3bccc280380fc51.ctex::
-::res://Art/Menus/DungeonResults/::1797971917
+::res://Art/Menus/DungeonResults/::1798055025
 dungeonresults.png::CompressedTexture2D::2182211930945060388::1797867586::1797869059::1::::<><><>0<>0<>453d3935888b9c3ab77dbff79e95ad9c<>res://.godot/imported/dungeonresults.png-ed5f3e23afb92e5d5a8f60de289d0fbc.ctex::
+listingselect.png::CompressedTexture2D::4306823815368594663::1798047623::1798047624::1::::<><><>0<>0<>cfb25ed3ff3242ee7462861daf5dbbce<>res://.godot/imported/listingselect.png-b85e11d4cd138d5b9ff625d21947131f.ctex::
 resultsbackground.png::CompressedTexture2D::3635778562623997626::1797959404::1797959405::1::::<><><>0<>0<>0ba2e1c359430e7129d2dc6dc1799450<>res://.godot/imported/resultsbackground.png-5fcb24f214957f030dde09623aa1201b.ctex::
 stamp_cleared.png::CompressedTexture2D::6135575642812575340::1797873855::1797873871::1::::<><><>0<>0<>467e4bb49934010c60b03394ae880771<>res://.godot/imported/stamp_cleared.png-81fc8644c9b07c3c71b986ba6ee81932.ctex::
 stamp_failed.png::CompressedTexture2D::1805955592255171152::1797873870::1797873871::1::::<><><>0<>0<>3dd24e4fed21bab19d17c6690a3377c9<>res://.godot/imported/stamp_failed.png-07cf442d242bdcf730d35edbc8d5c3d0.ctex::
@@ -236,8 +231,8 @@ TESTDIALOG.dialogue::Resource/DialogueResource::1950115276000097882::1797093792:
 ::res://Characters/_Player/dialog/boisterous/::1797092297
 ::res://Characters/_Player/dialogues/::1797180370
 PlayerDialog.dialogue::Resource/DialogueResource::9019744958097917929::1797131778::1797131778::1::::<><>res://addons/dialogue_manager/assets/icon.svg<>0<>0<>c1323e7acf0aa1a3f56d874346549841<>res://.godot/imported/PlayerDialog.dialogue-69231e25465c5db78eb705e244daaded.tres::uid://dbs4435dsf3ry::::res://addons/dialogue_manager/dialogue_resource.gd
-::res://Characters/alric/::1797951049
-AlricInfo.tres::Resource/NPC::1079529676188854442::1797951049::0::1::::<><><>0<>0<><>::uid://c57l5mcp7avb3::::res://Characters/alric/clothing/chest/alricbody_regularshirt.png<>uid://cysqsj5xlbm1e::::res://Scripts/Resources/Armor.gd<>uid://dm58oce31qh48::::res://Items/Armor/Helms/unequipped_helm.tres<>uid://hdwdxvelq0rl::::res://Items/Weapons/unarmed.tres<>uid://blb5nj4lnc43l::::res://Items/Armor/Chest/unequipped_chest.tres<>uid://hnxdy26a2trd::::res://Items/Armor/Legs/unequipped_legs.tres<>uid://c78hmu6ajedcq::::res://Characters/alric/clothing/chest/alric_eyes.png<>uid://slrba2mr5rld::::res://Items/Armor/Feet/unequipped_feet.tres<>uid://ckvfncxtvyjp4::::res://Characters/alric/clothing/chest/alric_feet.png<>uid://o06x5e68yawe::::res://Characters/alric/clothing/chest/alric_helm.png<>uid://dhjranacbj5h::::res://Characters/alric/clothing/chest/alric_head.png<>uid://cudnjqvxsiubm::::res://Characters/no_hat.png<>uid://6w5u44oj8f5p::::res://Scripts/Resources/Item.gd<>uid://b5l1a6vhbf0ak::::res://Characters/alric/clothing/chest/alric_leftarm_regularshirt.png<>uid://bnrb4ubgl808c::::res://Characters/alric/clothing/chest/alric_legs.png<>uid://diwekihrmnkic::::res://Characters/alric/clothing/chest/alric_rightarm_regularshirt.png<>uid://bnael3r43unfc::::res://Characters/NPCSchedule.gd<>uid://dci0p6dpcb8ph::::res://Scripts/Resources/NPC.gd
+::res://Characters/alric/::1798038944
+AlricInfo.tres::Resource/NPC::1079529676188854442::1798038944::0::1::::<><><>0<>0<><>::uid://c57l5mcp7avb3::::res://Characters/alric/clothing/chest/alricbody_regularshirt.png<>uid://cysqsj5xlbm1e::::res://Scripts/Resources/Armor.gd<>uid://dm58oce31qh48::::res://Items/Armor/Helms/unequipped_helm.tres<>uid://hdwdxvelq0rl::::res://Items/Weapons/unarmed.tres<>uid://blb5nj4lnc43l::::res://Items/Armor/Chest/unequipped_chest.tres<>uid://hnxdy26a2trd::::res://Items/Armor/Legs/unequipped_legs.tres<>uid://c78hmu6ajedcq::::res://Characters/alric/clothing/chest/alric_eyes.png<>uid://slrba2mr5rld::::res://Items/Armor/Feet/unequipped_feet.tres<>uid://ckvfncxtvyjp4::::res://Characters/alric/clothing/chest/alric_feet.png<>uid://o06x5e68yawe::::res://Characters/alric/clothing/chest/alric_helm.png<>uid://dhjranacbj5h::::res://Characters/alric/clothing/chest/alric_head.png<>uid://cudnjqvxsiubm::::res://Characters/no_hat.png<>uid://6w5u44oj8f5p::::res://Scripts/Resources/Item.gd<>uid://b5l1a6vhbf0ak::::res://Characters/alric/clothing/chest/alric_leftarm_regularshirt.png<>uid://bnrb4ubgl808c::::res://Characters/alric/clothing/chest/alric_legs.png<>uid://diwekihrmnkic::::res://Characters/alric/clothing/chest/alric_rightarm_regularshirt.png<>uid://bnael3r43unfc::::res://Characters/NPCSchedule.gd<>uid://dci0p6dpcb8ph::::res://Scripts/Resources/NPC.gd<>uid://dj332nldnudai::::res://Art/Dungeon/sprites/alric/alricicon.png<>uid://c2f71rgs7uvtq::::res://Art/Dungeon/sprites/alric/alrick_spritesheet.png
 ::res://Characters/alric/clothing/::1797053304
 ::res://Characters/alric/clothing/chest/::1797874129
 alricbody_regularshirt.png::CompressedTexture2D::6945288859488793458::1797018513::1797261673::1::::<><><>0<>0<>caa0c52df7d306ef036f0369a0ba42d1<>res://.godot/imported/alricbody_regularshirt.png-c90ea7d107a30436499536e083bc3790.ctex::
@@ -253,8 +248,8 @@ alric_rightarm_regularshirt.png::CompressedTexture2D::7766450268472385218::17972
 ::res://Characters/alric/dialogues/::1797357433
 firstmeeting_alric.dialogue::Resource/DialogueResource::5337028227224103420::1797258751::1797261673::1::::<><>res://addons/dialogue_manager/assets/icon.svg<>0<>0<>24abd19b34007bc405f82267a51f4c68<>res://.godot/imported/firstmeeting_alric.dialogue-bf316f6ccf2fdec70c6cfde4ce149eee.tres::uid://dbs4435dsf3ry::::res://addons/dialogue_manager/dialogue_resource.gd
 shopping_alric.dialogue::Resource/DialogueResource::6654219491154459938::1797357433::1797357433::1::::<><>res://addons/dialogue_manager/assets/icon.svg<>0<>0<>8f393f92038787d957e8c86d8a5cf4e0<>res://.godot/imported/shopping_alric.dialogue-804761fd4274c1035426b8cb7318c9b7.tres::uid://dbs4435dsf3ry::::res://addons/dialogue_manager/dialogue_resource.gd
-::res://Characters/beatrice/::1797951049
-BeatriceInfo.tres::Resource/NPC::6882248423443435853::1797951049::0::1::::<><><>0<>0<><>::uid://carhm2g2nwxxf::::res://Characters/beatrice/clothing/chest/BaseBody/beatrice_regularshirt.png<>uid://cysqsj5xlbm1e::::res://Scripts/Resources/Armor.gd<>uid://dm58oce31qh48::::res://Items/Armor/Helms/unequipped_helm.tres<>uid://hdwdxvelq0rl::::res://Items/Weapons/unarmed.tres<>uid://blb5nj4lnc43l::::res://Items/Armor/Chest/unequipped_chest.tres<>uid://8x4agrpwj5kl::::res://Characters/beatrice/clothing/chest/BaseBody/beatrice_eyes.png<>uid://hnxdy26a2trd::::res://Items/Armor/Legs/unequipped_legs.tres<>uid://slrba2mr5rld::::res://Items/Armor/Feet/unequipped_feet.tres<>uid://gv1iwjx0pc5b::::res://Characters/beatrice/clothing/chest/BaseBody/beatrice_feet.png<>uid://cudnjqvxsiubm::::res://Characters/no_hat.png<>uid://4astyf6i2g6p::::res://Characters/beatrice/clothing/chest/BaseBody/beatrice_head.png<>uid://6w5u44oj8f5p::::res://Scripts/Resources/Item.gd<>uid://bmy430nq8lt4h::::res://Characters/beatrice/clothing/chest/BaseBody/beatrice_leftarm.png<>uid://dci0p6dpcb8ph::::res://Scripts/Resources/NPC.gd<>uid://bnael3r43unfc::::res://Characters/NPCSchedule.gd<>uid://dwmjxrvwjp2eu::::res://Characters/beatrice/clothing/chest/BaseBody/beatrice_legs.png<>uid://dg4pa4qa82usw::::res://Characters/beatrice/clothing/chest/BaseBody/beatrice_rightarm.png
+::res://Characters/beatrice/::1798038944
+BeatriceInfo.tres::Resource/NPC::6882248423443435853::1798038944::0::1::::<><><>0<>0<><>::uid://carhm2g2nwxxf::::res://Characters/beatrice/clothing/chest/BaseBody/beatrice_regularshirt.png<>uid://cysqsj5xlbm1e::::res://Scripts/Resources/Armor.gd<>uid://dm58oce31qh48::::res://Items/Armor/Helms/unequipped_helm.tres<>uid://hdwdxvelq0rl::::res://Items/Weapons/unarmed.tres<>uid://blb5nj4lnc43l::::res://Items/Armor/Chest/unequipped_chest.tres<>uid://8x4agrpwj5kl::::res://Characters/beatrice/clothing/chest/BaseBody/beatrice_eyes.png<>uid://hnxdy26a2trd::::res://Items/Armor/Legs/unequipped_legs.tres<>uid://slrba2mr5rld::::res://Items/Armor/Feet/unequipped_feet.tres<>uid://gv1iwjx0pc5b::::res://Characters/beatrice/clothing/chest/BaseBody/beatrice_feet.png<>uid://cudnjqvxsiubm::::res://Characters/no_hat.png<>uid://4astyf6i2g6p::::res://Characters/beatrice/clothing/chest/BaseBody/beatrice_head.png<>uid://6w5u44oj8f5p::::res://Scripts/Resources/Item.gd<>uid://bmy430nq8lt4h::::res://Characters/beatrice/clothing/chest/BaseBody/beatrice_leftarm.png<>uid://dci0p6dpcb8ph::::res://Scripts/Resources/NPC.gd<>uid://bnael3r43unfc::::res://Characters/NPCSchedule.gd<>uid://dwmjxrvwjp2eu::::res://Characters/beatrice/clothing/chest/BaseBody/beatrice_legs.png<>uid://dg4pa4qa82usw::::res://Characters/beatrice/clothing/chest/BaseBody/beatrice_rightarm.png<>uid://bdp6va6k48bme::::res://Art/Dungeon/sprites/beatrice/beatriceicon.png<>uid://dvgifg2a57dv2::::res://Art/Dungeon/sprites/beatrice/beatrice_spritesheet.png
 ::res://Characters/beatrice/clothing/::1797053285
 ::res://Characters/beatrice/clothing/chest/::1797048628
 ::res://Characters/beatrice/clothing/chest/BaseBody/::1797966743
@@ -268,8 +263,8 @@ beatrice_regularshirt.png::CompressedTexture2D::4808383666325743567::1797961285:
 beatrice_rightarm.png::CompressedTexture2D::7641174370605936818::1797018513::1797261721::1::::<><><>0<>0<>8ab8d943eb07a4a4913d3945ec381cba<>res://.godot/imported/beatrice_rightarm.png-a1529797b7b5d4db504f86efc8c7280a.ctex::
 ::res://Characters/beatrice/dialogues/::1797261721
 BeatriceDialog.dialogue::Resource/DialogueResource::6036022583632653888::1797180664::1797261721::1::::<><>res://addons/dialogue_manager/assets/icon.svg<>0<>0<>a8b8622afbab95748bb1d36b7f736c5e<>res://.godot/imported/BeatriceDialog.dialogue-7d7d133ef7f9459c84d881ceef016360.tres::uid://dbs4435dsf3ry::::res://addons/dialogue_manager/dialogue_resource.gd
-::res://Characters/eikia/::1797972899
-EikiaInfo.tres::Resource/NPC::6144493324703112650::1797972899::0::1::::<><><>0<>0<><>::uid://b84pwla8wjtyu::::res://Characters/eikia/clothing/chest/BaseBody/ikea_body.png<>uid://8ah42n4k6s13::::res://Characters/eikia/dialogues/shopping_eikia.dialogue<>uid://cysqsj5xlbm1e::::res://Scripts/Resources/Armor.gd<>uid://dm58oce31qh48::::res://Items/Armor/Helms/unequipped_helm.tres<>uid://hdwdxvelq0rl::::res://Items/Weapons/unarmed.tres<>uid://blb5nj4lnc43l::::res://Items/Armor/Chest/unequipped_chest.tres<>uid://bebjxo3ahu33i::::res://Characters/eikia/clothing/chest/BaseBody/ikea_eyes.png<>uid://hnxdy26a2trd::::res://Items/Armor/Legs/unequipped_legs.tres<>uid://c1ww60hewwhuw::::res://Items/Weapons/Longswords/longsword_iron.tres<>uid://c1wqbf3xhn7rc::::res://Characters/eikia/clothing/chest/BaseBody/ikea_feet.png<>uid://slrba2mr5rld::::res://Items/Armor/Feet/unequipped_feet.tres<>uid://c1jjlnonpx0e7::::res://Characters/eikia/clothing/chest/BaseBody/ikea_head.png<>uid://j78ig60lbmml::::res://Items/Weapons/Longswords/longsword_iron_2D.png<>uid://6w5u44oj8f5p::::res://Scripts/Resources/Item.gd<>uid://cmmu5aw0sh5e4::::res://Characters/eikia/clothing/chest/BaseBody/ikea_leftarm.png<>uid://b1knrp3gt8vb7::::res://Characters/eikia/clothing/chest/BaseBody/ikdea_legs.png<>uid://d3wxq0opy3sxg::::res://Characters/eikia/clothing/chest/BaseBody/ikea_rightarm.png<>uid://bnael3r43unfc::::res://Characters/NPCSchedule.gd<>uid://dci0p6dpcb8ph::::res://Scripts/Resources/NPC.gd
+::res://Characters/eikia/::1798038944
+EikiaInfo.tres::Resource/NPC::6144493324703112650::1798038944::0::1::::<><><>0<>0<><>::uid://b84pwla8wjtyu::::res://Characters/eikia/clothing/chest/BaseBody/ikea_body.png<>uid://8ah42n4k6s13::::res://Characters/eikia/dialogues/shopping_eikia.dialogue<>uid://cysqsj5xlbm1e::::res://Scripts/Resources/Armor.gd<>uid://dm58oce31qh48::::res://Items/Armor/Helms/unequipped_helm.tres<>uid://hdwdxvelq0rl::::res://Items/Weapons/unarmed.tres<>uid://blb5nj4lnc43l::::res://Items/Armor/Chest/unequipped_chest.tres<>uid://bebjxo3ahu33i::::res://Characters/eikia/clothing/chest/BaseBody/ikea_eyes.png<>uid://hnxdy26a2trd::::res://Items/Armor/Legs/unequipped_legs.tres<>uid://c1ww60hewwhuw::::res://Items/Weapons/Longswords/longsword_iron.tres<>uid://c1wqbf3xhn7rc::::res://Characters/eikia/clothing/chest/BaseBody/ikea_feet.png<>uid://slrba2mr5rld::::res://Items/Armor/Feet/unequipped_feet.tres<>uid://c1jjlnonpx0e7::::res://Characters/eikia/clothing/chest/BaseBody/ikea_head.png<>uid://j78ig60lbmml::::res://Items/Weapons/Longswords/longsword_iron_2D.png<>uid://6w5u44oj8f5p::::res://Scripts/Resources/Item.gd<>uid://cmmu5aw0sh5e4::::res://Characters/eikia/clothing/chest/BaseBody/ikea_leftarm.png<>uid://b1knrp3gt8vb7::::res://Characters/eikia/clothing/chest/BaseBody/ikdea_legs.png<>uid://d3wxq0opy3sxg::::res://Characters/eikia/clothing/chest/BaseBody/ikea_rightarm.png<>uid://bnael3r43unfc::::res://Characters/NPCSchedule.gd<>uid://dci0p6dpcb8ph::::res://Scripts/Resources/NPC.gd<>uid://biq2iltua34ac::::res://Art/Dungeon/sprites/eikia/eikiaicon.png<>uid://bkl8elxmphu04::::res://Art/Dungeon/sprites/eikia/eikia_spritesheet.png
 ::res://Characters/eikia/clothing/::1797053258
 ::res://Characters/eikia/clothing/chest/::1797052702
 ::res://Characters/eikia/clothing/chest/BaseBody/::1797529800
@@ -298,13 +293,15 @@ defaultBubble.png::CompressedTexture2D::8025705881209778917::1797018513::1797018
 default_balloon.tscn::PackedScene::583067914925026368::1797018513::0::1::::<><><>0<>0<><>::uid://g0yssnjma6lx::::res://Dialogues/Bubbles/balloon_modded.gd<>uid://dmlyg6aibxxjp::::res://Dialogues/Bubbles/defaultBubble.png<>uid://ckvgyvclnwggo::::res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn<>uid://bb52rsfwhkxbn::::res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd
 playerBubble.png::CompressedTexture2D::8521136497386937060::1797018513::1797018513::1::::<><><>0<>0<>cc5aeb332621de1b264258ebc59883ad<>res://.godot/imported/playerBubble.png-c03a4bfd53889f68a9566923f1cda62b.ctex::
 player_balloon.tscn::PackedScene::1750563586281209146::1797018513::0::1::::<><><>0<>0<><>::uid://g0yssnjma6lx::::res://Dialogues/Bubbles/balloon_modded.gd<>uid://dtnx4xmu6nqga::::res://Dialogues/Bubbles/playerBubble.png<>uid://ckvgyvclnwggo::::res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn<>uid://bb52rsfwhkxbn::::res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd
-::res://Dungeon/::1797972167
-DungeonCrawl.gd::GDScript::1687023027179635336::1797972167::0::1::::<>Node<><>0<>0<><>::
+::res://Dungeon/::1798052459
+DungeonCrawl.gd::GDScript::1687023027179635336::1798052459::0::1::::<>Node<><>0<>0<><>::
 Monster.gd::GDScript::5928125903079092239::1797863455::0::1::::Monster<>Resource<><>0<>0<><>::
-::res://Dungeon/DungeonResources/::1797881203
+::res://Dungeon/DungeonResources/::1798053299
 dungeon_room.gd::GDScript::4893288604338843076::1797863455::0::1::::Dungeon_Room<>Resource<><>0<>0<><>::
 encounter.gd::GDScript::4033458171688579110::1797881203::0::1::::Encounter<>RefCounted<><>0<>0<><>::
 MonsterAttack.gd::GDScript::5219364190191292864::1797863455::0::1::::MonsterAttack<>Resource<><>0<>0<><>::
+dungeon_sprite.tscn::PackedScene::2862123312928546029::1798053299::0::1::::<><><>0<>0<><>::uid://noq26gah4hx2::::res://Dungeon/DungeonResources/dungeon_sprite.gd<>uid://c2f71rgs7uvtq::::res://Art/Dungeon/sprites/alric/alrick_spritesheet.png
+dungeon_sprite.gd::GDScript::942377581674137501::1798049983::0::1::::<>Node2D<><>0<>0<><>::
 Trap.gd::GDScript::3357744773975926951::1797519859::0::1::::Trap<>Resource<><>0<>0<><>::
 ::res://Dungeon/Monsters/::1797524952
 ::res://Dungeon/Monsters/Level1/::1797519859
@@ -363,13 +360,14 @@ Walls.tscn::PackedScene::6961720545540322577::1797088974::0::1::::<><><>0<>0<><>
 ::res://Scenes/CharacterScenes/::1797313216
 npc_model.gd::GDScript::6201432688968097096::1797313149::0::1::::<>Sprite2D<><>0<>0<><>::
 NPC_model.tscn::PackedScene::4811603564858834015::1797313216::0::1::::<><><>0<>0<><>::uid://cumaxqbncy4to::::res://Scenes/CharacterScenes/npc_model.gd<>uid://cudnjqvxsiubm::::res://Characters/no_hat.png<>uid://c1jjlnonpx0e7::::res://Characters/eikia/clothing/chest/BaseBody/ikea_head.png<>uid://bebjxo3ahu33i::::res://Characters/eikia/clothing/chest/BaseBody/ikea_eyes.png<>uid://b84pwla8wjtyu::::res://Characters/eikia/clothing/chest/BaseBody/ikea_body.png<>uid://cmmu5aw0sh5e4::::res://Characters/eikia/clothing/chest/BaseBody/ikea_leftarm.png<>uid://d3wxq0opy3sxg::::res://Characters/eikia/clothing/chest/BaseBody/ikea_rightarm.png<>uid://cd3222nx3y3k5::::res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd<>uid://b1knrp3gt8vb7::::res://Characters/eikia/clothing/chest/BaseBody/ikdea_legs.png<>uid://c1wqbf3xhn7rc::::res://Characters/eikia/clothing/chest/BaseBody/ikea_feet.png<>uid://j78ig60lbmml::::res://Items/Weapons/Longswords/longsword_iron_2D.png<>uid://cq4s4em0k8hly::::res://Art/Indicators/relationshipindicator.png
-::res://Scenes/DungeonScenes/::1797863455
-dungeon.tscn::PackedScene::7803970471021259246::1797863455::0::1::::<><><>0<>0<><>::uid://ybha1lmnwqea::::res://Dungeon/DungeonCrawl.gd
-::res://Scenes/DungeonScenes/Dungeon Results/::1797974037
-DungeonResultsListing.tscn::PackedScene::866756077661676785::1797974037::0::1::::<><><>0<>0<><>::uid://biwneho0nfsnm::::res://Scenes/DungeonScenes/Dungeon Results/dungeon_results_listing.gd<>uid://bu4q5hhp1vcuf::::res://Art/Menus/DungeonResults/teamlisting.png<>uid://ctoebf11ogqvs::::res://Art/Menus/DungeonResults/stamp_cleared.png<>res://Art/Dungeon/sprites/ikeastanding.png<>uid://l6s5gcxt3q72::::res://Fonts/alagard.ttf
-dungeon_results.tscn::PackedScene::9121648264957546364::1797972167::0::1::::<><><>0<>0<><>::uid://6dcygx1jrg8s::::res://Art/Menus/DungeonResults/dungeonresults.png<>uid://ybha1lmnwqea::::res://Dungeon/DungeonCrawl.gd<>uid://ml4l0610a0o8::::res://Scenes/DungeonScenes/Dungeon Results/DungeonResultsListing.tscn<>uid://bf2l3k53cvbl2::::res://Scenes/DungeonScenes/Dungeon Results/dungeon_resultsbackground.gdshader<>uid://br2g0hpb4up6q::::res://Art/Menus/DungeonResults/resultsbackground.png
-dungeon_results_listing.gd::GDScript::2994144597912447398::1797974037::0::1::::<>Control<><>0<>0<><>::
-dungeon_resultsbackground.gdshader::Shader::2793821563245970525::1797971478::0::1::::<><><>0<>0<><>::
+::res://Scenes/DungeonScenes/::1798054792
+dungeon_replay.tscn::PackedScene::7803970471021259246::1798054792::0::1::::<><><>0<>0<><>::uid://b4bccw7fsotf8::::res://Scenes/DungeonScenes/dungeon_replay.gd<>uid://luy3lul1i3ux::::res://Art/Dungeon/rooms_tileset.png<>uid://dshqr4vicq7i8::::res://Scenes/StoreScenes/camera_2d.gd
+dungeon_replay.gd::GDScript::4424087737722690759::1798054792::0::1::::<>Node2D<><>0<>0<><>::
+::res://Scenes/DungeonScenes/Dungeon Results/::1798049306
+DungeonResultsListing.tscn::PackedScene::866756077661676785::1798049306::0::1::::<><><>0<>0<><>::uid://biwneho0nfsnm::::res://Scenes/DungeonScenes/Dungeon Results/dungeon_results_listing.gd<>uid://bu4q5hhp1vcuf::::res://Art/Menus/DungeonResults/teamlisting.png<>uid://ctoebf11ogqvs::::res://Art/Menus/DungeonResults/stamp_cleared.png<>uid://l6s5gcxt3q72::::res://Fonts/alagard.ttf<>uid://b2mi02n50tqd0::::res://Art/Menus/DungeonResults/listingselect.png
+dungeon_results.tscn::PackedScene::9121648264957546364::1798048014::0::1::::<><><>0<>0<><>::uid://6dcygx1jrg8s::::res://Art/Menus/DungeonResults/dungeonresults.png<>uid://ybha1lmnwqea::::res://Dungeon/DungeonCrawl.gd<>uid://bf2l3k53cvbl2::::res://Scenes/DungeonScenes/Dungeon Results/dungeon_resultsbackground.gdshader<>uid://br2g0hpb4up6q::::res://Art/Menus/DungeonResults/resultsbackground.png
+dungeon_resultsbackground.gdshader::Shader::2793821563245970525::1798038944::0::1::::<><><>0<>0<><>::
+dungeon_results_listing.gd::GDScript::2994144597912447398::1798048626::0::1::::<>Control<><>0<>0<><>::
 ::res://Scenes/Furniture/::1797018513
 furniture.tscn::PackedScene::705018837997914207::1797018513::0::1::::<><><>0<>0<><>::uid://cr35h5thv33gl::::res://Scenes/Furniture/furniture_node.gd<>uid://drg7eroel3rtd::::res://Art/Indicators/standingicon.png
 furniture_node.gd::GDScript::6025689902085786903::1797018513::0::1::::<>Node2D<><>0<>0<><>::
@@ -394,9 +392,9 @@ Table_Large.tres::Resource/Furniture::7498106371584575648::1797018513::0::1::::<
 Table_Large_model.tscn::PackedScene::38204641759271249::1797018513::0::1::::<><><>0<>0<><>::
 ::res://Scenes/Indicators/::1797018513
 StandingIndicator.tscn::PackedScene::2403310782557394944::1797018513::0::1::::<><><>0<>0<><>::uid://drg7eroel3rtd::::res://Art/Indicators/standingicon.png
-::res://Scenes/StoreScenes/::1797952823
+::res://Scenes/StoreScenes/::1798052359
 camera_2d.gd::GDScript::8438115267207820305::1797018513::0::1::::<>Camera2D<><>0<>0<><>::
-Explore.tscn::PackedScene::1105102528574194395::1797611039::0::1::::<><><>0<>0<><>::uid://ygpwdieg57nj::::res://Scenes/StoreScenes/StoreExplore.gd<>uid://dshqr4vicq7i8::::res://Scenes/StoreScenes/camera_2d.gd<>uid://dq082g0ro2cln::::res://floor_tile_set.tres<>uid://b0rkmx5nk3qi6::::res://Art/Tiles/woodtile.png<>uid://dk2h133ygdr5r::::res://Scenes/UI/furniture_inventory.tscn<>uid://qhclxcbi7135::::res://Scenes/UI/select_indicator.tscn<>uid://drg7eroel3rtd::::res://Art/Indicators/standingicon.png<>uid://cm1jtp2ywihqm::::res://Items/item_node_2d.tscn
+Explore.tscn::PackedScene::1105102528574194395::1798052359::0::1::::<><><>0<>0<><>::uid://ygpwdieg57nj::::res://Scenes/StoreScenes/StoreExplore.gd<>uid://dshqr4vicq7i8::::res://Scenes/StoreScenes/camera_2d.gd<>uid://dq082g0ro2cln::::res://floor_tile_set.tres<>uid://b0rkmx5nk3qi6::::res://Art/Tiles/woodtile.png<>uid://dk2h133ygdr5r::::res://Scenes/UI/furniture_inventory.tscn<>uid://qhclxcbi7135::::res://Scenes/UI/select_indicator.tscn<>uid://drg7eroel3rtd::::res://Art/Indicators/standingicon.png<>uid://cm1jtp2ywihqm::::res://Items/item_node_2d.tscn
 price_tag_popup.gd::GDScript::7334593995473067341::1797364163::0::1::::<>Control<><>0<>0<><>::
 price_tag_popup.tscn::PackedScene::2390833166511049744::1797364427::0::1::::<><><>0<>0<><>::uid://h6460q01qo42::::res://Art/Menus/pricetagpopup.png<>uid://dcq6xrna3iyqn::::res://Scenes/StoreScenes/price_tag_popup.gd<>uid://l6s5gcxt3q72::::res://Fonts/alagard.ttf
 purchase_item_and_price.gd::GDScript::9112131743364609383::1797258751::0::1::::<>HBoxContainer<><>0<>0<><>::
@@ -423,17 +421,17 @@ item_stock.gd::GDScript::3484515073201464556::1797376508::0::1::::<>Control<><>0
 select_indicator.gd::GDScript::2244154369122805460::1797018513::0::1::::<>Sprite2D<><>0<>0<><>::
 select_indicator.tscn::PackedScene::1137614431389500382::1797018513::0::1::::<><><>0<>0<><>::uid://du0wkfrmyacnq::::res://Art/Indicators/selector1x1.png<>uid://68c5oe0llkhw::::res://Scenes/UI/select_indicator.gd
 ::res://Scripts/::1797018513
-::res://Scripts/GOD SCRIPTS/::1797972079
+::res://Scripts/GOD SCRIPTS/::1798050589
 AudioManager.gd::GDScript::797185843659282446::1797377437::0::1::::<>Node<><>0<>0<><>::
 DialogueChooser.gd::GDScript::94202131859595343::1797131778::0::1::::<>Node<><>0<>0<><>::
 DialogueState.gd::GDScript::532587032934981890::1797131778::0::1::::<>Node<><>0<>0<><>::
-DungeonManager.gd::GDScript::4860420616120137061::1797863455::0::1::::<>Node<><>0<>0<><>::
+DungeonManager.gd::GDScript::4860420616120137061::1798050589::0::1::::<>Node<><>0<>0<><>::
 GameManager.gd::GDScript::125879764660003730::1797090066::0::1::::<>Node<><>0<>0<><>::
 ItemRegistry.gd::GDScript::2324718820052052521::1797863455::0::1::::<>Node<><>0<>0<><>::
 MonsterRegistry.gd::GDScript::7161361570676113463::1797863455::0::1::::<>Node<><>0<>0<><>::
 NPC_Manager.gd::GDScript::4956320895207008441::1797863455::0::1::::<>Node<><>0<>0<><>::
 PlayerManager.gd::GDScript::1231349613473262819::1797258751::0::1::::<>Node<><>0<>0<><>::
-ScenePaths.gd::GDScript::7019519792799087312::1797972079::0::1::::<>Node<><>0<>0<><>::
+ScenePaths.gd::GDScript::7019519792799087312::1798050014::0::1::::<>Node<><>0<>0<><>::
 Schedule_Manager.gd::GDScript::1716855677797914211::1797611369::0::1::::<>Node<><>0<>0<><>::
 StateManager.gd::GDScript::7568592826017101253::1797283401::0::1::::<>Node<><>0<>0<><>::
 StoreInfo.gd::GDScript::758382465237762319::1797018513::0::1::::<>Node<><>0<>0<><>::

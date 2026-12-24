@@ -3,14 +3,16 @@
 [ext_resource type="Script" uid="uid://cqpvmq3003alj" path="res://Dungeon/Monster.gd" id="1_jjxjg"]
 [ext_resource type="Script" uid="uid://cgmkfvq4eugua" path="res://Dungeon/DungeonResources/MonsterAttack.gd" id="1_l3k1y"]
 [ext_resource type="Resource" uid="uid://ccpo26oxlklep" path="res://Dungeon/Monsters/Level1/goo_boy/attacks/splish.tres" id="2_mvmcw"]
+[ext_resource type="Texture2D" uid="uid://ctihdeq3jgxlp" path="res://Art/Dungeon/sprites/_monsters/goo_boyspritesheet.png" id="4_mvmcw"]
 
 [resource]
 script = ExtResource("1_jjxjg")
 monster_name = "Goo Boy"
 monster_ID = "goo_boy"
-HP = 5
+HP = 1
 evasion = 4
 initiative_bonus = 1
 attack_bonus = 1
 attacks = Array[ExtResource("1_l3k1y")]([ExtResource("2_mvmcw")])
+spritesheet = ExtResource("4_mvmcw")
 metadata/_custom_type_script = "uid://cqpvmq3003alj"

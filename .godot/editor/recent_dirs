@@ -1,7 +1,9 @@
+res://Dungeon/DungeonResources/
+res://Art/Dungeon/
+res://Art/Dungeon/Rooms/
 res://Scenes/DungeonScenes/
 res://Scripts/GOD SCRIPTS/
 res://Items/Armor/Chest/
-res://Dungeon/DungeonResources/
 res://Dungeon/Monsters/Level2/goo_lad/
 res://Dungeon/Monsters/Level2/goo_lad/attacks/
 res://Dungeon/Monsters/Level1/regular_rat/attacks/

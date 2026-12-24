@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://djgkiva57fxqk"]
-
-[ext_resource type="Script" uid="uid://ybha1lmnwqea" path="res://Dungeon/DungeonCrawl.gd" id="1_keoof"]
-
-[node name="Dungeon" type="Node2D" unique_id=643187305]
-script = ExtResource("1_keoof")

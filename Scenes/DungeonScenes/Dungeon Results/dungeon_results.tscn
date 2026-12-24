@@ -24,6 +24,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_unxdk")
 
 [node name="FullPanel" type="PanelContainer" parent="." unique_id=1083625534]
@@ -37,6 +38,7 @@ anchor_right = 0.91400003
 anchor_bottom = 0.91
 offset_left = 0.039993286
 offset_right = 0.039978027
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_cfhek")
 
 [node name="MarginContainer" type="MarginContainer" parent="FullPanel" unique_id=1350249780]
@@ -59,4 +61,5 @@ material = SubResource("ShaderMaterial_unxdk")
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 texture = ExtResource("6_unxdk")

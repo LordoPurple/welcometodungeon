@@ -11,6 +11,6 @@ class_name Monster
 @export var initiative_bonus : int = 0
 @export var attack_bonus : int = 0
 @export var attacks:Array[MonsterAttack]
-
+@export var spritesheet:Texture2D
 func get_NPC_name()->String:
 	return monster_name

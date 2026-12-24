@@ -6,6 +6,7 @@ extends Node
 @onready var rooms_unlocked : int = 1
 @onready var depth_roomsamount : Dictionary [int,int]
 @onready var rooms:Dictionary[int,Dungeon_Room]#room and the dept it's at
+var room_coords : Dictionary[Dungeon_Room, Vector2i] = {}
 
 var participants : Array[NPC]
 
@@ -40,12 +41,37 @@ func add_room(numberOfRooms:int) -> void:
 				var room : Dungeon_Room = generate_room(depth, difficulty)
 				rooms[rooms.size()] = room
 				rooms[rooms.size()-1].connect_room(rooms[rooms.size()-2]) if rooms.size() > 1 else null
+				assign_room_coords(rooms[rooms.size()-1])
 				break
 
 			room_counter -= rooms_at_depth
+	
+	print("Room coords: ",room_coords)
 func get_room(roomNo:int)->Dungeon_Room:
 	return rooms[roomNo]
+func assign_room_coords(room : Dungeon_Room) -> void:
+	if room.connected_to.is_empty():
+		room_coords[room] = Vector2i.ZERO
+		return
 
+	var previous_room : Dungeon_Room = room.connected_to[0]
+	var previous_coords : Vector2i = room_coords[previous_room]
+
+	var directions : Array[Vector2i] = [
+		Vector2i.UP,
+		Vector2i.DOWN,
+		Vector2i.LEFT,
+		Vector2i.RIGHT
+	]
+
+	directions.shuffle()
+
+	for direction in directions:
+		var check_position : Vector2i = previous_coords + direction
+
+		if !room_coords.values().has(check_position):
+			room_coords[room] = check_position
+			return
 ## ---------------- Start Crawl
 
 #Level1Refs
