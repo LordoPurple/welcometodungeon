@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Armor" format=3 uid="uid://duh522b001jm4"]
+
+[ext_resource type="Texture2D" uid="uid://oqghr8gci27m" path="res://icon.svg" id="1_bknkn"]
+[ext_resource type="Script" uid="uid://cysqsj5xlbm1e" path="res://Scripts/Resources/Armor.gd" id="2_au6ns"]
+
+[resource]
+script = ExtResource("2_au6ns")
+durability = 2
+max_durability = 2
+body_location = 2
+item_name = "Test Leggins"
+item_type = 2
+body_size = 3
+classes = Array[int]([0])
+item_image = ExtResource("1_bknkn")
+item_ID = "test_leggings"
+metadata/_custom_type_script = "uid://cysqsj5xlbm1e"

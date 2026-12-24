@@ -34,6 +34,7 @@ func follow_log() -> void:
 	var current_room : Dungeon_Room = crawl_log[0]["room"]
 	var next_room : Dungeon_Room = current_room.connected_to[0]
 	var direction : Vector2i = DungeonManager.room_coords[next_room] - DungeonManager.room_coords[current_room]
+	var previous_room : Vector2i = DungeonManager.room_coords[current_room] - direction
 	var spawn_position : Vector2 = %DungeonRooms.map_to_local(DungeonManager.room_coords[current_room] - direction)
 	var crawler_count : int = 0
 	for crawler in crawlers:
@@ -51,10 +52,19 @@ func follow_log() -> void:
 	var stop_test : bool = false
 	for entry in crawl_log:
 		if entry["type"] == "room" and !stop_test:
-			move_sprites(DungeonManager.room_coords[entry["room"]])
-			
+			var destination : Vector2i = DungeonManager.room_coords[entry["room"]]
+			if destination != previous_room:
+				direction = destination - previous_room
+				await move_sprites(destination, Vector2(direction))
+				previous_room = destination
+
 		if entry["type"] == "encounter" and !stop_test:
-			await move_sprites(DungeonManager.room_coords[entry["room"]])
+			var destination : Vector2i = DungeonManager.room_coords[entry["room"]]
+			if destination != previous_room:
+				direction = destination - previous_room
+				await move_sprites(destination, Vector2(direction))
+				previous_room = destination
+
 			await get_tree().create_timer(0.7).timeout
 			var encounter_log : Array[Dictionary] = entry["events"]
 			for event in encounter_log:
@@ -67,7 +77,7 @@ func follow_log() -> void:
 						sprite.load_spritesheet(monster.spritesheet)
 						monster_sprites[monster] = sprite
 						_sprites[monster] = sprite
-					reposition_battle(%enemysprites, direction, DungeonManager.room_coords[entry["room"]], true)
+					reposition_battle(%enemysprites, Vector2(direction), DungeonManager.room_coords[entry["room"]], true)
 					await get_tree().create_timer(1).timeout
 				if event["type"] == "attack":
 					var attacker : Resource = event["attacker"]
@@ -82,8 +92,15 @@ func follow_log() -> void:
 							var target : Resource = event["target"][target_index]
 							var damage_index : int = roll_index * event["target"].size() + target_index
 							var damage : int = event["damage"][damage_index]
+							if event["armor_hit"].size() > damage_index:
+								var armor_hit : Armor = event["armor_hit"][damage_index]
+								var armor_blocked : int = event["armor_blocked"][damage_index]
+								var armor_damaged : bool = event["armor_damaged"][damage_index]
+								_sprites[target].damage(damage, armor_blocked, armor_hit, armor_damaged)
+							else:
+								_sprites[target].damage(damage)
 
-							_sprites[target].damage(damage)
+							
 
 						await get_tree().create_timer(1).timeout
 				if event["type"] == "death":
@@ -101,10 +118,9 @@ func follow_log() -> void:
 				#if event["type"] == "room":
 	await get_tree().create_timer(3).timeout
 	GameManager.change_scene("DUNGEON")
-func move_sprites(destination:Vector2i) -> void:
+func move_sprites(destination:Vector2i, direction:Vector2) -> void:
 	#orient them the correct positions before they travel
 	var target_position : Vector2 = %DungeonRooms.map_to_local(destination)
-	var direction : Vector2 = target_position - %sprites.get_child(0).position
 	target_position = %DungeonRooms.map_to_local(destination) - direction.normalized() * 60.0
 	print("Travel direction: ", direction)
 	var positions : Node2D
@@ -138,8 +154,15 @@ func move_sprites(destination:Vector2i) -> void:
 		sprite.play_anim("run")
 		var tween : Tween = create_tween()
 		tween.tween_property(sprite, "position", target, 1.0)
+
+		if crawler == crawlers[0]:
+			var camera_tween : Tween = create_tween()
+			camera_tween.tween_property(camera, "position", target + Vector2(0, 40), 1.0)
 		crawler_count += 1
 	await get_tree().create_timer(1.0).timeout
+	var camera_tween : Tween = create_tween()
+	camera_tween.tween_property(camera, "position", %DungeonRooms.map_to_local(destination) + Vector2(0, 40), 0.5)
+	await camera_tween.finished
 	reposition_battle(%sprites,direction, destination)
 func reposition_battle(sprite_node: Node2D,direction:Vector2, destination:Vector2i,opposite:bool = false) -> void:
 	if direction.x > 0:

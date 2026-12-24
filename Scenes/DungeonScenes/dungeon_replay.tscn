@@ -3,6 +3,13 @@
 [ext_resource type="Script" uid="uid://b4bccw7fsotf8" path="res://Scenes/DungeonScenes/dungeon_replay.gd" id="1_w53n7"]
 [ext_resource type="Texture2D" uid="uid://luy3lul1i3ux" path="res://Art/Dungeon/rooms_tileset.png" id="2_2kh54"]
 [ext_resource type="Script" uid="uid://dshqr4vicq7i8" path="res://Scenes/StoreScenes/camera_2d.gd" id="3_s67un"]
+[ext_resource type="PackedScene" uid="uid://cas1n4lnev1ff" path="res://Scenes/CharacterScenes/NPC_model.tscn" id="4_8eg7p"]
+[ext_resource type="Texture2D" uid="uid://dxqi88brf7unc" path="res://Art/Dungeon/replay_stats.png" id="5_qewmq"]
+[ext_resource type="FontFile" uid="uid://l6s5gcxt3q72" path="res://Fonts/alagard.ttf" id="6_ewyn5"]
+[ext_resource type="Texture2D" uid="uid://5c15f5dussoj" path="res://Art/Dungeon/icons/blocked_helm.png" id="7_4pmw7"]
+[ext_resource type="Texture2D" uid="uid://f3nu1jdagbtp" path="res://Art/Dungeon/icons/blocked_chest.png" id="8_dttkj"]
+[ext_resource type="Texture2D" uid="uid://cvwoxlkwbeh53" path="res://Art/Dungeon/icons/blocked_legs.png" id="9_fyrt6"]
+[ext_resource type="Texture2D" uid="uid://ctnu1jmrhxxfp" path="res://Art/Dungeon/icons/blocked_feet.png" id="10_q1kv4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s67un"]
 texture = ExtResource("2_2kh54")
@@ -18,12 +25,18 @@ custom_data_layer_0/name = "depth"
 custom_data_layer_0/type = 2
 sources/1 = SubResource("TileSetAtlasSource_s67un")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cfhek"]
+texture = ExtResource("5_qewmq")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 3.0
+
 [node name="DungeonReplay" type="Node2D" unique_id=643187305]
 script = ExtResource("1_w53n7")
 
 [node name="DungeonRooms" type="TileMapLayer" parent="." unique_id=1825684374]
 unique_name_in_owner = true
-tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)
 tile_set = SubResource("TileSet_cfhek")
 
 [node name="dungeon_camera" type="Camera2D" parent="." unique_id=1056487849]
@@ -86,3 +99,170 @@ position = Vector2(0, 10)
 
 [node name="position4V" type="Marker2D" parent="travel_positionsV" unique_id=1844092367]
 position = Vector2(0, 22)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=136064933]
+
+[node name="Crawler1" parent="CanvasLayer" unique_id=1320840989 instance=ExtResource("4_8eg7p")]
+position = Vector2(100, 396)
+
+[node name="Crawler1Stats" type="PanelContainer" parent="CanvasLayer/Crawler1" unique_id=756199587]
+z_index = 10
+custom_minimum_size = Vector2(75, 81)
+custom_maximum_size = Vector2(75, 81)
+offset_left = -40.0
+offset_top = -44.166668
+offset_right = 35.0
+offset_bottom = 36.833332
+theme_override_styles/panel = SubResource("StyleBoxTexture_cfhek")
+
+[node name="Crawler2" parent="CanvasLayer/Crawler1" unique_id=420283208 instance=ExtResource("4_8eg7p")]
+position = Vector2(133.33333, -0.8333435)
+scale = Vector2(1, 1)
+
+[node name="Crawler2Stats" type="PanelContainer" parent="CanvasLayer/Crawler1/Crawler2" unique_id=517934283]
+z_index = 10
+custom_minimum_size = Vector2(75, 81)
+custom_maximum_size = Vector2(75, 81)
+offset_left = -39.16667
+offset_top = -43.333313
+offset_right = 35.83333
+offset_bottom = 37.666687
+theme_override_styles/panel = SubResource("StyleBoxTexture_cfhek")
+
+[node name="Crawler3" parent="CanvasLayer" unique_id=1930771596 instance=ExtResource("4_8eg7p")]
+position = Vector2(420, 392)
+
+[node name="Crawler3Stats" type="PanelContainer" parent="CanvasLayer/Crawler3" unique_id=275495819]
+z_index = 10
+custom_minimum_size = Vector2(75, 81)
+custom_maximum_size = Vector2(75, 81)
+offset_left = -40.0
+offset_top = -44.166668
+offset_right = 35.0
+offset_bottom = 36.833332
+theme_override_styles/panel = SubResource("StyleBoxTexture_cfhek")
+
+[node name="Crawler4" parent="CanvasLayer" unique_id=2046652990 instance=ExtResource("4_8eg7p")]
+position = Vector2(580, 394)
+
+[node name="Crawler4Stats" type="PanelContainer" parent="CanvasLayer/Crawler4" unique_id=724465420]
+z_index = 10
+custom_minimum_size = Vector2(94, 81)
+custom_maximum_size = Vector2(94, 81)
+offset_left = -59.166664
+offset_top = -45.0
+offset_right = 34.833336
+offset_bottom = 36.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_cfhek")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Crawler4/Crawler4Stats" unique_id=726807438]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = -1
+
+[node name="Label" type="Label" parent="CanvasLayer/Crawler4/Crawler4Stats/VBoxContainer" unique_id=1037969082]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_ewyn5")
+theme_override_font_sizes/font_size = 12
+text = "Name"
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Crawler4/Crawler4Stats/VBoxContainer" unique_id=816127866]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="HPLabel" type="Label" parent="CanvasLayer/Crawler4/Crawler4Stats/VBoxContainer/HBoxContainer" unique_id=778869528]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_ewyn5")
+theme_override_font_sizes/font_size = 12
+text = "HP: "
+autowrap_mode = 2
+
+[node name="HPLabel2" type="Label" parent="CanvasLayer/Crawler4/Crawler4Stats/VBoxContainer/HBoxContainer" unique_id=1091702680]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_ewyn5")
+theme_override_font_sizes/font_size = 12
+text = "1"
+autowrap_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/Crawler4/Crawler4Stats/VBoxContainer" unique_id=641751023]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Crawler4/Crawler4Stats/VBoxContainer/HBoxContainer2" unique_id=1902182031]
+layout_mode = 2
+texture = ExtResource("7_4pmw7")
+
+[node name="HPLabel3" type="Label" parent="CanvasLayer/Crawler4/Crawler4Stats/VBoxContainer/HBoxContainer2/TextureRect" unique_id=1835095626]
+layout_mode = 0
+offset_left = 7.8333435
+offset_top = 4.8333583
+offset_right = 8.8333435
+offset_bottom = 16.833359
+theme_override_colors/font_color = Color(0.83998, 0.38230976, 1.92523e-07, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("6_ewyn5")
+theme_override_font_sizes/font_size = 9
+text = "1"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/Crawler4/Crawler4Stats/VBoxContainer/HBoxContainer2" unique_id=1884744563]
+layout_mode = 2
+texture = ExtResource("8_dttkj")
+
+[node name="HPLabel3" type="Label" parent="CanvasLayer/Crawler4/Crawler4Stats/VBoxContainer/HBoxContainer2/TextureRect2" unique_id=124469727]
+layout_mode = 0
+offset_left = 7.8333435
+offset_top = 4.8333583
+offset_right = 8.8333435
+offset_bottom = 16.833359
+theme_override_colors/font_color = Color(0.8392157, 0.38039216, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("6_ewyn5")
+theme_override_font_sizes/font_size = 9
+text = "1"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/Crawler4/Crawler4Stats/VBoxContainer/HBoxContainer2" unique_id=279925140]
+layout_mode = 2
+texture = ExtResource("9_fyrt6")
+
+[node name="HPLabel3" type="Label" parent="CanvasLayer/Crawler4/Crawler4Stats/VBoxContainer/HBoxContainer2/TextureRect3" unique_id=1114865135]
+layout_mode = 0
+offset_left = 7.8333435
+offset_top = 4.8333583
+offset_right = 8.8333435
+offset_bottom = 16.833359
+theme_override_colors/font_color = Color(0.8392157, 0.38039216, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("6_ewyn5")
+theme_override_font_sizes/font_size = 9
+text = "1"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="TextureRect4" type="TextureRect" parent="CanvasLayer/Crawler4/Crawler4Stats/VBoxContainer/HBoxContainer2" unique_id=934697400]
+layout_mode = 2
+texture = ExtResource("10_q1kv4")
+
+[node name="HPLabel3" type="Label" parent="CanvasLayer/Crawler4/Crawler4Stats/VBoxContainer/HBoxContainer2/TextureRect4" unique_id=1069537080]
+layout_mode = 0
+offset_left = 7.8333435
+offset_top = 4.8333583
+offset_right = 8.8333435
+offset_bottom = 16.833359
+theme_override_colors/font_color = Color(0.8392157, 0.38039216, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("6_ewyn5")
+theme_override_font_sizes/font_size = 9
+text = "1"
+horizontal_alignment = 1
+autowrap_mode = 2

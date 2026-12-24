@@ -2,6 +2,10 @@ extends Node2D
 @onready var anim_player: AnimationPlayer = %anim_player
 @onready var dam_anim: AnimationPlayer = %dam_anim
 @onready var roll_anim: AnimationPlayer = %roll_anim
+const BLOCKED_CHEST = preload("uid://f3nu1jdagbtp")
+const BLOCKED_FEET = preload("uid://ctnu1jmrhxxfp")
+const BLOCKED_HELM = preload("uid://5c15f5dussoj")
+const BLOCKED_LEGS = preload("uid://cvwoxlkwbeh53")
 
 
 func _ready() -> void:
@@ -19,13 +23,37 @@ func play_anim(anim:String)->void:
 			anim_player.play("attack_normal")
 		"dead":
 			anim_player.play("dead")
-func damage(amount:int)->void:
+func damage(amount:int,armor_blocked:int = 0,armor_hit : Armor = null, armor_damaged:bool = false)->void:
 	%damagetext.show()
 	if amount > 0:
+		%damagelabel.show()
 		%damage.text = str(amount)
 		anim_player.play("hit")
+	elif armor_blocked > 0:
+		%damage.hide()
+		%damagelabel.text = "Blocked"
+		#%damagelabel.hide()
 	else:
-		%damage.text = "Miss!"
+		%damage.hide()
+		%damagelabel.text = "Miss!"
+		#%damagelabel.hide()
+	print("Armor blocked: ", armor_blocked)
+	print("Armor hit: ", armor_hit)
+	if armor_blocked > 0:
+		
+		%armorblocked.show()
+		%armorblock.text = str(armor_blocked)
+		match armor_hit.slot_worn():
+			"head":
+				%armorblocked.texture = BLOCKED_HELM
+			"chest":
+				%armorblocked.texture = BLOCKED_CHEST
+			"legs":
+				%armorblocked.texture = BLOCKED_LEGS
+			"feet":
+				%armorblocked.texture = BLOCKED_FEET
+	else:
+		%armorblocked.hide()
 	dam_anim.play("hit")
 func roll(amount:int)->void:
 	%rolltext.show()
@@ -36,11 +64,4 @@ func body_animation_finished(animation_name:StringName)->void:
 		anim_player.play("idle")
 		
 func flip(on:bool = false)->void:
-	if on:
-		scale.x = -1
-		%damagetext.scale.x = -1
-		%rolltext.scale.x = -1
-	else:
-		scale.x = 1
-		%damagetext.scale.x = 1
-		%rolltext.scale.x = 1
+	%npcsprite.flip_h = on

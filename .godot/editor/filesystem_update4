@@ -1,25 +1,16 @@
-res://Scenes/DungeonScenes/Dungeon Results/DungeonResultsListing.tscn
+res://Scenes/StoreScenes/Explore.tscn
 res://Characters/alric/AlricInfo.tres
 res://Characters/beatrice/BeatriceInfo.tres
 res://Characters/eikia/EikiaInfo.tres
 res://Scenes/DungeonScenes/Dungeon Results/dungeon_resultsbackground.gdshader
 res://floor_tile_set.tres
-res://Dungeon/DungeonCrawl.gd
-res://Scenes/DungeonScenes/dungeon.tscn
-res://Scenes/DungeonScenes/dungeon_replay.tscn
 res://Scenes/DungeonScenes/dungeon_replay.gd
-res://Scripts/GOD SCRIPTS/DungeonManager.gd
-res://Scripts/GOD SCRIPTS/ScenePaths.gd
-res://Scenes/DungeonScenes/Dungeon Results/dungeon_results_listing.gd
-res://Scenes/DungeonScenes/Dungeon Results/dungeon_results.tscn
+res://Dungeon/DungeonResources/encounter.gd
+res://Scenes/DungeonScenes/dungeon_replay.tscn
 res://Dungeon/DungeonResources/dungeon_sprite.tscn
 res://Dungeon/DungeonResources/dungeon_sprite.gd
-res://Scenes/StoreScenes/Explore.tscn
-res://Dungeon/DungeonResources/encounter.gd
-res://Dungeon/Monster.gd
-res://Dungeon/Monsters/Level1/goo_boy/goo_boy.tres
-res://Dungeon/Monsters/Level1/regular_rat/regular_rat.tres
-res://Scenes/StoreScenes/StoreFront.tscn
-res://Dungeon/Monsters/Level1/regular_rat/attacks/scritch.tres
-res://Dungeon/Monsters/Level1/goo_boy/attacks/splish.tres
-res://Scripts/GOD SCRIPTS/GameManager.gd
+res://Items/Armor/Helms/test_helm.tres
+res://Items/Armor/Legs/test_leggings.tres
+res://Items/Armor/Feet/test_boots.tres
+res://Scenes/DungeonScenes/Dungeon Results/DungeonResultsListing.tscn
+res://Scenes/DungeonScenes/Dungeon Results/dungeon_results_listing.gd

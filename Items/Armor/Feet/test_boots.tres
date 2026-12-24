@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Armor" format=3 uid="uid://bobnoqph77pug"]
+
+[ext_resource type="Texture2D" uid="uid://oqghr8gci27m" path="res://icon.svg" id="1_pprhr"]
+[ext_resource type="Script" uid="uid://cysqsj5xlbm1e" path="res://Scripts/Resources/Armor.gd" id="2_qf1hh"]
+
+[resource]
+script = ExtResource("2_qf1hh")
+durability = 2
+max_durability = 2
+body_location = 3
+item_name = "Test Boots"
+item_type = 2
+body_size = 3
+classes = Array[int]([0])
+item_image = ExtResource("1_pprhr")
+item_ID = "test_boots"
+metadata/_custom_type_script = "uid://cysqsj5xlbm1e"

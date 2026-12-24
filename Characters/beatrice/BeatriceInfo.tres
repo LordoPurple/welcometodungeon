@@ -2,12 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://carhm2g2nwxxf" path="res://Characters/beatrice/clothing/chest/BaseBody/beatrice_regularshirt.png" id="1_2rb5j"]
 [ext_resource type="Script" uid="uid://cysqsj5xlbm1e" path="res://Scripts/Resources/Armor.gd" id="2_5tb8f"]
-[ext_resource type="Resource" uid="uid://dm58oce31qh48" path="res://Items/Armor/Helms/unequipped_helm.tres" id="3_u1jma"]
+[ext_resource type="Resource" uid="uid://dto4503y3dqsa" path="res://Items/Armor/Helms/test_helm.tres" id="3_t56ap"]
 [ext_resource type="Resource" uid="uid://hdwdxvelq0rl" path="res://Items/Weapons/unarmed.tres" id="4_5tb8f"]
-[ext_resource type="Resource" uid="uid://blb5nj4lnc43l" path="res://Items/Armor/Chest/unequipped_chest.tres" id="4_7grx0"]
+[ext_resource type="Resource" uid="uid://dsv1jwmovk282" path="res://Items/Armor/Chest/Gambeson/gambeson.tres" id="4_t56ap"]
+[ext_resource type="Resource" uid="uid://duh522b001jm4" path="res://Items/Armor/Legs/test_leggings.tres" id="5_2b2pb"]
 [ext_resource type="Texture2D" uid="uid://8x4agrpwj5kl" path="res://Characters/beatrice/clothing/chest/BaseBody/beatrice_eyes.png" id="5_ne2qb"]
-[ext_resource type="Resource" uid="uid://hnxdy26a2trd" path="res://Items/Armor/Legs/unequipped_legs.tres" id="5_t56ap"]
-[ext_resource type="Resource" uid="uid://slrba2mr5rld" path="res://Items/Armor/Feet/unequipped_feet.tres" id="6_2b2pb"]
+[ext_resource type="Resource" uid="uid://bobnoqph77pug" path="res://Items/Armor/Feet/test_boots.tres" id="6_6wbpg"]
 [ext_resource type="Texture2D" uid="uid://gv1iwjx0pc5b" path="res://Characters/beatrice/clothing/chest/BaseBody/beatrice_feet.png" id="6_eoc08"]
 [ext_resource type="Texture2D" uid="uid://cudnjqvxsiubm" path="res://Characters/no_hat.png" id="7_bxlrq"]
 [ext_resource type="Texture2D" uid="uid://4astyf6i2g6p" path="res://Characters/beatrice/clothing/chest/BaseBody/beatrice_head.png" id="8_qe7w5"]
@@ -40,7 +40,7 @@ preferred_armor = Array[String](["light", "leather"])
 likes = Array[String](["pink", "black", "natural"])
 dislikes = Array[String](["modern", "metal", "blue"])
 stats = Dictionary[String, int]({
-"HP": 5,
+"HP": 9,
 "damage": 0,
 "defense": 0,
 "dexterity": 2,
@@ -54,6 +54,12 @@ stats = Dictionary[String, int]({
 })
 equipped_weapon = ExtResource("4_5tb8f")
 equipped_offhand = ExtResource("4_5tb8f")
+equipped_armor = Dictionary[String, ExtResource("2_5tb8f")]({
+"chest": ExtResource("4_t56ap"),
+"feet": ExtResource("6_6wbpg"),
+"head": ExtResource("3_t56ap"),
+"legs": ExtResource("5_2b2pb")
+})
 scheduling = Array[ExtResource("10_sjx7t")]([SubResource("Resource_gwtx1")])
 dialog = SubResource("Resource_5tb8f")
 hat_resource = ExtResource("7_bxlrq")

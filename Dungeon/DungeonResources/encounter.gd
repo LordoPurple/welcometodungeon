@@ -13,7 +13,10 @@ var encounter_log : Array[Dictionary] = []
 signal kill_monster(monster:String,change:int)
 signal encounter_done(continuecrawl:bool)
 func start_battle(crawlers:Array[NPC], baddies:Array[Monster])->void:
-	adventurers = crawlers.duplicate()
+	adventurers.clear()
+	for crawler in crawlers:
+		if crawler.stats["HP"] > 0:
+			adventurers.append(crawler)
 	monsters = baddies.duplicate(true)
 	encounter_log.append({
 		"type" : "start",
@@ -42,6 +45,9 @@ func take_turn()->void:
 	var rolls : Array[int] = []
 	var damages : Array[int] = []
 	var deaths : Array[Resource] = []
+	var armor_hit: Array[Armor] = []
+	var armor_blocked: Array[int] = []
+	var armor_damaged: Array[bool] = [false]
 	var attack_name:String
 	## ---------------------------- ##
 	if current_combatant is Monster:
@@ -77,7 +83,7 @@ func take_turn()->void:
 
 				for selected_target in already_targeted:
 					var damage : int = 0
-
+					
 					for attacks in attack.number_of_dice:
 						damage += randi_range(1,attack.damage_die)
 
@@ -85,23 +91,31 @@ func take_turn()->void:
 					match randi_range(1,4):
 						1:
 							targeted_body_armor = selected_target.equipped_armor["head"]
+							armor_hit.append(targeted_body_armor)
 						2:
 							targeted_body_armor = selected_target.equipped_armor["chest"]
+							armor_hit.append(targeted_body_armor)
 						3:
 							targeted_body_armor = selected_target.equipped_armor["legs"]
+							armor_hit.append(targeted_body_armor)
 						4:
 							targeted_body_armor = selected_target.equipped_armor["feet"]
-
+							armor_hit.append(targeted_body_armor)
+					
 					if roll >= selected_target.stats["evasion"]:
 						if targeted_body_armor.resistances.has(attack.attack_type):
 							damage = int(damage/2)
-
+							
+						armor_blocked.append(min(damage, targeted_body_armor.durability))
 						damage -= targeted_body_armor.durability
 						if damage <= 0:
 							damage = 0
 
 						if randi_range(1,4) == 1 and damage > 0:
+							armor_damaged.append(true)
 							targeted_body_armor.durability -= 1
+						else:
+							armor_damaged.append(false)
 
 						print("Damage to ",targeted_body_armor.slot_worn(), " ",targeted_body_armor.item_name," : ",damage)
 						selected_target.stats["HP"] -= damage
@@ -122,8 +136,11 @@ func take_turn()->void:
 							deaths.append(selected_target)
 					else:
 						damages.append(0)
+						armor_blocked.append(0)
+						armor_hit.append(null)
+						armor_damaged.append(false)
 
-			encounter_event("attack",attacker,targets,rolls,damages,attack_name)
+			encounter_event("attack",attacker,targets,rolls,damages,attack_name,armor_hit,armor_blocked,armor_damaged)
 
 			for dead in deaths:
 				encounter_event("death",dead)
@@ -231,7 +248,7 @@ func amount_alive(adventurerormonster:String)->int:
 				amountalive += 1
 	return amountalive
 
-func encounter_event(type:String,entity1:Resource,entity2:Array[Resource] = [],roll:Array[int] = [],damage: Array[int] = [],attack_name:String = "")->void:
+func encounter_event(type:String,entity1:Resource,entity2:Array[Resource] = [],roll:Array[int] = [],damage: Array[int] = [],attack_name:String = "",armor_hit:Array[Armor] = [], armor_blocked:Array[int] = [], armor_damaged : Array[bool] = [])->void:
 	match type:
 		"attack":
 			encounter_log.append({
@@ -240,7 +257,10 @@ func encounter_event(type:String,entity1:Resource,entity2:Array[Resource] = [],r
 				"target" : entity2,
 				"roll" : roll,
 				"damage" : damage,
-				"attack_name" : attack_name
+				"attack_name" : attack_name,
+				"armor_hit" : armor_hit,
+				"armor_blocked" : armor_blocked,
+				"armor_damaged" : armor_damaged
 			})
 		"death":
 			encounter_log.append({
